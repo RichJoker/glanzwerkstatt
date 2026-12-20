@@ -1,696 +1,596 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Galerie | GlanzWerkstatt Alzey</title>
-  <meta name="description" content="Bilder und Videos aus der GlanzWerkstatt Alzey: Fahrzeugaufbereitung, Lackfinish und Premium-Details." />
-  <link rel="icon" href="assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #05070a;
-      --panel: rgba(16,20,27,.94);
-      --text: #f8f5ea;
-      --muted: #aeb7c5;
-      --line: rgba(255,255,255,.14);
-      --gold: #d8b86f;
-      --gold-bright: #ffe2a0;
-      --max: 1220px;
-      --shadow: 0 30px 90px rgba(0,0,0,.45);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    * {
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-    }
-    html { scroll-behavior: smooth; background: #03060c; }
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
-        linear-gradient(rgba(216,184,111,.048) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(216,184,111,.048) 1px, transparent 1px),
-        radial-gradient(circle at 8% 12%, rgba(216,184,111,.24), transparent 24%),
-        radial-gradient(circle at 0% 34%, rgba(63,222,255,.11), transparent 30%),
-        radial-gradient(circle at 92% 78%, rgba(70,58,140,.24), transparent 34%),
-        linear-gradient(45deg, rgba(216,184,111,.14) 0%, rgba(33,37,43,.08) 42%, rgba(7,10,18,.08) 70%),
-        linear-gradient(180deg, #070b14 0%, #050912 44%, #03060c 100%);
-      background-size: 64px 64px, 64px 64px, 192px 192px, 192px 192px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-      background-attachment: fixed;
-    }
-    body.modal-open { overflow: hidden; }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: auto -18% -34% -10%;
-      height: 82vh;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 12% 72%, rgba(216,184,111,.34), transparent 44%),
-        radial-gradient(ellipse at 82% 80%, rgba(63,57,135,.28), transparent 48%),
-        linear-gradient(45deg, rgba(216,184,111,.2), rgba(88,95,110,.08) 52%, transparent 78%);
-      filter: blur(42px);
-      opacity: .82;
-      z-index: -1;
-    }
-    a { color: inherit; text-decoration: none; }
-    :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
-    img, video { display: block; max-width: 100%; }
-    .container { width: min(var(--max), calc(100vw - 34px)); margin: auto; }
-    .serif { font-family: Cinzel, Georgia, serif; }
-    .nav {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(var(--max), calc(100vw - 26px));
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 10px 13px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(5,8,14,.92);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 18px 60px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.08);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-family: Cinzel, Georgia, serif;
-      font-weight: 800;
-      letter-spacing: .02em;
-      color: var(--gold-bright);
-      font-size: 21px;
-    }
-    .brand-mark {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.18);
-      box-shadow: 0 0 26px rgba(216,184,111,.18);
-    }
-    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
-    .links { display: flex; align-items: center; gap: 8px; }
-    .links a, .pill {
-      padding: 12px 15px;
-      border-radius: 999px;
-      color: #dce4f2;
-      font-weight: 850;
-      font-size: 14px;
-      transition: .22s ease;
-    }
-    .links a:hover, .pill:hover {
-      color: var(--gold-bright);
-      background: rgba(216,184,111,.1);
-    }
-    .menu {
-      display: none;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: rgba(255,255,255,.08);
-      color: #fff;
-      font-size: 22px;
-      cursor: pointer;
-    }
-    .btn {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 56px;
-      padding: 15px 22px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,226,160,.5);
-      background: linear-gradient(135deg, #f7d986, #ffe7ae 45%, #d6aa52);
-      color: #080808;
-      font-weight: 950;
-      box-shadow: 0 16px 45px rgba(216,184,111,.28);
-      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
-    }
-    .btn.secondary {
-      color: #fff;
-      border-color: rgba(255,255,255,.18);
-      background: rgba(255,255,255,.07);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
-    }
-    .btn:hover { transform: translateY(-3px); filter: brightness(1.04); box-shadow: 0 24px 72px rgba(216,184,111,.34); }
-    .hero {
-      padding: 150px 0 58px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(216,184,111,.32);
-      background: rgba(216,184,111,.12);
-      color: var(--gold-bright);
-      font-weight: 950;
-    }
-    .dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ffe5a7 0 38%, rgba(216,184,111,.18) 40% 100%);
-    }
-    h1 {
-      max-width: 920px;
-      font-family: Cinzel, Georgia, serif;
-      font-size: clamp(48px, 9vw, 112px);
-      line-height: .92;
-      letter-spacing: 0;
-    }
-    .gradient {
-      background: linear-gradient(90deg, #fff, #ffe2a0 45%, #c8ffd0 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .lead {
-      max-width: 760px;
-      margin: 24px 0 30px;
-      color: var(--muted);
-      font-size: 19px;
-      line-height: 1.75;
-    }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .section {
-      padding: 52px 0 76px;
-      scroll-margin-top: 112px;
-    }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 22px;
-      align-items: end;
-      margin-bottom: 24px;
-    }
-    .section-head h2 {
-      font-family: Cinzel, Georgia, serif;
-      font-size: clamp(34px, 5vw, 60px);
-      line-height: .96;
-    }
-    .section-head p {
-      max-width: 520px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-    .media-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .media-card {
-      position: relative;
-      min-height: 330px;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #070b12;
-      cursor: pointer;
-      box-shadow: 0 18px 55px rgba(0,0,0,.22);
-      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
-    }
-    .media-card.wide { grid-column: span 2; }
-    .media-card img, .media-card video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: transform .45s ease, filter .45s ease;
-    }
-    .media-card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(216,184,111,.38);
-      box-shadow: 0 28px 78px rgba(0,0,0,.34), 0 0 48px rgba(216,184,111,.14);
-    }
-    .media-card:hover img, .media-card:hover video { transform: scale(1.055); filter: brightness(1.08) contrast(1.08) saturate(1.1); }
-    .media-card::before {
-      content: "@glanzwerkstatt-alzey";
-      position: absolute;
-      right: 16px;
-      top: 16px;
-      z-index: 3;
-      padding: 8px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.2);
-      background: rgba(7,10,16,.58);
-      color: rgba(255,255,255,.88);
-      font-size: 12px;
-      font-weight: 950;
-      letter-spacing: .02em;
-      backdrop-filter: blur(12px);
-      text-shadow: 0 1px 8px rgba(0,0,0,.75);
-      pointer-events: none;
-    }
-    .media-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(180deg, transparent 38%, rgba(0,0,0,.76));
-      pointer-events: none;
-    }
-    .shine {
-      position: absolute;
-      z-index: 2;
-      inset: -35% auto -35% -55%;
-      width: 44%;
-      background: linear-gradient(100deg, transparent, rgba(255,226,160,.42), transparent);
-      transform: skewX(-16deg);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .tag {
-      position: absolute;
-      z-index: 4;
-      left: 18px;
-      bottom: 18px;
-      background: rgba(7,10,16,.92);
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 999px;
-      padding: 10px 13px;
-      font-weight: 950;
-      font-size: 14px;
-    }
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: rgba(0,0,0,.88);
-      backdrop-filter: blur(14px);
-    }
-    .modal.show { display: flex; }
-    .modal-stage {
-      position: relative;
-      max-width: min(1120px, 94vw);
-      max-height: 88vh;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid rgba(216,184,111,.28);
-      box-shadow: 0 40px 110px rgba(0,0,0,.65);
-    }
-    .modal-stage::after {
-      content: "@glanzwerkstatt-alzey";
-      position: absolute;
-      right: 18px;
-      bottom: 18px;
-      padding: 9px 12px;
-      border-radius: 999px;
-      background: rgba(7,10,16,.62);
-      border: 1px solid rgba(255,255,255,.18);
-      color: rgba(255,255,255,.9);
-      font-weight: 950;
-      backdrop-filter: blur(12px);
-    }
-    .modal img {
-      width: auto;
-      max-width: min(1120px, 94vw);
-      max-height: 88vh;
-      object-fit: contain;
-    }
-    .modal button {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.18);
-      background: rgba(7,10,16,.86);
-      color: #fff;
-      font-size: 24px;
-      cursor: pointer;
-    }
-    footer {
-      padding: 32px 0 56px;
-      color: var(--muted);
-      border-top: 1px solid rgba(255,255,255,.08);
-    }
-    .footer-grid { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .reveal { opacity: 0; transform: translateY(24px); transition: .75s ease; }
-    .reveal.active { opacity: 1; transform: translateY(0); }
-    @media (max-width: 980px) {
-      body { background-attachment: scroll; background-size: 56px 56px, 56px 56px, 168px 168px, 168px 168px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%; }
-      .nav { left: 9px; right: 9px; width: auto; transform: none; }
-      .brand span:last-child { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .links {
-        position: absolute;
-        top: calc(100% + 10px);
-        right: 0;
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 10px;
-        border-radius: 12px;
-        background: rgba(5,8,14,.98);
-        border: 1px solid rgba(216,184,111,.2);
-        display: none;
-      }
-      .links.open { display: flex; }
-      .links a { padding: 14px 16px; }
-      .menu { display: block; }
-      .media-grid { grid-template-columns: 1fr 1fr; }
-      .section-head { display: block; }
-      .section-head p { margin-top: 14px; }
-    }
-    @media (max-width: 620px) {
-      .container { width: min(var(--max), calc(100vw - 22px)); }
-      .nav { top: 10px; padding: 8px; border-radius: 12px; }
-      .brand { gap: 9px; font-size: 14px; }
-      .brand-mark { width: 44px; height: 44px; }
-      .pill { padding: 11px 13px; font-size: 13px; }
-      .hero { padding: 116px 0 36px; }
-      .eyebrow { max-width: 100%; white-space: normal; font-size: 12px; }
-      h1 { font-size: clamp(39px, 12vw, 52px); }
-      .lead { font-size: 16px; line-height: 1.62; }
-      .actions, .btn { width: 100%; }
-      .media-grid { grid-template-columns: 1fr; gap: 14px; }
-      .media-card, .media-card.wide {
-        grid-column: auto;
-        min-height: 0;
-        aspect-ratio: 4 / 5;
-        border-radius: 22px;
-      }
-      .media-card.wide { aspect-ratio: 1 / 1; }
-      .section { padding: 46px 0 58px; }
-      .section-head h2 { font-size: clamp(31px, 10vw, 42px); }
-      .section-head p { font-size: 15px; }
-      .modal { padding: 14px; }
-      .modal-stage { border-radius: 16px; }
-      .modal-stage::after { right: 10px; bottom: 10px; font-size: 12px; }
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galerie | GlanzWerkstatt Alzey</title>
+    <meta
+      name="description"
+      content="Bilder und Videos aus der GlanzWerkstatt Alzey: Fahrzeugaufbereitung, Lackfinish und Premium-Details."
+    />
+    <link rel="icon" href="assets/favicon.png" />
+    <link
+      rel="preload"
+      as="font"
+      href="assets/fonts/cormorant-garamond.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/enhancements.css" />
+    <script defer src="assets/site.js"></script>
+  </head>
+  <body>
+    <div class="page-scroll">
+      <header class="nav">
+        <div class="wrap bar">
+          <a
+            class="brand"
+            href="index.html#home"
+            aria-label="GlanzWerkstatt Startseite"
+          >
+            <span class="crest" aria-hidden="true"></span>
+            GlanzWerkstatt
+          </a>
+          <button
+            class="menu"
+            id="galleryMenuBtn"
+            type="button"
+            aria-label="Menü öffnen"
+            aria-controls="galleryNavLinks"
+            aria-expanded="false"
+          ></button>
+          <nav class="links" id="galleryNavLinks" aria-label="Hauptnavigation">
+            <a href="index.html#home" class="more">Startseite</a>
+            <a href="index.html#leistungen">Leistungen</a>
+            <a href="index.html#pakete">Pakete</a>
+            <a href="index.html#preise">Preise</a>
+            <a href="galerie.html" aria-current="page">Galerie</a>
+            <a href="index.html#kontakt">Kontakt</a>
+            <a class="more" href="index.html#ablauf">Ablauf</a>
+            <a class="more" href="index.html#rechtliches">Rechtliches</a>
+          </nav>
+          <a
+            class="call"
+            href="tel:+4915128823940"
+            aria-label="0151 288 239 40 anrufen"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M7 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a19 19 0 0 1-7-7l2-2Z"
+              />
+            </svg>
+            <span>0151 288 239 40</span>
+          </a>
+        </div>
+      </header>
 
-    /* Galerie: ruhige, redaktionelle Darstellung statt dekorativer UI-Effekte */
-    .nav {
-      border-radius: 14px;
-      background: rgba(7,10,15,.98);
-      backdrop-filter: none;
-      box-shadow: 0 12px 34px rgba(0,0,0,.28);
-    }
-    .brand-mark { box-shadow: none; }
-    .links a, .pill {
-      border-radius: 7px;
-    }
-    .links a:hover, .pill:hover {
-      background: transparent;
-      color: var(--gold-bright);
-    }
-    .btn {
-      border-radius: 7px;
-      background: var(--gold-bright);
-      box-shadow: 0 8px 20px rgba(0,0,0,.2);
-      transition: transform .2s ease, background .2s ease;
-    }
-    .btn:hover {
-      transform: translateY(-1px);
-      filter: none;
-      box-shadow: 0 10px 24px rgba(0,0,0,.26);
-    }
-    .btn.secondary { background: rgba(255,255,255,.07); }
-    .eyebrow {
-      padding: 3px 0 3px 12px;
-      border: 0;
-      border-left: 2px solid var(--gold);
-      border-radius: 0;
-      background: transparent;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      background: var(--gold-bright);
-    }
-    .gradient { color: var(--gold-bright); }
-    .media-card {
-      border-radius: 10px;
-      box-shadow: 0 18px 48px rgba(0,0,0,.28);
-      transition: border-color .2s ease, box-shadow .2s ease;
-    }
-    .media-card:hover {
-      transform: none;
-      box-shadow: 0 22px 58px rgba(0,0,0,.36);
-    }
-    .media-card:hover img, .media-card:hover video {
-      transform: none;
-      filter: brightness(1.02) contrast(1.04) saturate(1.04);
-    }
-    .media-card:focus-visible { border-color: var(--gold-bright); }
-    .showcase-card video {
-      object-fit: contain;
-      background: #040609;
-    }
-    .showcase-card {
-      grid-column: span 2;
-      width: min(100%, 420px);
-      min-height: 0;
-      aspect-ratio: 9 / 16;
-      justify-self: center;
-    }
-    .media-card::before {
-      border-radius: 0;
-      background: rgba(7,10,16,.72);
-      backdrop-filter: none;
-    }
-    .shine { display: none; }
-    .tag {
-      border-radius: 6px;
-      padding: 8px 10px;
-      background: rgba(7,10,16,.88);
-    }
-    .modal-stage { border-radius: 10px; }
-    .modal-stage::after { border-radius: 6px; backdrop-filter: none; }
-    @media (max-width: 620px) {
-      .nav { border-radius: 12px; }
-      .media-card, .media-card.wide { border-radius: 10px; }
-      .media-card.showcase-card.wide {
-        grid-column: auto;
-        width: 100%;
-        aspect-ratio: 9 / 16;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header class="nav">
-    <a class="brand" href="index.html#home" aria-label="GlanzWerkstatt Startseite">
-      <span class="brand-mark"><img src="assets/images/brand/logo-primary.jpg" alt="GlanzWerkstatt Logo"></span>
-      <span>GlanzWerkstatt</span>
-    </a>
-    <nav class="links" id="galleryNavLinks" aria-label="Galerie Navigation">
-      <a href="index.html#leistungen">Leistungen</a>
-      <a href="index.html#preise">Preise</a>
-      <a href="#showcase">Showcase</a>
-      <a href="#bilder">Bilder</a>
-      <a href="#videos">Videos</a>
-      <a href="index.html#kontakt">Kontakt</a>
-    </nav>
-    <a class="pill" href="index.html#home">Startseite</a>
-    <button class="menu" id="galleryMenuBtn" type="button" aria-label="Menü öffnen" aria-controls="galleryNavLinks" aria-expanded="false">☰</button>
-  </header>
+      <main>
+        <section class="container gallery-intro" id="showcase">
+          <div>
+            <a class="line-link back" href="index.html#home">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12h18m-7-7 7 7-7 7" />
+              </svg>
+              Startseite
+            </a>
+            <h1>
+              Aus der
+              <br />
+              Werkstatt.
+            </h1>
+            <p>
+              Entdecke die Fahrzeuge aus unserer Werkstatt in Alzey oder schau
+              uns beim Reifenwechsel zu.
+            </p>
+            <div class="actions">
+              <a class="btn" href="#bilder">
+                Fahrzeuge ansehen
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 3v18m-7-7 7 7 7-7" />
+                </svg>
+              </a>
+              <a class="line-link" href="index.html#kontakt">
+                Termin anfragen
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M5 5h14v14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="stills">
+            <img
+              class="print"
+              src="assets/preview/ford-f150-front-detail.webp"
+              alt="Ford F-150 mit dem Werkstattschild in Alzey"
+            />
+            <article
+              class="media-card video-card showcase-card"
+              aria-label="Showcase-Video mit 59 Sekunden"
+            >
+              <video
+                aria-label="Werkstattfilm · 59 Sek."
+                controls
+                preload="none"
+                playsinline
+                poster="assets/preview/showcase-59-sekunden.webp"
+                src="assets/videos/gallery/2026/showcase-59-sekunden.mp4"
+              ></video>
+              <span class="tag">Werkstattfilm · 59 Sek.</span>
+            </article>
+          </div>
+        </section>
+        <nav class="album-nav" aria-label="Galerie">
+          <a href="#showcase">Film</a>
+          <a href="#bilder">Porsche</a>
+          <a href="#bmw">BMW</a>
+          <a href="#videos">Weitere Arbeiten</a>
+        </nav>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="eyebrow"><span class="dot"></span> Galerie · Fahrzeuge & Arbeiten</div>
-        <h1>Aufbereitung, die man <span class="gradient">sehen kann.</span></h1>
-        <p class="lead">Echte Fahrzeuge, echte Arbeitsschritte und Ergebnisse aus der GlanzWerkstatt in Alzey – nach Fahrzeug und Arbeitsschwerpunkt geordnet.</p>
-        <div class="actions">
-          <a class="btn" href="#showcase">Showcase ansehen</a>
-          <a class="btn secondary" href="#bilder">Fahrzeuge ansehen</a>
-          <a class="btn secondary" href="index.html#kontakt">Termin anfragen</a>
-        </div>
-      </div>
-    </section>
+        <section class="section" id="bilder">
+          <div class="container">
+            <div class="section-head">
+              <h2>Porsche</h2>
+              <p>Vom Lackfinish bis zur Einstiegsleiste.</p>
+            </div>
+            <div class="media-grid" id="porsche">
+              <article
+                class="media-card wide"
+                data-img="assets/images/gallery/2026/porsche-showroom-rear.jpg"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/preview/porsche-showroom-rear.webp"
+                  alt="Porsche von hinten in der Werkstatt"
+                />
+                <span class="tag">Porsche · Finish</span>
+              </article>
+              <article
+                class="media-card"
+                data-img="assets/images/gallery/2026/porsche-side-detail.jpg"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/preview/porsche-side-detail.webp"
+                  alt="Porsche Seitenpartie und Felge"
+                />
+                <span class="tag">Porsche · Detail</span>
+              </article>
+              <article
+                class="media-card"
+                data-img="assets/images/gallery/2026/porsche-rear-detail.jpg"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/preview/porsche-rear-detail.webp"
+                  alt="Porsche Heckdetail"
+                />
+                <span class="tag">Porsche · Heck</span>
+              </article>
+              <article
+                class="media-card"
+                data-img="assets/images/gallery/2026/porsche-crest-detail.jpg"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/preview/porsche-crest-detail.webp"
+                  alt="Porsche Wappen auf dem Lack"
+                />
+                <span class="tag">Porsche · Lackdetail</span>
+              </article>
+              <article class="media-card video-card">
+                <video
+                  aria-label="Porsche · Lackfinish"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="assets/preview/whatsapp-09-57.webp"
+                  src="assets/videos/gallery/2026/whatsapp-09-57.mp4"
+                ></video>
+                <span class="tag">Porsche · Lackfinish</span>
+              </article>
+            </div>
+            <div class="media-grid continuation">
+              <article
+                class="media-card"
+                data-img="assets/images/gallery/2026/porsche-interior-rear-seat.jpg"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/preview/porsche-interior-rear-seat.webp"
+                  alt="Gepflegter Porsche Innenraum im Fond"
+                />
+                <span class="tag">Porsche · Innenraum</span>
+              </article>
+              <article
+                class="media-card"
+                data-img="assets/images/gallery/2026/porsche-interior-footwell.jpg"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/preview/porsche-interior-footwell.webp"
+                  alt="Porsche Fußraum und Einstiegsleiste"
+                />
+                <span class="tag">Porsche · Innenraum</span>
+              </article>
+              <article
+                class="media-card"
+                data-img="assets/images/gallery/2026/porsche-blue-hood.jpg"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/preview/porsche-blue-hood.webp"
+                  alt="Blauer Porsche mit glänzendem Lack"
+                />
+                <span class="tag">Porsche · Glanz</span>
+              </article>
+              <article
+                class="media-card"
+                data-img="assets/images/gallery/2026/porsche-workshop.jpg"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/preview/porsche-workshop.webp"
+                  alt="Blauer Porsche in der Werkstatt"
+                />
+                <span class="tag">Porsche · Werkstatt</span>
+              </article>
+              <article class="media-card video-card">
+                <video
+                  aria-label="Porsche · Video"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="assets/preview/porsche-aufbereitung.webp"
+                  src="assets/videos/gallery/2026/porsche-aufbereitung.mp4"
+                ></video>
+                <span class="tag">Porsche · Video</span>
+              </article>
+              <article class="media-card video-card">
+                <video
+                  aria-label="Taycan · Finish"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="assets/preview/taycan-finish.webp"
+                  src="assets/videos/gallery/2026/taycan-finish.mp4"
+                ></video>
+                <span class="tag">Taycan · Finish</span>
+              </article>
+            </div>
 
-    <section class="section" id="showcase">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Showcase.</h2>
-          <p>59 Sekunden GlanzWerkstatt: ein kompakter Einblick in Fahrzeug, Finish und die Arbeitsschritte dazwischen.</p>
-        </div>
-        <div class="media-grid reveal">
-          <article class="media-card wide video-card showcase-card" aria-label="Showcase-Video mit 59 Sekunden">
-            <video controls preload="metadata" playsinline src="assets/videos/gallery/2026/showcase-59-sekunden.mp4"></video>
-            <span class="shine"></span>
-            <span class="tag">Showcase · 59 Sekunden</span>
-          </article>
-        </div>
-      </div>
-    </section>
+            <div class="section-head" id="bmw">
+              <h2>BMW</h2>
+              <p>
+                Politur, Innenraum und Werkstattarbeit – unterschiedliche
+                Schritte, nach Fahrzeug zusammengefasst.
+              </p>
+            </div>
+            <div class="media-grid">
+              <article class="media-card video-card">
+                <video
+                  aria-label="BMW · Finish"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="assets/preview/bmw-final.webp"
+                  src="assets/videos/gallery/2026/bmw-final.mp4"
+                ></video>
+                <span class="tag">BMW · Finish</span>
+              </article>
+              <article class="media-card video-card">
+                <video
+                  aria-label="BMW E60 · Politur"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="assets/preview/bmw-e60-politur.webp"
+                  src="assets/videos/gallery/2026/bmw-e60-politur.mp4"
+                ></video>
+                <span class="tag">BMW E60 · Politur</span>
+              </article>
+              <article class="media-card video-card">
+                <video
+                  aria-label="BMW · Werkstatt"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="assets/preview/bmw-oelwechsel.webp"
+                  src="assets/videos/gallery/2026/bmw-oelwechsel.mp4"
+                ></video>
+                <span class="tag">BMW · Werkstatt</span>
+              </article>
+              <article class="media-card video-card">
+                <video
+                  aria-label="BMW M4 · Politur"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="assets/preview/m4-politur.webp"
+                  src="assets/videos/gallery/2026/m4-politur.mp4"
+                ></video>
+                <span class="tag">BMW M4 · Politur</span>
+              </article>
+            </div>
+          </div>
+        </section>
 
-    <section class="section" id="bilder">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Fahrzeuge.</h2>
-          <p>Mehrere Aufnahmen eines Fahrzeugs bleiben zusammen, damit der Unterschied zwischen Detail, Innenraum und Finish schnell erkennbar bleibt.</p>
-        </div>
-        <div class="media-grid reveal" id="porsche">
-          <article class="media-card wide" data-img="assets/images/gallery/2026/porsche-showroom-rear.jpg"><img loading="lazy" src="assets/images/gallery/2026/porsche-showroom-rear.jpg" alt="Porsche von hinten in der Werkstatt"><span class="shine"></span><span class="tag">Porsche · Finish</span></article>
-          <article class="media-card" data-img="assets/images/gallery/2026/porsche-side-detail.jpg"><img loading="lazy" src="assets/images/gallery/2026/porsche-side-detail.jpg" alt="Porsche Seitenpartie und Felge"><span class="shine"></span><span class="tag">Porsche · Detail</span></article>
-          <article class="media-card" data-img="assets/images/gallery/2026/porsche-rear-detail.jpg"><img loading="lazy" src="assets/images/gallery/2026/porsche-rear-detail.jpg" alt="Porsche Heckdetail"><span class="shine"></span><span class="tag">Porsche · Heck</span></article>
-          <article class="media-card" data-img="assets/images/gallery/2026/porsche-crest-detail.jpg"><img loading="lazy" src="assets/images/gallery/2026/porsche-crest-detail.jpg" alt="Porsche Wappen auf dem Lack"><span class="shine"></span><span class="tag">Porsche · Lackdetail</span></article>
-          <article class="media-card" data-img="assets/images/gallery/2026/porsche-hood-detail.jpg"><img loading="lazy" src="assets/images/gallery/2026/porsche-hood-detail.jpg" alt="Glänzende Porsche Motorhaube"><span class="shine"></span><span class="tag">Porsche · Lackfinish</span></article>
-          <article class="media-card" data-img="assets/images/gallery/2026/porsche-interior-rear-seat.jpg"><img loading="lazy" src="assets/images/gallery/2026/porsche-interior-rear-seat.jpg" alt="Gepflegter Porsche Innenraum im Fond"><span class="shine"></span><span class="tag">Porsche · Innenraum</span></article>
-          <article class="media-card" data-img="assets/images/gallery/2026/porsche-interior-footwell.jpg"><img loading="lazy" src="assets/images/gallery/2026/porsche-interior-footwell.jpg" alt="Porsche Fußraum und Einstiegsleiste"><span class="shine"></span><span class="tag">Porsche · Innenraum</span></article>
-          <article class="media-card" data-img="assets/images/gallery/2026/porsche-blue-hood.jpg"><img loading="lazy" src="assets/images/gallery/2026/porsche-blue-hood.jpg" alt="Blauer Porsche mit glänzendem Lack"><span class="shine"></span><span class="tag">Porsche · Glanz</span></article>
-          <article class="media-card" data-img="assets/images/gallery/2026/porsche-workshop.jpg"><img loading="lazy" src="assets/images/gallery/2026/porsche-workshop.jpg" alt="Blauer Porsche in der Werkstatt"><span class="shine"></span><span class="tag">Porsche · Werkstatt</span></article>
-          <article class="media-card video-card"><video controls preload="metadata" playsinline src="assets/videos/gallery/2026/porsche-aufbereitung.mp4"></video><span class="shine"></span><span class="tag">Porsche · Video</span></article>
-          <article class="media-card video-card"><video controls preload="metadata" playsinline src="assets/videos/gallery/2026/taycan-finish.mp4"></video><span class="shine"></span><span class="tag">Taycan · Finish</span></article>
-        </div>
+        <section class="section" id="videos">
+          <div class="container">
+            <div class="section-head">
+              <h2>Weitere Arbeiten</h2>
+              <p>Vom Ford F-150 bis zum Audi S7.</p>
+            </div>
+            <div class="media-grid">
+              <article class="media-card video-card">
+                <video
+                  aria-label="Ford F-150 · Aufbereitung"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="assets/preview/f150-aufbereitung.webp"
+                  src="assets/videos/gallery/2026/f150-aufbereitung.mp4"
+                ></video>
+                <span class="tag">Ford F-150 · Aufbereitung</span>
+              </article>
+              <article
+                class="media-card"
+                data-img="assets/images/gallery/2026/ford-f150-front.jpg"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/preview/ford-f150-front.webp"
+                  alt="Ford F-150 von vorne"
+                />
+                <span class="tag">Ford F-150 · Front</span>
+              </article>
+              <article
+                class="media-card"
+                data-img="assets/images/gallery/2026/ford-f150-front-detail.jpg"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/preview/ford-f150-front-detail.webp"
+                  alt="Ford F-150 Frontdetail"
+                />
+                <span class="tag">Ford F-150 · Detail</span>
+              </article>
+              <article
+                class="media-card"
+                data-img="assets/images/gallery/2026/ford-f150-workshop.jpg"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/preview/ford-f150-workshop.webp"
+                  alt="Ford F-150 vor der GlanzWerkstatt"
+                />
+                <span class="tag">Ford F-150 · Werkstatt</span>
+              </article>
+              <article class="media-card video-card">
+                <video
+                  aria-label="F-Type · Finish"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="assets/preview/f-type-finish.webp"
+                  src="assets/videos/gallery/2026/f-type-finish.mp4"
+                ></video>
+                <span class="tag">F-Type · Finish</span>
+              </article>
+              <article class="media-card video-card">
+                <video
+                  aria-label="Passat · Aufbereitung"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="assets/preview/passat-aufbereitung.webp"
+                  src="assets/videos/gallery/2026/passat-aufbereitung.mp4"
+                ></video>
+                <span class="tag">Passat · Aufbereitung</span>
+              </article>
+              <article class="media-card video-card">
+                <video
+                  aria-label="Audi S7 · Finish"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="assets/preview/s7-finish.webp"
+                  src="assets/videos/gallery/2026/s7-finish.mp4"
+                ></video>
+                <span class="tag">Audi S7 · Finish</span>
+              </article>
+              <article class="media-card video-card">
+                <video
+                  aria-label="BMW X1 · Innenraum"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="assets/preview/x1-innenraum.webp"
+                  src="assets/videos/gallery/2026/x1-innenraum.mp4"
+                ></video>
+                <span class="tag">BMW X1 · Innenraum</span>
+              </article>
+              <article
+                class="media-card"
+                data-img="assets/images/gallery/2026/porsche-hood-detail.jpg"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/preview/porsche-hood-detail.webp"
+                  alt="Hochglanzlack am Jaguar"
+                />
+                <span class="tag">Jaguar · Lackfinish</span>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
 
-        <div class="section-head reveal" id="bmw" style="margin-top: 64px;">
-          <h2>BMW.</h2>
-          <p>Politur, Innenraum und Werkstattarbeit – unterschiedliche Schritte, nach Fahrzeug zusammengefasst.</p>
+      <footer>
+        <div class="container footer-grid">
+          <a href="index.html#home" aria-label="GlanzWerkstatt Startseite">
+            <img
+              src="assets/preview/logo.webp"
+              alt="GlanzWerkstatt"
+              width="170"
+              loading="lazy"
+            />
+          </a>
+          <div>
+            <p>
+              ©
+              <span id="year"></span>
+              GlanzWerkstatt Alzey. Alle Rechte vorbehalten.
+            </p>
+            <nav aria-label="Weitere Links">
+              <a href="index.html#ablauf">Ablauf</a>
+              <a href="index.html#rechtliches">Rechtliches</a>
+              <a
+                href="https://www.instagram.com/glanzwerkstatt_alzey"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram
+              </a>
+            </nav>
+          </div>
+          <a class="circle up" href="#showcase" aria-label="Nach oben">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 3v18m-7-7 7 7 7-7" />
+            </svg>
+          </a>
         </div>
-        <div class="media-grid reveal">
-          <article class="media-card video-card"><video controls preload="metadata" playsinline poster="assets/videos/gallery/2026/bmw-final-poster.jpg" src="assets/videos/gallery/2026/bmw-final.mp4"></video><span class="shine"></span><span class="tag">BMW · Finish</span></article>
-          <article class="media-card video-card"><video controls preload="metadata" playsinline src="assets/videos/gallery/2026/bmw-e60-politur.mp4"></video><span class="shine"></span><span class="tag">BMW E60 · Politur</span></article>
-          <article class="media-card video-card"><video controls preload="metadata" playsinline src="assets/videos/gallery/2026/bmw-oelwechsel.mp4"></video><span class="shine"></span><span class="tag">BMW · Werkstatt</span></article>
-          <article class="media-card video-card"><video controls preload="metadata" playsinline poster="assets/videos/gallery/2026/m4-politur-poster.jpg" src="assets/videos/gallery/2026/m4-politur.mp4"></video><span class="shine"></span><span class="tag">BMW M4 · Politur</span></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="videos">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Weitere Arbeiten.</h2>
-          <p>Weitere Fahrzeuge und Werkstattmomente aus den gelieferten Aufnahmen – jeweils als eigener Arbeitsschwerpunkt gekennzeichnet.</p>
-        </div>
-        <div class="media-grid reveal">
-          <article class="media-card video-card"><video controls preload="metadata" playsinline src="assets/videos/gallery/2026/f150-aufbereitung.mp4"></video><span class="shine"></span><span class="tag">Ford F-150 · Aufbereitung</span></article>
-          <article class="media-card" data-img="assets/images/gallery/2026/ford-f150-front.jpg"><img loading="lazy" src="assets/images/gallery/2026/ford-f150-front.jpg" alt="Ford F-150 von vorne"><span class="shine"></span><span class="tag">Ford F-150 · Front</span></article>
-          <article class="media-card" data-img="assets/images/gallery/2026/ford-f150-front-detail.jpg"><img loading="lazy" src="assets/images/gallery/2026/ford-f150-front-detail.jpg" alt="Ford F-150 Frontdetail"><span class="shine"></span><span class="tag">Ford F-150 · Detail</span></article>
-          <article class="media-card" data-img="assets/images/gallery/2026/ford-f150-workshop.jpg"><img loading="lazy" src="assets/images/gallery/2026/ford-f150-workshop.jpg" alt="Ford F-150 vor der GlanzWerkstatt"><span class="shine"></span><span class="tag">Ford F-150 · Werkstatt</span></article>
-          <article class="media-card video-card"><video controls preload="metadata" playsinline src="assets/videos/gallery/2026/f-type-finish.mp4"></video><span class="shine"></span><span class="tag">F-Type · Finish</span></article>
-          <article class="media-card video-card"><video controls preload="metadata" playsinline src="assets/videos/gallery/2026/passat-aufbereitung.mp4"></video><span class="shine"></span><span class="tag">Passat · Aufbereitung</span></article>
-          <article class="media-card video-card"><video controls preload="metadata" playsinline src="assets/videos/gallery/2026/s7-finish.mp4"></video><span class="shine"></span><span class="tag">Audi S7 · Finish</span></article>
-          <article class="media-card video-card"><video controls preload="metadata" playsinline src="assets/videos/gallery/2026/x1-innenraum.mp4"></video><span class="shine"></span><span class="tag">BMW X1 · Innenraum</span></article>
-          <article class="media-card video-card"><video controls preload="metadata" playsinline src="assets/videos/gallery/2026/whatsapp-09-57.mp4"></video><span class="shine"></span><span class="tag">Werkstattmoment · Video</span></article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-grid">
-      <a class="brand" href="index.html#home">
-        <span class="brand-mark"><img src="assets/images/brand/logo-primary.jpg" alt="GlanzWerkstatt Logo"></span>
-        <span>GlanzWerkstatt</span>
-      </a>
-      <p>© <span id="year"></span> GlanzWerkstatt Alzey. Alle Rechte vorbehalten. · <a href="https://www.instagram.com/glanzwerkstatt_alzey" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </footer>
     </div>
-  </footer>
+    <aside class="contact-dock" aria-label="Direkter Kontakt">
+      <a href="index.html#kontakt">Termin anfragen</a>
+      <div class="socials">
+        <a
+          class="social"
+          href="https://wa.me/4915128823940"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp öffnen"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.8L.2 24l6.6-1.7a11.8 11.8 0 0 0 5.3 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3Zm-8.3 18.1h-.1c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.9 1 1-3.8-.2-.3a9.8 9.8 0 1 1 8.3 4.6Zm5.4-7.3c-.3-.2-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.8 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.3-.3-.5.3-.5.8-1.6.1-.2.1-.4 0-.6l-.8-2c-.2-.5-.4-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.3 3.6 5.6 4.9 2.1.8 2.5.6 3 .5.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.3Z"
+            />
+          </svg>
+        </a>
+        <a
+          class="social"
+          href="https://www.instagram.com/glanzwerkstatt_alzey"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram öffnen"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect
+              x="3"
+              y="3"
+              width="18"
+              height="18"
+              rx="5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <circle
+              cx="12"
+              cy="12"
+              r="4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+          </svg>
+        </a>
+      </div>
+    </aside>
 
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
-    <h2 id="modalTitle" hidden>Galeriebild</h2>
-    <button id="modalClose" type="button" aria-label="Galerie schließen">×</button>
-    <div class="modal-stage"><img id="modalImg" alt="Galerie Bild"></div>
-  </div>
+    <dialog id="film" aria-label="Video">
+      <button
+        type="button"
+        class="circle close"
+        aria-label="Video schließen"
+        autofocus
+      >
+        ×
+      </button>
+    </dialog>
+    <div
+      class="modal"
+      id="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="modalTitle"
+    >
+      <h2 id="modalTitle" hidden>Galeriebild</h2>
+      <button id="modalClose" type="button" aria-label="Galerie schließen">
+        ×
+      </button>
+      <button class="circle prev" aria-label="Vorheriges Foto">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" />
+        </svg>
+      </button>
+      <button class="circle next" aria-label="Nächstes Foto">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" />
+        </svg>
+      </button>
+      <div class="modal-stage" aria-live="polite">
+        <img id="modalImg" alt="Galerie Bild" />
+      </div>
+    </div>
 
-  <script>
-    const galleryMenuBtn = document.getElementById('galleryMenuBtn');
-    const galleryNavLinks = document.getElementById('galleryNavLinks');
-    const closeGalleryMenu = () => {
-      if (!galleryMenuBtn || !galleryNavLinks) return;
-      galleryNavLinks.classList.remove('open');
-      galleryMenuBtn.setAttribute('aria-expanded', 'false');
-      galleryMenuBtn.setAttribute('aria-label', 'Menü öffnen');
-      galleryMenuBtn.textContent = '☰';
-    };
-    galleryMenuBtn?.addEventListener('click', () => {
-      const isOpen = galleryNavLinks.classList.toggle('open');
-      galleryMenuBtn.setAttribute('aria-expanded', String(isOpen));
-      galleryMenuBtn.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
-      galleryMenuBtn.textContent = isOpen ? '×' : '☰';
-    });
-    galleryNavLinks?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeGalleryMenu));
+    <script>
+      const modal = document.getElementById("modal");
+      const modalImg = document.getElementById("modalImg");
+      const modalClose = document.getElementById("modalClose");
+      let lastFocusedCard = null;
+      const closeGalleryModal = () => {
+        if (!modal) return;
+        modal.classList.remove("show");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        queueMicrotask(() => lastFocusedCard?.focus());
+      };
+      const openGalleryModal = (card) => {
+        if (!modal || !modalImg || !card.dataset.img) return;
+        lastFocusedCard = card;
+        modalImg.src = card.dataset.img;
+        modalImg.alt =
+          card.querySelector("img")?.alt || "Galeriebild GlanzWerkstatt";
+        modal.classList.add("show");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        modalClose?.focus();
+      };
 
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    const revealItems = [...document.querySelectorAll('.reveal')];
-    if ('IntersectionObserver' in window) {
-      const reveal = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            reveal.unobserve(entry.target);
+      document.querySelectorAll("[data-img]").forEach((card) => {
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.addEventListener("click", () => openGalleryModal(card));
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openGalleryModal(card);
           }
         });
-      }, { threshold: .14 });
-      revealItems.forEach((element) => reveal.observe(element));
-    } else {
-      revealItems.forEach((element) => element.classList.add('active'));
-    }
-    setTimeout(() => revealItems.forEach((element) => element.classList.add('active')), 1400);
-
-    const modal = document.getElementById('modal');
-    const modalImg = document.getElementById('modalImg');
-    const modalClose = document.getElementById('modalClose');
-    let lastFocusedCard = null;
-    const closeGalleryModal = () => {
-      if (!modal) return;
-      modal.classList.remove('show');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('modal-open');
-      lastFocusedCard?.focus();
-    };
-    const openGalleryModal = (card) => {
-      if (!modal || !modalImg || !card.dataset.img) return;
-      lastFocusedCard = card;
-      modalImg.src = card.dataset.img;
-      modalImg.alt = card.querySelector('img')?.alt || 'Galeriebild GlanzWerkstatt';
-      modal.classList.add('show');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('modal-open');
-      modalClose?.focus();
-    };
-
-    document.querySelectorAll('[data-img]').forEach((card) => {
-      card.tabIndex = 0;
-      card.setAttribute('role', 'button');
-      card.addEventListener('click', () => openGalleryModal(card));
-      card.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          openGalleryModal(card);
+      });
+      modalClose?.addEventListener("click", closeGalleryModal);
+      modal?.addEventListener("click", (event) => {
+        if (event.target === modal) closeGalleryModal();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          if (modal?.classList.contains("show")) closeGalleryModal();
         }
       });
-    });
-    modalClose?.addEventListener('click', closeGalleryModal);
-    modal?.addEventListener('click', (event) => {
-      if (event.target === modal) closeGalleryModal();
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeGalleryMenu();
-        if (modal?.classList.contains('show')) closeGalleryModal();
-      }
-    });
-  </script>
-</body>
+    </script>
+  </body>
 </html>

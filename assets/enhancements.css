@@ -1,0 +1,296 @@
+:root {
+  --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
+  --dock: calc(68px + env(safe-area-inset-bottom, 0px));
+}
+.page-scroll {
+  height: calc(100dvh - var(--dock));
+  overflow: auto;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header);
+  overscroll-behavior-y: contain;
+}
+body.modal-open .page-scroll,
+body:has(dialog[open]) .page-scroll {
+  overflow: hidden;
+}
+.contact-dock {
+  height: var(--dock);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px max(5%, env(safe-area-inset-right))
+    calc(8px + env(safe-area-inset-bottom)) max(5%, env(safe-area-inset-left));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.contact-dock > a {
+  color: var(--gold);
+  font-size: 0.875rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.contact-dock .socials {
+  margin: 0;
+  gap: 10px;
+}
+.contact-dock .social {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ecc98766;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.contact-dock svg {
+  width: 21px;
+  height: 21px;
+}
+a,
+button,
+summary {
+  transition:
+    color 200ms var(--ease),
+    background-color 200ms var(--ease),
+    border-color 200ms var(--ease),
+    scale 150ms var(--ease),
+    opacity 200ms var(--ease);
+}
+:is(button, .btn, .circle, .social):active {
+  scale: 0.96;
+}
+:focus-visible {
+  transition: outline-offset 150ms var(--ease);
+  outline-offset: 5px;
+}
+.links a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 7px;
+  transition:
+    text-decoration-color 220ms var(--ease),
+    color 220ms var(--ease);
+}
+.links a:hover,
+.links a:focus-visible {
+  text-decoration-color: var(--gold);
+}
+@media (hover: hover) {
+  .contact-dock .social:hover {
+    background: #ecc9871a;
+    border-color: var(--gold);
+  }
+  a:hover svg,
+  button:hover svg {
+    transform: translateY(-1px);
+  }
+}
+a svg,
+button svg {
+  transition: transform 200ms var(--ease);
+}
+@media (max-width: 1080px) {
+  .links {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition:
+      opacity 260ms var(--ease),
+      transform 260ms var(--ease),
+      visibility 260ms;
+    max-height: calc(100dvh - var(--header) - var(--dock));
+  }
+  .links.open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+@supports (interpolate-size: allow-keywords) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      height 280ms var(--ease),
+      opacity 220ms var(--ease),
+      content-visibility 280ms allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+.modal,
+.map-popover,
+dialog {
+  opacity: 0;
+  transition:
+    opacity 260ms var(--ease),
+    display 260ms allow-discrete,
+    overlay 260ms allow-discrete;
+}
+.modal.show,
+.map-popover.show,
+dialog[open] {
+  opacity: 1;
+}
+@starting-style {
+  .modal.show,
+  .map-popover.show,
+  dialog[open] {
+    opacity: 0;
+  }
+}
+dialog::backdrop {
+  transition:
+    background-color 260ms var(--ease),
+    display 260ms allow-discrete,
+    overlay 260ms allow-discrete;
+}
+@keyframes gentle-entry {
+  from {
+    opacity: 0.25;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.contact-dock .socials,
+.revealed {
+  animation: gentle-entry 320ms var(--ease) both;
+}
+.reviews {
+  padding-block: var(--space);
+  border-top: 1px solid var(--line);
+}
+.reviews-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 8vw;
+}
+.reviews h2 {
+  margin-bottom: 24px;
+}
+.review-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.review-status {
+  color: var(--soft);
+  max-width: 48ch;
+}
+.review-total {
+  font-family: var(--display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1.1;
+}
+.review-entry {
+  padding-block: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.review-entry:first-child {
+  padding-top: 0;
+}
+.review-entry blockquote {
+  margin: 16px 0;
+  font-size: 1.05rem;
+  white-space: pre-line;
+}
+.review-meta {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+.review-stars {
+  color: var(--gold);
+  letter-spacing: 0.12em;
+}
+.google-attribution {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  margin-top: 24px;
+}
+.reviews [hidden] {
+  display: none;
+}
+@media (max-width: 768px) {
+  .reviews-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .review-actions .btn {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::details-content {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.hero {
+  min-height: max(
+    540px,
+    calc(100svh - var(--header) - var(--consent, 0px) - var(--dock))
+  );
+}
+.contact-dock .social:first-child svg path {
+  stroke: none;
+}
+.reviews-layout:has([data-reviews]:empty) {
+  grid-template-columns: 1fr;
+}
+.reviews-layout:has([data-reviews]:empty) > div:first-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8vw;
+  align-items: center;
+}
+.reviews-layout:has([data-reviews]:empty) h2 {
+  grid-row: 1 / 4;
+  margin: 0;
+}
+.reviews-layout:has([data-reviews]:empty) [data-summary]:empty,
+.reviews-layout:has([data-reviews]:empty) [data-attribution]:empty,
+[data-reviews]:empty {
+  display: none;
+}
+@media (max-width: 768px) {
+  .reviews-layout:has([data-reviews]:empty) > div:first-child {
+    display: block;
+  }
+  .reviews-layout:has([data-reviews]:empty) h2 {
+    margin-bottom: 24px;
+  }
+}
+@media print {
+  .page-scroll {
+    height: auto;
+    overflow: visible;
+  }
+  .contact-dock {
+    display: none;
+  }
+}

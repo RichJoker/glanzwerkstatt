@@ -1,1718 +1,1486 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GlanzWerkstatt Alzey | Fahrzeugaufbereitung & KFZ-Service</title>
-  <meta name="description" content="GlanzWerkstatt Alzey - Fahrzeugaufbereitung, Lackpflege, Reifenservice und KFZ-Service in Alzey." />
-  <link rel="icon" href="assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #05070a;
-      --soft: #0a0d12;
-      --panel: rgba(16,20,27,.92);
-      --panel-strong: rgba(21,26,35,.96);
-      --text: #f8f5ea;
-      --muted: #aeb7c5;
-      --line: rgba(255,255,255,.14);
-      --gold: #d8b86f;
-      --gold-bright: #ffe2a0;
-      --gold-soft: rgba(216,184,111,.18);
-      --cyan: #8ce7ff;
-      --max: 1220px;
-      --shadow: 0 18px 48px rgba(0,0,0,.28);
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GlanzWerkstatt Alzey | Fahrzeugaufbereitung & KFZ-Service</title>
+    <meta
+      name="description"
+      content="GlanzWerkstatt Alzey - Fahrzeugaufbereitung, Lackpflege, Reifenservice und KFZ-Service in Alzey."
+    />
+    <link rel="icon" href="assets/favicon.png" />
+    <link
+      rel="preload"
+      as="font"
+      href="assets/fonts/cormorant-garamond.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/enhancements.css" />
+    <script defer src="assets/site.js"></script>
+    <script defer src="assets/reviews-config.js"></script>
+    <script defer src="assets/reviews.js"></script>
+  </head>
+  <body>
+    <div class="page-scroll">
+      <header class="nav">
+        <div class="wrap bar">
+          <a class="brand" href="#home" aria-label="GlanzWerkstatt Startseite">
+            <span class="crest" aria-hidden="true"></span>
+            GlanzWerkstatt
+          </a>
+          <button
+            class="menu"
+            id="menuBtn"
+            type="button"
+            aria-label="Menü öffnen"
+            aria-controls="navLinks"
+            aria-expanded="false"
+          ></button>
+          <nav class="links" id="navLinks" aria-label="Hauptnavigation">
+            <a href="#leistungen">Leistungen</a>
+            <a href="#pakete">Pakete</a>
+            <a href="#preise">Preise</a>
+            <a href="galerie.html">Galerie</a>
+            <a href="#kontakt">Kontakt</a>
+            <a class="more" href="#ablauf">Ablauf</a>
+            <a class="more" href="#rechtliches">Rechtliches</a>
+            <a
+              class="more"
+              href="https://wa.me/4915128823940"
+              target="_blank"
+              rel="noopener noreferrer"
+              >WhatsApp</a
+            >
+            <a
+              class="more"
+              href="https://www.instagram.com/glanzwerkstatt_alzey"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+          </nav>
+          <a
+            class="call"
+            href="tel:+4915128823940"
+            aria-label="0151 288 239 40 anrufen"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M7 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a19 19 0 0 1-7-7l2-2Z"
+              />
+            </svg>
+            <span>0151 288 239 40</span>
+          </a>
+        </div>
+      </header>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    * {
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-    }
-    html { scroll-behavior: smooth; background: #03060c; }
-    body {
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: #03060c;
-      background:
-        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
-        linear-gradient(rgba(216,184,111,.048) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(216,184,111,.048) 1px, transparent 1px),
-        radial-gradient(circle at 8% 12%, rgba(216,184,111,.24), transparent 24%),
-        radial-gradient(circle at 0% 34%, rgba(63,222,255,.13), transparent 30%),
-        radial-gradient(circle at 92% 78%, rgba(70,58,140,.26), transparent 34%),
-        linear-gradient(45deg, rgba(216,184,111,.14) 0%, rgba(33,37,43,.08) 42%, rgba(7,10,18,.08) 70%),
-        linear-gradient(180deg, #070b14 0%, #050912 44%, #03060c 100%);
-      background-size:
-        64px 64px,
-        64px 64px,
-        192px 192px,
-        192px 192px,
-        100% 100%,
-        100% 100%,
-        100% 100%,
-        100% 100%,
-        100% 100%;
-      background-position:
-        0 0,
-        0 0,
-        -1px -1px,
-        -1px -1px,
-        center,
-        center,
-        center,
-        center,
-        center;
-      background-attachment: fixed;
-      color: var(--text);
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-    body.modal-open { overflow: hidden; }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, transparent, rgba(216,184,111,.12) 18%, transparent 42%),
-        linear-gradient(180deg, rgba(255,255,255,.035), transparent 24%);
-      mask-image: linear-gradient(135deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.7) 46%, transparent 82%);
-      z-index: -1;
-    }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: auto -18% -34% -10%;
-      height: 82vh;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 12% 72%, rgba(216,184,111,.34), transparent 44%),
-        radial-gradient(ellipse at 82% 80%, rgba(63,57,135,.28), transparent 48%),
-        linear-gradient(45deg, rgba(216,184,111,.2), rgba(88,95,110,.08) 52%, transparent 78%);
-      filter: blur(42px);
-      opacity: .82;
-      z-index: -1;
-      animation: goldFade 12s ease-in-out infinite alternate;
-    }
-    @keyframes goldFade {
-      from { transform: translate3d(-2%, 2%, 0); opacity: .68; }
-      to { transform: translate3d(4%, -4%, 0); opacity: .9; }
-    }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    :focus-visible {
-      outline: 3px solid var(--gold-bright);
-      outline-offset: 3px;
-    }
-    section { padding: 96px 0; scroll-margin-top: 118px; }
-    .container { width: min(var(--max), calc(100vw - 34px)); margin: auto; }
-    .serif { font-family: Cinzel, Georgia, serif; }
-    .gold { color: var(--gold-bright); }
-
-    .nav {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(var(--max), calc(100vw - 26px));
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 10px 13px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: rgba(7,10,15,.98);
-      box-shadow: 0 12px 34px rgba(0,0,0,.28);
-      transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
-    }
-    .nav:hover {
-      border-color: rgba(216,184,111,.28);
-      box-shadow: 0 14px 38px rgba(0,0,0,.32);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      min-width: max-content;
-      font-weight: 900;
-    }
-    .brand-mark {
-      width: 54px;
-      height: 54px;
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 50%;
-      overflow: hidden;
-      background: #05070a;
-      box-shadow: none;
-      transition: border-color .2s ease;
-    }
-    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
-    .brand:hover .brand-mark {
-      border-color: rgba(216,184,111,.42);
-    }
-    .brand span {
-      font-family: Cinzel, Georgia, serif;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gold-bright);
-    }
-    .links { display: flex; gap: 5px; align-items: center; }
-    .links a {
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 850;
-      padding: 10px 12px;
-      border-radius: 7px;
-      transition: .22s ease;
-    }
-    .links a:hover {
-      background: rgba(216,184,111,.13);
-      color: #fff;
-      box-shadow: inset 0 0 0 1px rgba(216,184,111,.2), 0 10px 28px rgba(216,184,111,.08);
-    }
-    .btn {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      border: 0;
-      cursor: pointer;
-      border-radius: 999px;
-      padding: 14px 20px;
-      font-weight: 950;
-      background: var(--gold-bright);
-      color: #130f07;
-      box-shadow: 0 8px 20px rgba(0,0,0,.2);
-      transition: transform .2s ease, background .2s ease;
-      animation: none;
-    }
-    .btn::before {
-      display: none;
-    }
-    .btn:hover {
-      transform: translateY(-3px);
-      background: #f4d27f;
-      box-shadow: 0 10px 24px rgba(0,0,0,.26);
-    }
-    .btn.secondary {
-      background: rgba(255,255,255,.08);
-      color: #fff;
-      border: 1px solid var(--line);
-      box-shadow: none;
-      animation: none;
-    }
-    .btn.secondary:hover {
-      border-color: rgba(216,184,111,.34);
-      background: rgba(216,184,111,.12);
-      box-shadow: 0 8px 22px rgba(0,0,0,.18);
-    }
-    .menu {
-      display: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.08);
-      color: #fff;
-      font-size: 22px;
-      cursor: pointer;
-    }
-
-    .hero {
-      min-height: 100vh;
-      padding: 140px 0 72px;
-      display: grid;
-      align-items: center;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr .96fr;
-      gap: 42px;
-      align-items: center;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 3px 0 3px 12px;
-      border-left: 2px solid var(--gold);
-      border-radius: 0;
-      background: transparent;
-      color: #ffe6ad;
-      font-size: 13px;
-      font-weight: 900;
-      margin-bottom: 22px;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gold-bright);
-      box-shadow: none;
-    }
-    h1 {
-      font-family: Cinzel, Georgia, serif;
-      font-size: clamp(44px, 7.2vw, 88px);
-      line-height: .94;
-      max-width: 900px;
-      overflow-wrap: break-word;
-    }
-    .gradient {
-      display: block;
-      color: var(--gold-bright);
-    }
-    .lead {
-      color: var(--muted);
-      font-size: clamp(17px, 2vw, 20px);
-      line-height: 1.72;
-      max-width: 650px;
-      margin: 24px 0 32px;
-      overflow-wrap: anywhere;
-    }
-    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 42px;
-      max-width: 650px;
-    }
-    .stat {
-      border: 1px solid var(--line);
-      background: #10151b;
-      border-radius: 10px;
-      padding: 18px;
-      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
-    }
-    .stat:hover {
-      border-color: rgba(216,184,111,.34);
-      background: #151a20;
-    }
-    .stat strong { display: block; font-size: 27px; }
-    .stat span { color: var(--muted); font-size: 13px; font-weight: 800; }
-
-    .visual {
-      position: relative;
-      min-height: 610px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #080b10;
-      box-shadow: var(--shadow);
-      isolation: isolate;
-      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
-    }
-    .visual > img:not(.hero-badge) {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: brightness(.86) contrast(1.08) saturate(1.08);
-      transition: filter .35s ease;
-      transform-origin: center;
-    }
-    .visual > img.hero-vehicle {
-      object-position: center 54%;
-    }
-    .visual::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(5,7,10,.04) 0%, rgba(5,7,10,.2) 42%, rgba(5,7,10,.82) 100%);
-      z-index: 1;
-      pointer-events: none;
-    }
-    .visual:hover {
-      border-color: rgba(216,184,111,.38);
-      box-shadow: 0 22px 58px rgba(0,0,0,.36);
-    }
-    .visual:hover > img:not(.hero-badge) {
-      filter: brightness(.94) contrast(1.1) saturate(1.1);
-    }
-    .hero-badge {
-      position: absolute;
-      z-index: 2;
-      left: 22px;
-      top: 22px;
-      width: 158px;
-      height: auto;
-      object-fit: cover;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.16);
-      box-shadow: 0 18px 36px rgba(0,0,0,.42);
-      transition: border-color .2s ease;
-    }
-    .hero-card {
-      position: absolute;
-      z-index: 2;
-      left: 26px;
-      right: 26px;
-      bottom: 26px;
-      border-radius: 10px;
-      padding: 22px;
-      background: rgba(7,10,16,.94);
-      border: 1px solid var(--line);
-      box-shadow: none;
-      transition: border-color .2s ease, background .2s ease;
-    }
-    .visual:hover .hero-card {
-      border-color: rgba(216,184,111,.34);
-      background: rgba(7,10,16,.98);
-    }
-    .hero-card h3 { font-size: 24px; margin-bottom: 8px; }
-    .hero-card p { color: var(--muted); line-height: 1.55; }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 22px;
-      align-items: end;
-      margin-bottom: 34px;
-    }
-    .section-head h2 {
-      font-family: Cinzel, Georgia, serif;
-      font-size: clamp(34px, 5vw, 62px);
-      line-height: .98;
-      max-width: 850px;
-    }
-    .section-head p { color: var(--muted); line-height: 1.7; max-width: 455px; }
-
-    .services {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .service {
-      position: relative;
-      min-height: 292px;
-      padding: 24px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #10151b;
-      overflow: hidden;
-      transition: border-color .2s ease, background .2s ease;
-    }
-    .service::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      display: none;
-    }
-    .service:hover {
-      border-color: rgba(216,184,111,.34);
-      background: #151a20;
-    }
-    .icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      background: rgba(216,184,111,.12);
-      border: 1px solid rgba(216,184,111,.24);
-      color: var(--gold-bright);
-      font-size: 24px;
-      margin-bottom: 22px;
-      transition: background .2s ease, border-color .2s ease;
-    }
-    .service:hover .icon {
-      background: rgba(216,184,111,.2);
-      border-color: rgba(216,184,111,.42);
-    }
-    .service h3 {
-      font-family: Cinzel, Georgia, serif;
-      font-size: 21px;
-      line-height: 1.14;
-      margin-bottom: 12px;
-      hyphens: auto;
-      overflow-wrap: anywhere;
-    }
-    .service p { color: var(--muted); line-height: 1.62; font-size: 15px; }
-    .service ul {
-      margin-top: 18px;
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      color: #e9eef8;
-      font-size: 13.5px;
-      font-weight: 800;
-    }
-    .service li::before { content: "+"; color: var(--gold-bright); margin-right: 8px; }
-
-    .packages {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .package-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      padding: 26px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #10151b;
-      overflow: hidden;
-      box-shadow: none;
-      transition: border-color .2s ease, background .2s ease;
-    }
-    .package-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      display: none;
-    }
-    .package-card:hover {
-      border-color: rgba(216,184,111,.38);
-      background: #151a20;
-    }
-    .package-card.featured {
-      border-top: 2px solid var(--gold);
-    }
-    .package-kicker {
-      width: max-content;
-      position: relative;
-      z-index: 1;
-      padding: 0 0 8px;
-      border-bottom: 1px solid rgba(216,184,111,.35);
-      border-radius: 0;
-      background: transparent;
-      color: var(--gold-bright);
-      font-size: 13px;
-      font-weight: 950;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-    .package-card h3 {
-      position: relative;
-      z-index: 1;
-      margin-top: 18px;
-      font-family: Cinzel, Georgia, serif;
-      font-size: clamp(28px, 3vw, 38px);
-      line-height: 1;
-      color: #fffaf0;
-    }
-    .package-card p {
-      position: relative;
-      z-index: 1;
-      margin-top: 18px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-    .package-card ul {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      gap: 11px;
-      margin: 24px 0 28px;
-      list-style: none;
-      color: #eef2f8;
-      font-weight: 800;
-      line-height: 1.42;
-    }
-    .package-card li::before {
-      content: "—";
-      color: var(--gold-bright);
-      margin-right: 9px;
-    }
-    .package-card h4 {
-      position: relative;
-      z-index: 1;
-      margin: 24px 0 8px;
-      color: #fffaf0;
-      font-size: 16px;
-      line-height: 1.3;
-    }
-    .package-card .package-detail {
-      margin-top: 8px;
-      font-size: 14px;
-      line-height: 1.65;
-    }
-    .package-card .btn {
-      position: relative;
-      z-index: 1;
-      margin-top: auto;
-      width: 100%;
-    }
-
-    .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; }
-    .photo {
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      min-height: 540px;
-      background: #070a0f;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-    }
-    .photo:hover {
-      transform: translateY(-6px);
-      border-color: rgba(216,184,111,.34);
-      box-shadow: 0 34px 96px rgba(0,0,0,.42), 0 0 70px rgba(216,184,111,.12);
-    }
-    .photo img {
-      width: 100%;
-      height: 100%;
-      min-height: 540px;
-      object-fit: cover;
-      object-position: center;
-      transition: transform .45s ease, filter .45s ease;
-    }
-    .photo img.ford-vehicle {
-      object-position: center 48%;
-    }
-    .photo:hover img { transform: scale(1.035); filter: brightness(1.05) contrast(1.06); }
-    .steps {
-      padding: 18px;
-      display: grid;
-      gap: 14px;
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      background: rgba(13,17,24,.94);
-    }
-    .step {
-      display: grid;
-      grid-template-columns: 56px 1fr;
-      gap: 16px;
-      padding: 22px;
-      border-radius: 22px;
-      background: rgba(17,21,29,.95);
-      border: 1px solid rgba(255,255,255,.08);
-      transition: transform .24s ease, border-color .24s ease, background .24s ease;
-    }
-    .step:hover {
-      transform: translateX(6px);
-      border-color: rgba(216,184,111,.28);
-      background: rgba(39,32,20,.96);
-    }
-    .num {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-      color: #151007;
-      font-weight: 950;
-    }
-    .step h3 { font-size: 21px; margin-bottom: 7px; }
-    .step p { color: var(--muted); line-height: 1.6; }
-
-    .tabs {
-      border: 1px solid var(--line);
-      border-radius: 32px;
-      background: rgba(12,16,23,.95);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      transition: border-color .25s ease, box-shadow .25s ease;
-    }
-    .tabs:hover {
-      border-color: rgba(216,184,111,.28);
-      box-shadow: 0 34px 96px rgba(0,0,0,.42), 0 0 60px rgba(216,184,111,.08);
-    }
-    .tab-buttons {
-      display: flex;
-      gap: 8px;
-      overflow: auto;
-      padding: 14px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(5,8,13,.88);
-    }
-    .tab-buttons button {
-      white-space: nowrap;
-      border: 1px solid var(--line);
-      background: rgba(21,26,35,.92);
-      color: #d5dbe6;
-      border-radius: 999px;
-      padding: 12px 16px;
-      font-weight: 950;
-      cursor: pointer;
-      transition: transform .2s ease, border-color .2s ease, background .2s ease;
-    }
-    .tab-buttons button:hover {
-      transform: translateY(-2px);
-      border-color: rgba(216,184,111,.34);
-      background: rgba(42,35,22,.96);
-      color: #fff;
-    }
-    .tab-buttons button.active { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #130e05; }
-    .tab-panel { display: none; padding: 24px; }
-    .tab-panel.active { display: block; }
-    .price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .price-card {
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 24px;
-      background: linear-gradient(155deg, rgba(12,15,22,.97), rgba(19,24,32,.94));
-      padding: 20px;
-      transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease, background .24s ease;
-    }
-    .price-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(216,184,111,.34);
-      background: linear-gradient(155deg, rgba(41,34,22,.97), rgba(18,22,30,.96));
-      box-shadow: 0 22px 60px rgba(0,0,0,.28), 0 0 30px rgba(216,184,111,.08);
-    }
-    .price-card h3 { font-family: Cinzel, Georgia, serif; color: var(--gold-bright); margin-bottom: 12px; font-size: 20px; line-height: 1.15; }
-    .row { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); color: #e8edf7; line-height: 1.35; }
-    .row:last-child { border-bottom: 0; }
-    .row span:last-child { font-weight: 950; color: #fff; text-align: right; white-space: nowrap; }
-    .note { color: var(--muted); line-height: 1.65; margin-top: 18px; font-size: 14px; }
-    .note.selected-request {
-      color: #fff5d7;
-      border-left: 2px solid var(--gold);
-      padding-left: 12px;
-    }
-
-    .cta {
-      display: grid;
-      grid-template-columns: 1fr .78fr;
-      gap: 30px;
-      padding: 36px;
-      border-radius: 34px;
-      border: 1px solid rgba(216,184,111,.26);
-      background: linear-gradient(135deg, rgba(31,29,24,.96), rgba(12,16,23,.95));
-      box-shadow: var(--shadow);
-      transition: border-color .28s ease, box-shadow .28s ease, background .28s ease;
-    }
-    .cta:hover {
-      border-color: rgba(216,184,111,.44);
-      background: linear-gradient(135deg, rgba(43,35,22,.97), rgba(13,17,24,.96));
-      box-shadow: 0 34px 100px rgba(0,0,0,.42), 0 0 70px rgba(216,184,111,.13);
-    }
-    .cta h2 { font-family: Cinzel, Georgia, serif; font-size: clamp(36px, 6vw, 70px); line-height: .95; margin-bottom: 18px; }
-    .cta p { color: var(--muted); line-height: 1.75; max-width: 620px; }
-    .contact-actions {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 28px;
-    }
-    .contact-actions .btn {
-      width: 100%;
-      justify-content: center;
-      text-align: center;
-    }
-    .contact-card {
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: rgba(9,13,20,.96);
-      padding: 24px;
-      backdrop-filter: blur(16px);
-      height: max-content;
-      transition: transform .26s ease, border-color .26s ease, box-shadow .26s ease;
-    }
-    .contact-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(216,184,111,.32);
-      box-shadow: 0 22px 70px rgba(0,0,0,.28), 0 0 42px rgba(216,184,111,.1);
-    }
-    .contact-item { padding: 17px 0; border-bottom: 1px solid rgba(255,255,255,.09); }
-    .contact-item:last-child { border-bottom: 0; }
-    .contact-item span { display: block; color: var(--muted); font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 7px; }
-    .contact-item strong { font-size: 18px; line-height: 1.35; }
-    .map-link {
-      border: 0;
-      padding: 0;
-      background: transparent;
-      color: var(--gold-bright);
-      font: inherit;
-      font-weight: 950;
-      cursor: pointer;
-      text-align: left;
-    }
-    .map-link:hover { text-decoration: underline; }
-    .map-popover {
-      position: fixed;
-      inset: 0;
-      z-index: 85;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      background: rgba(0,0,0,.55);
-      backdrop-filter: blur(12px);
-    }
-    .map-popover.show { display: flex; }
-    .map-box {
-      width: min(430px, calc(100vw - 28px));
-      border: 1px solid rgba(216,184,111,.3);
-      border-radius: 24px;
-      overflow: hidden;
-      background: rgba(8,11,17,.98);
-      box-shadow: 0 34px 100px rgba(0,0,0,.55), 0 0 70px rgba(216,184,111,.14);
-    }
-    .map-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 16px;
-      border-bottom: 1px solid rgba(255,255,255,.1);
-    }
-    .map-head strong { color: var(--gold-bright); font-family: Cinzel, Georgia, serif; }
-    .map-close {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.16);
-      background: rgba(255,255,255,.07);
-      color: #fff;
-      font-size: 21px;
-      cursor: pointer;
-    }
-    .map-frame {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border: 0;
-      display: block;
-      filter: saturate(.95) contrast(1.04);
-    }
-    .map-actions {
-      display: grid;
-      gap: 10px;
-      padding: 14px;
-    }
-
-    .legal {
-      display: grid;
-      gap: 14px;
-    }
-    .legal details {
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: rgba(12,16,23,.95);
-      overflow: hidden;
-      transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease, background .24s ease;
-    }
-    .legal details:hover,
-    .legal details[open] {
-      transform: translateY(-3px);
-      border-color: rgba(216,184,111,.32);
-      background: rgba(36,30,20,.96);
-      box-shadow: 0 18px 54px rgba(0,0,0,.22), 0 0 32px rgba(216,184,111,.08);
-    }
-    .legal summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 22px 24px;
-      font-family: Cinzel, Georgia, serif;
-      color: var(--gold-bright);
-      font-size: 22px;
-      font-weight: 800;
-      transition: color .2s ease;
-    }
-    .legal summary::-webkit-details-marker { display: none; }
-    .legal summary::after {
-      content: "+";
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      color: #fff;
-      font-family: Inter, sans-serif;
-      font-size: 22px;
-      transition: transform .22s ease, border-color .22s ease, background .22s ease;
-    }
-    .legal summary:hover::after {
-      transform: rotate(90deg);
-      border-color: rgba(216,184,111,.4);
-      background: rgba(216,184,111,.12);
-    }
-    .legal details[open] summary::after { content: "x"; transform: rotate(0deg); }
-    .legal-content {
-      padding: 0 24px 24px;
-      color: var(--muted);
-      line-height: 1.72;
-    }
-    .legal-content h3 {
-      color: #fff;
-      font-size: 16px;
-      margin: 20px 0 8px;
-    }
-    .legal-content h3:first-child { margin-top: 0; }
-    .legal-content p { margin-bottom: 12px; }
-    .legal-content ul {
-      margin: 8px 0 16px 18px;
-      display: grid;
-      gap: 7px;
-    }
-    .legal-content li { padding-left: 4px; }
-
-    .cookie {
-      position: fixed;
-      z-index: 70;
-      left: 50%;
-      bottom: 18px;
-      transform: translate(-50%, 140%);
-      width: min(820px, calc(100% - 28px));
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: rgba(7,10,16,.97);
-      backdrop-filter: blur(20px);
-      box-shadow: var(--shadow);
-      padding: 18px;
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      transition: .32s ease;
-    }
-    .cookie.show { transform: translate(-50%, 0); }
-    .cookie p { color: var(--muted); line-height: 1.55; margin-right: auto; }
-    .floating-socials {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 60;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .floating-social {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: #fff;
-      transition: transform .2s ease, filter .2s ease;
-    }
-    .floating-social:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
-    .floating-social svg {
-      width: 26px;
-      height: 26px;
-    }
-    .whatsapp {
-      background: #25d366;
-      font-size: 27px;
-      font-weight: 900;
-      box-shadow: 0 18px 45px rgba(37,211,102,.35);
-    }
-    .instagram-float {
-      background: #bd3f78;
-      box-shadow: 0 18px 45px rgba(189,63,120,.28);
-    }
-    footer { padding: 38px 0 56px; color: var(--muted); border-top: 1px solid rgba(255,255,255,.08); }
-    .footer-grid { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .reveal { opacity: 0; transform: translateY(24px); transition: .75s ease; }
-    .reveal.active { opacity: 1; transform: translateY(0); }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-    }
-
-    @media (max-width: 980px) {
-      body {
-        background-attachment: scroll;
-        background-size:
-          56px 56px,
-          56px 56px,
-          168px 168px,
-          168px 168px,
-          100% 100%,
-          100% 100%,
-          100% 100%,
-          100% 100%,
-          100% 100%;
-      }
-      body::after {
-        inset: auto -35% -18% -28%;
-        height: 72vh;
-        opacity: .72;
-      }
-      .nav {
-        left: 9px;
-        right: 9px;
-        width: auto;
-        transform: none;
-      }
-      .floating-socials {
-        right: 12px;
-        bottom: 82px;
-        gap: 8px;
-      }
-      .floating-social {
-        width: 48px;
-        height: 48px;
-      }
-      .floating-social svg { width: 22px; height: 22px; }
-      .whatsapp { font-size: 23px; }
-      .brand { min-width: 0; }
-      .brand span {
-        display: block;
-        max-width: 170px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .links {
-        position: absolute;
-        top: calc(100% + 10px);
-        right: 0;
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 10px;
-        border-radius: 22px;
-        background: rgba(5,8,14,.98);
-        border: 1px solid rgba(216,184,111,.2);
-        box-shadow: 0 22px 60px rgba(0,0,0,.45), 0 0 38px rgba(216,184,111,.1);
-        display: none;
-      }
-      .links a {
-        padding: 14px 16px;
-        border-radius: 16px;
-        font-size: 15px;
-      }
-      .links.open { display: flex; }
-      .menu { display: block; }
-      .nav > .btn { display: none; }
-      .hero-grid, .split, .cta { grid-template-columns: 1fr; }
-      .visual { min-height: 500px; order: 2; }
-      .services { grid-template-columns: repeat(2, 1fr); }
-      .packages { grid-template-columns: 1fr; }
-      .price-grid { grid-template-columns: 1fr; }
-      .section-head { display: block; }
-      .section-head p { margin-top: 16px; }
-    }
-    @media (max-width: 620px) {
-      body::after {
-        inset: auto -35% -18% -28%;
-        height: 72vh;
-        opacity: .72;
-      }
-      .container { width: min(var(--max), calc(100vw - 22px)); }
-      .nav {
-        top: 10px;
-        padding: 8px;
-        border-radius: 12px;
-      }
-      .brand { gap: 9px; min-width: 0; }
-      .brand span {
-        display: block;
-        font-size: 14px;
-        max-width: 150px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .brand-mark { width: 44px; height: 44px; }
-      .menu {
-        width: 42px;
-        height: 42px;
-        font-size: 21px;
-      }
-      .hero {
-        min-height: auto;
-        padding: 116px 0 56px;
-      }
-      .hero-grid { gap: 34px; }
-      .eyebrow {
-        max-width: 100%;
-        font-size: 12px;
-        padding: 8px 10px;
-        margin-bottom: 18px;
-        white-space: normal;
-      }
-      h1 {
-        font-size: clamp(38px, 12.4vw, 50px);
-        line-height: .96;
-      }
-      .lead {
-        font-size: 16px;
-        line-height: 1.62;
-        margin: 20px 0 26px;
-        max-width: 100%;
-      }
-      .actions { align-items: stretch; }
-      .btn {
-        width: 100%;
-        min-height: 54px;
-        padding: 14px 17px;
-      }
-      .stats {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        margin-top: 28px;
-      }
-      .stat {
-        border-radius: 18px;
-        padding: 17px 18px;
-      }
-      .stat strong { font-size: 25px; }
-      .visual {
-        min-height: 0;
-        aspect-ratio: 4 / 5;
-        border-radius: 12px;
-      }
-      .visual::before { width: 58%; }
-      .hero-badge {
-        width: 118px;
-        left: 16px;
-        top: 16px;
-        border-radius: 15px;
-      }
-      .hero-card {
-        left: 14px;
-        right: 14px;
-        bottom: 14px;
-        padding: 17px;
-        border-radius: 19px;
-      }
-      .hero-card h3 { font-size: 20px; }
-      .hero-card p { font-size: 14px; line-height: 1.48; }
-      .section-head { margin-bottom: 24px; }
-      .section-head h2 {
-        font-size: clamp(31px, 10vw, 42px);
-        line-height: 1.02;
-      }
-      .section-head p {
-        font-size: 15px;
-        line-height: 1.62;
-      }
-      .services { grid-template-columns: 1fr; }
-      .service {
-        min-height: 0;
-        padding: 20px;
-        border-radius: 22px;
-      }
-      .icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 16px;
-        margin-bottom: 18px;
-      }
-      .package-card { min-height: 0; }
-      .package-card {
-        padding: 22px;
-        border-radius: 10px;
-      }
-      .package-card h3 {
-        margin-top: 20px;
-        font-size: 30px;
-      }
-      .package-card ul {
-        margin: 20px 0 24px;
-        gap: 10px;
-        font-size: 14px;
-      }
-      .photo,
-      .photo img {
-        min-height: 360px;
-        border-radius: 24px;
-      }
-      .step { grid-template-columns: 1fr; }
-      .step {
-        padding: 18px;
-        border-radius: 19px;
-      }
-      .tabs { border-radius: 24px; }
-      .tab-buttons {
-        gap: 8px;
-        padding: 10px;
-        scroll-snap-type: x mandatory;
-      }
-      .tab-buttons button {
-        scroll-snap-align: start;
-        padding: 11px 14px;
-        font-size: 13px;
-      }
-      .tab-panel { padding: 16px; }
-      .price-card {
-        padding: 17px;
-        border-radius: 20px;
-      }
-      .row {
-        gap: 10px;
-        align-items: flex-start;
-        font-size: 14px;
-      }
-      .row span:first-child { min-width: 0; }
-      .row span:last-child { white-space: normal; }
-      section { padding: 64px 0; }
-      .cta {
-        padding: 21px;
-        border-radius: 25px;
-        gap: 22px;
-      }
-      .cta h2 { font-size: clamp(34px, 11vw, 48px); }
-      .contact-actions {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .contact-card {
-        padding: 20px;
-        border-radius: 22px;
-      }
-      .contact-item strong {
-        font-size: 16px;
-        overflow-wrap: anywhere;
-      }
-      .legal summary {
-        padding: 18px;
-        font-size: 19px;
-      }
-      .legal-content { padding: 0 18px 20px; }
-      .cookie {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        bottom: 10px;
-        width: calc(100vw - 18px);
-        padding: 12px;
-        border-radius: 18px;
-      }
-      .cookie p {
-        grid-column: 1 / -1;
-        margin-right: 0;
-        font-size: 12.5px;
-        line-height: 1.38;
-      }
-      .cookie .btn {
-        width: 100%;
-        min-height: 42px;
-        margin-top: 0;
-        padding: 10px 12px;
-        font-size: 13px;
-      }
-    }
-    @media (max-width: 380px) {
-      .brand span { max-width: 124px; font-size: 13px; }
-      h1 { font-size: 36px; }
-      .lead { font-size: 15px; }
-      .hero-card p { display: none; }
-      .hero-card h3 { margin-bottom: 0; }
-      .cookie { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <header class="nav">
-    <a class="brand" href="#home" aria-label="GlanzWerkstatt Startseite">
-      <span class="brand-mark"><img src="assets/images/brand/logo-primary.jpg" alt="GlanzWerkstatt Logo"></span>
-      <span>GlanzWerkstatt</span>
-    </a>
-    <nav class="links" id="navLinks" aria-label="Hauptnavigation">
-      <a href="#leistungen">Leistungen</a>
-      <a href="#pakete">Pakete</a>
-      <a href="#ablauf">Ablauf</a>
-      <a href="#preise">Preise</a>
-      <a href="galerie.html">Galerie</a>
-      <a href="#kontakt">Kontakt</a>
-      <a href="#rechtliches">Rechtliches</a>
-    </nav>
-    <a class="btn" href="#kontakt">Termin anfragen</a>
-    <button class="menu" id="menuBtn" type="button" aria-label="Menü öffnen" aria-controls="navLinks" aria-expanded="false">☰</button>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow"><span class="dot"></span> Premium Fahrzeugaufbereitung · Alzey</div>
-          <h1>Sauber ist Standard. <span class="gradient">Glanz ist Handwerk.</span></h1>
-          <p class="lead">GlanzWerkstatt verbindet Fahrzeugpflege, Lackaufbereitung, Reifenservice und KFZ-Service mit einem hochwertigen Premium-Auftritt. Für Fahrzeuge, die nicht nur sauber, sondern sichtbar veredelt wirken sollen.</p>
-          <div class="actions">
-            <a class="btn" href="#kontakt">Jetzt Termin anfragen</a>
-            <a class="btn secondary" href="#preise">Preisliste ansehen</a>
-            <a class="btn secondary" href="galerie.html">Galerie öffnen</a>
+      <main>
+        <section class="hero" id="home" aria-label="GlanzWerkstatt Alzey">
+          <div class="scenes">
+            <img
+              class="current"
+              src="assets/images/finish.webp"
+              alt="Lichtreflexe auf hochglänzendem schwarzem Lack"
+              fetchpriority="high"
+            />
+            <img
+              src="assets/images/politur.webp"
+              alt="Maschinenpolitur der Motorhaube"
+              aria-hidden="true"
+              fetchpriority="low"
+            />
+            <img
+              src="assets/images/leder.webp"
+              alt="Feine Nähte am Ledersitz"
+              aria-hidden="true"
+              fetchpriority="low"
+            />
           </div>
-          <div class="stats">
-            <div class="stat"><strong>100%</strong><span>saubere Handarbeit</span></div>
-            <div class="stat"><strong>Alzey</strong><span>Karl-Heinz-Kipp-Straße 28</span></div>
-            <div class="stat"><strong>Premium</strong><span>Aufbereitung & Service</span></div>
-          </div>
-        </div>
-        <div class="visual" aria-label="GlanzWerkstatt Fahrzeugaufnahme">
-          <img class="hero-vehicle" src="assets/images/gallery/2026/porsche-showroom-rear.jpg" alt="Schwarzer Porsche nach der Aufbereitung in der Werkstatt">
-          <img class="hero-badge" src="assets/images/brand/logo-wide.jpg" alt="GlanzWerkstatt Logo">
-          <div class="hero-card">
-            <h3>Cleaner Look. Starke Wirkung.</h3>
-            <p>Premium-Aufbereitung, Lackfinish und Service mit einem Auftritt, der zum Ergebnis passt.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="leistungen">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Alles, was ein gepflegtes Fahrzeug ausmacht.</h2>
-          <p>Vom schnellen Frischekick bis zum tiefen Lackfinish: Leistungen, die dein Fahrzeug sichtbar aufwerten.</p>
-        </div>
-        <div class="services">
-          <article class="service reveal"><div class="icon">✦</div><h3>Fahrzeugaufbereitung</h3><p>Innenraum, Außenwäsche und Detailarbeit für einen gepflegten Gesamteindruck.</p><ul><li>Handwäsche</li><li>Innenraumreinigung</li><li>Finish bis ins Detail</li></ul></article>
-          <article class="service reveal"><div class="icon">◆</div><h3>Lackpflege</h3><p>Mehr Tiefe, weniger Swirls und sichtbar hochwertiger Glanz.</p><ul><li>Politur nach Zustand</li><li>Wachs, Nano oder Keramik</li><li>Lackschutz & Werterhalt</li></ul></article>
-          <article class="service reveal"><div class="icon">◈</div><h3>Reifenservice</h3><p>Montage, Wuchten, RDKS und Einlagerung nach Absprache.</p><ul><li>Komplettradmontage</li><li>Reifenmontage</li><li>RDKS-Service</li></ul></article>
-          <article class="service reveal"><div class="icon">⚙</div><h3>KFZ-Service</h3><p>Praktische Serviceleistungen für Alltag, Pflege und Sicherheit.</p><ul><li>Ölservice</li><li>Fehlerspeicher</li><li>Check-up</li></ul></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="pakete">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Innenraumaufbereitung mit klarer Auswahl.</h2>
-          <p>Basis, Gold und Diamant unterscheiden sich klar im Umfang. So siehst du auf einen Blick, welche Reinigung zu deinem Fahrzeug passt.</p>
-        </div>
-        <div class="packages reveal">
-          <article class="package-card">
-            <span class="package-kicker">Basis</span>
-            <h3>Innenraum Basis</h3>
-            <h4>Leistungen</h4>
-            <ul>
-              <li>Aussaugen des Innenraums sowie der Teppiche (ohne Kofferraum)</li>
-              <li>Nassreinigung aller Oberflächen sowie Displays, Spiegel und Scheiben</li>
-            </ul>
-            <a class="btn secondary" href="#kontakt" data-package="Innenraum Basis">Basis anfragen</a>
-          </article>
-          <article class="package-card featured">
-            <span class="package-kicker">Gold</span>
-            <h3>Innenraum Gold</h3>
-            <h4>Leistungen</h4>
-            <ul>
-              <li>Intensives Aussaugen des Innenraums inklusive Kofferraum</li>
-              <li>Reinigung mit moderner Tornado-Drucklufttechnik</li>
-            </ul>
-            <p class="package-detail">Die Tornado-Drucklufttechnik löst Staub, Schmutz und Ablagerungen auch aus schwer zugänglichen Bereichen. So wird der Innenraum bis in die kleinsten Zwischenräume gründlich und schonend gereinigt.</p>
-            <ul>
-              <li>Desinfektion des kompletten Innenraums</li>
-              <li>Intensive Reinigung aller Displays, Spiegel und Scheiben</li>
-            </ul>
-            <a class="btn" href="#kontakt" data-package="Innenraum Gold">Gold anfragen</a>
-          </article>
-          <article class="package-card">
-            <span class="package-kicker">Diamant</span>
-            <h3>Innenraum Diamant</h3>
-            <p>Dieses Paket enthält alle Leistungen des Innenraum Gold Pakets.</p>
-            <h4>Tiefenreinigung von Stoffsitzen</h4>
-            <p class="package-detail">Die Stoffsitze werden gründlich shampooniert, sorgfältig ausgebürstet und anschließend mit einem Nasssauger tiefenwirksam gereinigt. Dadurch werden Verschmutzungen und Rückstände effektiv aus dem Sitzpolster gelöst und abgesaugt – für einen sichtbar gepflegten und hygienisch sauberen Innenraum.</p>
-            <h4>Professionelle Lederreinigung &amp; Pflege</h4>
-            <p class="package-detail">Die Ledersitze inklusive Lederlenkrad werden gründlich gereinigt und sorgfältig ausgebürstet, um Schmutz und Ablagerungen schonend zu entfernen. Anschließend wird eine hochwertige Lederpflegemilch aufgetragen. Diese pflegt das Leder, hält es geschmeidig und sorgt für ein gepflegtes, mattes Erscheinungsbild.</p>
-            <a class="btn secondary" href="#kontakt" data-package="Innenraum Diamant">Diamant anfragen</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="ablauf">
-      <div class="container split">
-        <div class="photo reveal">
-          <img class="ford-vehicle" src="assets/images/gallery/2026/ford-f150-front.jpg" alt="Ford F-150 nach der Aufbereitung" loading="lazy">
-        </div>
-        <div class="steps reveal">
-          <div class="step"><div class="num">01</div><div><h3>Anfrage senden</h3><p>Fahrzeugmodell, gewünschte Leistung und groben Zustand mitteilen.</p></div></div>
-          <div class="step"><div class="num">02</div><div><h3>Beratung erhalten</h3><p>Du bekommst eine ehrliche Einschätzung und eine passende Empfehlung.</p></div></div>
-          <div class="step"><div class="num">03</div><div><h3>Termin vereinbaren</h3><p>Leistung, Umfang und Preis werden transparent abgestimmt.</p></div></div>
-          <div class="step"><div class="num">04</div><div><h3>Glänzend abholen</h3><p>Dein Fahrzeug kommt sauber, gepflegt und sichtbar aufgewertet zurück.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="preise">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Transparente Preise. Sauber sortiert.</h2>
-          <p>Fair kalkuliert und nachvollziehbar aufgebaut. Der finale Preis richtet sich nach Größe, Zustand und gewünschtem Ergebnis.</p>
-        </div>
-        <div class="tabs reveal">
-          <div class="tab-buttons" role="tablist" aria-label="Preisbereiche">
-            <button class="active" id="tab-button-aufbereitung" type="button" role="tab" aria-selected="true" aria-controls="tab-aufbereitung" tabindex="0" data-tab="tab-aufbereitung">Aufbereitung</button>
-            <button id="tab-button-lack" type="button" role="tab" aria-selected="false" aria-controls="tab-lack" tabindex="-1" data-tab="tab-lack">Lackpflege</button>
-            <button id="tab-button-reifen" type="button" role="tab" aria-selected="false" aria-controls="tab-reifen" tabindex="-1" data-tab="tab-reifen">Reifen</button>
-            <button id="tab-button-kfz" type="button" role="tab" aria-selected="false" aria-controls="tab-kfz" tabindex="-1" data-tab="tab-kfz">KFZ-Service</button>
-            <button id="tab-button-extra" type="button" role="tab" aria-selected="false" aria-controls="tab-extra" tabindex="-1" data-tab="tab-extra">Extras</button>
-          </div>
-          <div class="tab-panel active" id="tab-aufbereitung" role="tabpanel" aria-labelledby="tab-button-aufbereitung">
-            <div class="price-grid">
-              <div class="price-card"><h3>Kleinwagen</h3><div class="row"><span>Handwäsche</span><span>ab 49 €</span></div><div class="row"><span>Innenraum Basis</span><span>ab 59 €</span></div><div class="row"><span>Innenraum Gold</span><span>ab 99 €</span></div><div class="row"><span>Innenraum Diamant</span><span>ab 169 €</span></div></div>
-              <div class="price-card"><h3>Mittelklasse / Kombi</h3><div class="row"><span>Handwäsche</span><span>ab 59 €</span></div><div class="row"><span>Innenraum Basis</span><span>ab 69 €</span></div><div class="row"><span>Innenraum Gold</span><span>ab 119 €</span></div><div class="row"><span>Innenraum Diamant</span><span>ab 189 €</span></div></div>
-              <div class="price-card"><h3>Oberklasse / SUV</h3><div class="row"><span>Handwäsche</span><span>ab 69 €</span></div><div class="row"><span>Innenraum Basis</span><span>ab 79 €</span></div><div class="row"><span>Innenraum Gold</span><span>ab 139 €</span></div><div class="row"><span>Innenraum Diamant</span><span>ab 209 €</span></div></div>
+          <div class="wrap intro">
+            <a class="location" href="#kontakt">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"
+                />
+              </svg>
+              Alzey, Rheinhessen
+            </a>
+            <h1>
+              Glanz ist
+              <br />
+              Handwerk.
+            </h1>
+            <p>
+              Fahrzeugaufbereitung, Lackpflege, Reifen- und KFZ&#8209;Service
+              aus einer Hand.
+            </p>
+            <div class="actions">
+              <a class="btn" href="#kontakt">
+                Termin anfragen
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M5 5h14v14" />
+                </svg>
+              </a>
+              <button type="button" class="play" aria-haspopup="dialog">
+                <span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path
+                      fill="currentColor"
+                      stroke="none"
+                      d="M7 4 20 12 7 20Z"
+                    />
+                  </svg>
+                </span>
+                Werkstattfilm
+              </button>
             </div>
           </div>
-          <div class="tab-panel" id="tab-lack" role="tabpanel" aria-labelledby="tab-button-lack" hidden>
-            <div class="price-grid">
-              <div class="price-card"><h3>Basis</h3><div class="row"><span>Kleinwagen</span><span>ab 79 €</span></div><div class="row"><span>Mittelklasse / Kombi</span><span>ab 89 €</span></div><div class="row"><span>Oberklasse / SUV</span><span>ab 109 €</span></div></div>
-              <div class="price-card"><h3>Gold</h3><div class="row"><span>Kleinwagen</span><span>ab 119 €</span></div><div class="row"><span>Mittelklasse / Kombi</span><span>ab 129 €</span></div><div class="row"><span>Oberklasse / SUV</span><span>ab 149 €</span></div></div>
-              <div class="price-card"><h3>Premium Schutz</h3><div class="row"><span>Wachs</span><span>ab 179 €</span></div><div class="row"><span>Nano</span><span>ab 299 €</span></div><div class="row"><span>Keramik</span><span>ab 600 €</span></div></div>
+          <div class="wrap hero-foot">
+            <a href="#leistungen" aria-label="Leistungen entdecken">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" />
+              </svg>
+              Leistungen entdecken
+            </a>
+            <div class="controls" role="group" aria-label="Bilder wechseln">
+              <span class="index" aria-live="polite" aria-atomic="true"
+                >01</span
+              >
+              <span class="track"></span>
+              03
+              <button
+                type="button"
+                class="circle prev"
+                aria-label="Vorheriges Bild"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 12h18m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="circle next"
+                aria-label="Nächstes Bild"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 12h18m-7-7 7 7-7 7" />
+                </svg>
+              </button>
             </div>
-            <p class="note">Ab der Lack-Aufbereitung wird der Lack je nach Zustand mit geeigneten Schleif- und Poliermethoden aufbereitet.</p>
           </div>
-          <div class="tab-panel" id="tab-reifen" role="tabpanel" aria-labelledby="tab-button-reifen" hidden>
-            <div class="price-grid">
-              <div class="price-card"><h3>Montage</h3><div class="row"><span>Komplettradmontage Satz</span><span>ab 40 €</span></div><div class="row"><span>14-19 Zoll pro Rad</span><span>ab 15 €</span></div><div class="row"><span>20-24 Zoll pro Rad</span><span>ab 20 €</span></div></div>
-              <div class="price-card"><h3>Service</h3><div class="row"><span>Wuchten bis 24 Zoll</span><span>ab 7,50 €</span></div><div class="row"><span>RDKS anlernen pro Rad</span><span>ab 10 €</span></div><div class="row"><span>RDKS montieren + anlernen</span><span>ab 15 €</span></div></div>
-              <div class="price-card"><h3>Einlagerung</h3><div class="row"><span>Kompletträder pro Monat</span><span>ab 10 €</span></div><div class="row"><span>Felgen Instandsetzung</span><span>auf Anfrage</span></div></div>
-            </div>
-          </div>
-          <div class="tab-panel" id="tab-kfz" role="tabpanel" aria-labelledby="tab-button-kfz" hidden>
-            <div class="price-grid">
-              <div class="price-card"><h3>KFZ-Service</h3><div class="row"><span>Ölservice ohne Öl & Filter</span><span>ab 50 €</span></div><div class="row"><span>Fehlerspeicherabfrage</span><span>ab 20 €</span></div><div class="row"><span>Fahrzeug Check-up</span><span>ab 30 €</span></div></div>
-              <div class="price-card"><h3>Inspektion</h3><div class="row"><span>Nach Herstellervorgabe</span><span>auf Anfrage</span></div><div class="row"><span>Zündkerzen, Luftfilter etc.</span><span>auf Anfrage</span></div></div>
-            </div>
-          </div>
-          <div class="tab-panel" id="tab-extra" role="tabpanel" aria-labelledby="tab-button-extra" hidden>
-            <div class="price-grid"><div class="price-card"><h3>Extras</h3><div class="row"><span>Cabriodach Pflege</span><span>ab 70 €</span></div><div class="row"><span>Geruchsbeseitigung</span><span>auf Anfrage</span></div><div class="row"><span>Sonderwünsche</span><span>auf Anfrage</span></div></div></div>
-            <p class="note">Alle Preise sind Richtwerte und können je nach Fahrzeuggröße, Zustand und gewünschtem Umfang abweichen.</p>
-          </div>
+        </section>
+        <div class="cookie" id="cookie" role="status" aria-live="polite">
+          <p>
+            <strong>Cookies &amp; Datenschutz</strong>
+            – Wir nutzen notwendige Funktionen für Darstellung, Kontakt und
+            Bedienung.
+          </p>
+          <button class="btn secondary" id="cookieReject">Nur notwendig</button>
+          <button class="btn" id="cookieAccept">Akzeptieren</button>
         </div>
-      </div>
-    </section>
+        <dialog id="film" aria-label="Werkstattfilm">
+          <button
+            type="button"
+            class="circle close"
+            aria-label="Film schließen"
+            autofocus
+          >
+            ×
+          </button>
+          <video
+            aria-label="Reifenservice in der GlanzWerkstatt"
+            playsinline
+            controls
+            preload="none"
+            poster="assets/preview/showcase-59-sekunden.webp"
+            src="assets/videos/gallery/2026/showcase-59-sekunden.mp4"
+          ></video>
+        </dialog>
 
-    <section id="kontakt">
-      <div class="container">
-        <div class="cta reveal">
+        <section id="leistungen" class="container split">
+          <div class="service-copy">
+            <h2>Unsere Leistungen</h2>
+            <details open>
+              <summary>Fahrzeugaufbereitung</summary>
+              <p>
+                Innenraum, Außenwäsche und Detailarbeit für einen gepflegten
+                Gesamteindruck.
+              </p>
+              <ul>
+                <li>Handwäsche</li>
+                <li>Innenraumreinigung</li>
+                <li>Finish bis ins Detail</li>
+              </ul>
+              <a class="line-link" data-price="aufbereitung" href="#preise">
+                Preise ansehen
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 3v18m-7-7 7 7 7-7" />
+                </svg>
+              </a>
+            </details>
+            <details>
+              <summary>Lackpflege</summary>
+              <p>Mehr Tiefe, weniger Swirls und sichtbar hochwertiger Glanz.</p>
+              <ul>
+                <li>Politur nach Zustand</li>
+                <li>Wachs, Nano oder Keramik</li>
+                <li>Lackschutz & Werterhalt</li>
+              </ul>
+              <a class="line-link" data-price="lack" href="#preise">
+                Preise ansehen
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 3v18m-7-7 7 7 7-7" />
+                </svg>
+              </a>
+            </details>
+            <details>
+              <summary>Reifenservice</summary>
+              <p>Montage, Wuchten, RDKS und Einlagerung nach Absprache.</p>
+              <ul>
+                <li>Komplettradmontage</li>
+                <li>Reifenmontage</li>
+                <li>RDKS-Service</li>
+              </ul>
+              <a class="line-link" data-price="reifen" href="#preise">
+                Preise ansehen
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 3v18m-7-7 7 7 7-7" />
+                </svg>
+              </a>
+            </details>
+            <details>
+              <summary>KFZ-Service</summary>
+              <p>
+                Praktische Serviceleistungen für Alltag, Pflege und Sicherheit.
+              </p>
+              <ul>
+                <li>Ölservice</li>
+                <li>Fehlerspeicher</li>
+                <li>Check-up</li>
+              </ul>
+              <a class="line-link" data-price="kfz" href="#preise">
+                Preise ansehen
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 3v18m-7-7 7 7 7-7" />
+                </svg>
+              </a>
+            </details>
+          </div>
+          <figure class="work">
+            <img
+              src="assets/images/politur.webp"
+              loading="lazy"
+              alt="Poliermaschine auf schwarzem Lack"
+            />
+            <figcaption>
+              <a class="line-link" href="galerie.html">
+                Galerie öffnen
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M5 5h14v14" />
+                </svg>
+              </a>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="pakete">
+          <div class="container">
+            <div class="section-head">
+              <h2>Innenraum&shy;pflege</h2>
+              <p>
+                Wähle die passende Reinigung für dein Fahrzeug. Die Preise
+                richten sich nach Fahrzeuggröße und Zustand.
+              </p>
+            </div>
+            <div class="package-layout">
+              <img
+                loading="lazy"
+                src="assets/images/leder.webp"
+                alt="Detail eines Ledersitzes"
+              />
+              <div class="packages">
+                <details>
+                  <summary>
+                    Innenraum Basis
+                    <small>ab 59 €</small>
+                  </summary>
+                  <div class="package-detail">
+                    <h4>Leistungen</h4>
+                    <ul>
+                      <li>
+                        Aussaugen des Innenraums sowie der Teppiche (ohne
+                        Kofferraum)
+                      </li>
+                      <li>
+                        Nassreinigung aller Oberflächen sowie Displays, Spiegel
+                        und Scheiben
+                      </li>
+                    </ul>
+                    <a
+                      class="btn secondary"
+                      href="#kontakt"
+                      data-package="Innenraum Basis"
+                      >Basis anfragen</a
+                    >
+                  </div>
+                </details>
+                <details>
+                  <summary>
+                    Innenraum Gold
+                    <small>ab 99 €</small>
+                  </summary>
+                  <div class="package-detail">
+                    <h4>Leistungen</h4>
+                    <ul>
+                      <li>
+                        Intensives Aussaugen des Innenraums inklusive Kofferraum
+                      </li>
+                      <li>Reinigung mit moderner Tornado-Drucklufttechnik</li>
+                    </ul>
+                    <p>
+                      Die Tornado-Drucklufttechnik löst Staub, Schmutz und
+                      Ablagerungen auch aus schwer zugänglichen Bereichen. So
+                      wird der Innenraum bis in die kleinsten Zwischenräume
+                      gründlich und schonend gereinigt.
+                    </p>
+                    <ul>
+                      <li>Desinfektion des kompletten Innenraums</li>
+                      <li>
+                        Intensive Reinigung aller Displays, Spiegel und Scheiben
+                      </li>
+                    </ul>
+                    <a class="btn" href="#kontakt" data-package="Innenraum Gold"
+                      >Gold anfragen</a
+                    >
+                  </div>
+                </details>
+                <details>
+                  <summary>
+                    Innenraum Diamant
+                    <small>ab 169 €</small>
+                  </summary>
+                  <div class="package-detail">
+                    <p>
+                      Dieses Paket enthält alle Leistungen des Innenraum Gold
+                      Pakets.
+                    </p>
+                    <h4>Tiefenreinigung von Stoffsitzen</h4>
+                    <p>
+                      Die Stoffsitze werden gründlich shampooniert, sorgfältig
+                      ausgebürstet und anschließend mit einem Nasssauger
+                      tiefenwirksam gereinigt. Dadurch werden Verschmutzungen
+                      und Rückstände effektiv aus dem Sitzpolster gelöst und
+                      abgesaugt – für einen sichtbar gepflegten und hygienisch
+                      sauberen Innenraum.
+                    </p>
+                    <h4>Professionelle Lederreinigung &amp; Pflege</h4>
+                    <p>
+                      Die Ledersitze inklusive Lederlenkrad werden gründlich
+                      gereinigt und sorgfältig ausgebürstet, um Schmutz und
+                      Ablagerungen schonend zu entfernen. Anschließend wird eine
+                      hochwertige Lederpflegemilch aufgetragen. Diese pflegt das
+                      Leder, hält es geschmeidig und sorgt für ein gepflegtes,
+                      mattes Erscheinungsbild.
+                    </p>
+                    <a
+                      class="btn secondary"
+                      href="#kontakt"
+                      data-package="Innenraum Diamant"
+                      >Diamant anfragen</a
+                    >
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="ablauf">
+          <div class="container split">
+            <div class="photo">
+              <img
+                class="ford-vehicle"
+                src="assets/preview/ford-f150-front.webp"
+                alt="Ford F-150 nach der Aufbereitung"
+                loading="lazy"
+              />
+            </div>
+            <div class="steps">
+              <h2>So läuft’s ab</h2>
+              <div class="step">
+                <div aria-hidden="true" class="num">01</div>
+                <div>
+                  <h3>Anfrage senden</h3>
+                  <p>
+                    Fahrzeugmodell, gewünschte Leistung und groben Zustand
+                    mitteilen.
+                  </p>
+                </div>
+              </div>
+              <div class="step">
+                <div aria-hidden="true" class="num">02</div>
+                <div>
+                  <h3>Beratung erhalten</h3>
+                  <p>
+                    Du bekommst eine ehrliche Einschätzung und eine passende
+                    Empfehlung.
+                  </p>
+                </div>
+              </div>
+              <div class="step">
+                <div aria-hidden="true" class="num">03</div>
+                <div>
+                  <h3>Termin vereinbaren</h3>
+                  <p>
+                    Leistung, Umfang und Preis werden transparent abgestimmt.
+                  </p>
+                </div>
+              </div>
+              <div class="step">
+                <div aria-hidden="true" class="num">04</div>
+                <div>
+                  <h3>Glänzend abholen</h3>
+                  <p>
+                    Dein Fahrzeug kommt sauber, gepflegt und sichtbar
+                    aufgewertet zurück.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="preise">
+          <div class="container">
+            <div class="section-head">
+              <h2>Preisliste</h2>
+              <p>
+                Der finale Preis richtet sich nach Größe, Zustand und
+                gewünschtem Ergebnis.
+              </p>
+            </div>
+            <div class="tabs">
+              <div
+                class="tab-buttons"
+                role="tablist"
+                aria-label="Preisbereiche"
+              >
+                <button
+                  class="active"
+                  id="tab-button-aufbereitung"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="tab-aufbereitung"
+                  tabindex="0"
+                  data-tab="tab-aufbereitung"
+                >
+                  Aufbereitung
+                </button>
+                <button
+                  id="tab-button-lack"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="tab-lack"
+                  tabindex="-1"
+                  data-tab="tab-lack"
+                >
+                  Lackpflege
+                </button>
+                <button
+                  id="tab-button-reifen"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="tab-reifen"
+                  tabindex="-1"
+                  data-tab="tab-reifen"
+                >
+                  Reifen
+                </button>
+                <button
+                  id="tab-button-kfz"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="tab-kfz"
+                  tabindex="-1"
+                  data-tab="tab-kfz"
+                >
+                  KFZ-Service
+                </button>
+                <button
+                  id="tab-button-extra"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="tab-extra"
+                  tabindex="-1"
+                  data-tab="tab-extra"
+                >
+                  Extras
+                </button>
+              </div>
+              <div
+                class="tab-panel active"
+                id="tab-aufbereitung"
+                role="tabpanel"
+                aria-labelledby="tab-button-aufbereitung"
+              >
+                <div class="price-grid">
+                  <div class="price-card">
+                    <h3>Kleinwagen</h3>
+                    <div class="row">
+                      <span>Handwäsche</span>
+                      <span>ab 49 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Innenraum Basis</span>
+                      <span>ab 59 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Innenraum Gold</span>
+                      <span>ab 99 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Innenraum Diamant</span>
+                      <span>ab 169 €</span>
+                    </div>
+                  </div>
+                  <div class="price-card">
+                    <h3>Mittelklasse / Kombi</h3>
+                    <div class="row">
+                      <span>Handwäsche</span>
+                      <span>ab 59 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Innenraum Basis</span>
+                      <span>ab 69 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Innenraum Gold</span>
+                      <span>ab 119 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Innenraum Diamant</span>
+                      <span>ab 189 €</span>
+                    </div>
+                  </div>
+                  <div class="price-card">
+                    <h3>Oberklasse / SUV</h3>
+                    <div class="row">
+                      <span>Handwäsche</span>
+                      <span>ab 69 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Innenraum Basis</span>
+                      <span>ab 79 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Innenraum Gold</span>
+                      <span>ab 139 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Innenraum Diamant</span>
+                      <span>ab 209 €</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="tab-panel"
+                id="tab-lack"
+                role="tabpanel"
+                aria-labelledby="tab-button-lack"
+                hidden
+              >
+                <div class="price-grid">
+                  <div class="price-card">
+                    <h3>Basis</h3>
+                    <div class="row">
+                      <span>Kleinwagen</span>
+                      <span>ab 79 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Mittelklasse / Kombi</span>
+                      <span>ab 89 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Oberklasse / SUV</span>
+                      <span>ab 109 €</span>
+                    </div>
+                  </div>
+                  <div class="price-card">
+                    <h3>Gold</h3>
+                    <div class="row">
+                      <span>Kleinwagen</span>
+                      <span>ab 119 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Mittelklasse / Kombi</span>
+                      <span>ab 129 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Oberklasse / SUV</span>
+                      <span>ab 149 €</span>
+                    </div>
+                  </div>
+                  <div class="price-card">
+                    <h3>Premium Schutz</h3>
+                    <div class="row">
+                      <span>Wachs</span>
+                      <span>ab 179 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Nano</span>
+                      <span>ab 299 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Keramik</span>
+                      <span>ab 600 €</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="note">
+                  Ab der Lack-Aufbereitung wird der Lack je nach Zustand mit
+                  geeigneten Schleif- und Poliermethoden aufbereitet.
+                </p>
+              </div>
+              <div
+                class="tab-panel"
+                id="tab-reifen"
+                role="tabpanel"
+                aria-labelledby="tab-button-reifen"
+                hidden
+              >
+                <div class="price-grid">
+                  <div class="price-card">
+                    <h3>Montage</h3>
+                    <div class="row">
+                      <span>Komplettradmontage Satz</span>
+                      <span>ab 40 €</span>
+                    </div>
+                    <div class="row">
+                      <span>14-19 Zoll pro Rad</span>
+                      <span>ab 15 €</span>
+                    </div>
+                    <div class="row">
+                      <span>20-24 Zoll pro Rad</span>
+                      <span>ab 20 €</span>
+                    </div>
+                  </div>
+                  <div class="price-card">
+                    <h3>Service</h3>
+                    <div class="row">
+                      <span>Wuchten bis 24 Zoll</span>
+                      <span>ab 7,50 €</span>
+                    </div>
+                    <div class="row">
+                      <span>RDKS anlernen pro Rad</span>
+                      <span>ab 10 €</span>
+                    </div>
+                    <div class="row">
+                      <span>RDKS montieren + anlernen</span>
+                      <span>ab 15 €</span>
+                    </div>
+                  </div>
+                  <div class="price-card">
+                    <h3>Einlagerung</h3>
+                    <div class="row">
+                      <span>Kompletträder pro Monat</span>
+                      <span>ab 10 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Felgen Instandsetzung</span>
+                      <span>auf Anfrage</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="tab-panel"
+                id="tab-kfz"
+                role="tabpanel"
+                aria-labelledby="tab-button-kfz"
+                hidden
+              >
+                <div class="price-grid">
+                  <div class="price-card">
+                    <h3>KFZ-Service</h3>
+                    <div class="row">
+                      <span>Ölservice ohne Öl & Filter</span>
+                      <span>ab 50 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Fehlerspeicherabfrage</span>
+                      <span>ab 20 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Fahrzeug Check-up</span>
+                      <span>ab 30 €</span>
+                    </div>
+                  </div>
+                  <div class="price-card">
+                    <h3>Inspektion</h3>
+                    <div class="row">
+                      <span>Nach Herstellervorgabe</span>
+                      <span>auf Anfrage</span>
+                    </div>
+                    <div class="row">
+                      <span>Zündkerzen, Luftfilter etc.</span>
+                      <span>auf Anfrage</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="tab-panel"
+                id="tab-extra"
+                role="tabpanel"
+                aria-labelledby="tab-button-extra"
+                hidden
+              >
+                <div class="price-grid">
+                  <div class="price-card">
+                    <h3>Extras</h3>
+                    <div class="row">
+                      <span>Cabriodach Pflege</span>
+                      <span>ab 70 €</span>
+                    </div>
+                    <div class="row">
+                      <span>Geruchsbeseitigung</span>
+                      <span>auf Anfrage</span>
+                    </div>
+                    <div class="row">
+                      <span>Sonderwünsche</span>
+                      <span>auf Anfrage</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="note">
+                  Alle Preise sind Richtwerte und können je nach Fahrzeuggröße,
+                  Zustand und gewünschtem Umfang abweichen.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="visit">
+          <div class="container">
+            <h2>
+              Sauber ist Standard.
+              <br />
+              Glanz ist Handwerk.
+            </h2>
+            <a class="line-link" href="galerie.html">
+              Zur Galerie
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M5 5h14v14" />
+              </svg>
+            </a>
+          </div>
+        </section>
+        <section
+          id="bewertungen"
+          class="reviews"
+          aria-labelledby="reviews-title"
+        >
+          <div class="container reviews-layout">
+            <div>
+              <h2 id="reviews-title">Dein Eindruck zählt.</h2>
+              <div data-summary></div>
+              <p class="review-status" role="status">
+                Erfahrungen mit der GlanzWerkstatt findest du auf Google.
+              </p>
+              <div class="review-actions">
+                <button class="btn" data-load hidden>
+                  Google-Bewertungen laden</button
+                ><a
+                  class="btn secondary"
+                  data-more
+                  href="https://www.google.com/maps/search/?api=1&amp;query=GlanzWerkstatt+Alzey+Karl-Heinz-Kipp-Stra%C3%9Fe+28+55232+Alzey"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Auf Google suchen</a
+                ><a
+                  class="btn secondary"
+                  data-write
+                  hidden
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Bewertung schreiben</a
+                >
+              </div>
+              <div data-attribution></div>
+            </div>
+            <div data-reviews></div>
+          </div>
+        </section>
+        <section id="kontakt">
+          <div class="container">
+            <div class="cta">
+              <div>
+                <h2>Termin anfragen</h2>
+                <p>
+                  Schick uns dein Fahrzeugmodell, die gewünschte Leistung und
+                  ein paar Bilder. Wir melden uns mit einer ehrlichen
+                  Einschätzung und einem passenden Terminvorschlag.
+                </p>
+                <div class="contact-actions">
+                  <a
+                    class="btn"
+                    href="https://wa.me/4915128823940"
+                    target="_blank"
+                    rel="noreferrer"
+                    >WhatsApp öffnen</a
+                  >
+                  <a class="btn secondary" href="tel:+4915128823940">Anrufen</a>
+                  <a
+                    class="btn secondary"
+                    href="mailto:glanzwerkstatt.alzey@gmail.com?subject=Termin%20anfragen%20-%20GlanzWerkstatt"
+                  >
+                    E-Mail schreiben
+                  </a>
+                </div>
+                <p class="note" id="requestHint" aria-live="polite">
+                  Tipp: Für eine genaue Einschätzung helfen Modell, Baujahr,
+                  gewünschte Leistung und Fotos vom aktuellen Zustand.
+                </p>
+              </div>
+              <div class="contact-card">
+                <div class="contact-item">
+                  <span>Adresse</span>
+                  <strong>
+                    Karl-Heinz-Kipp-Straße 28
+                    <br />
+                    55232 Alzey
+                  </strong>
+                </div>
+                <div class="contact-item">
+                  <span>Telefon</span>
+                  <strong
+                    ><a href="tel:+4915128823940">0151 / 288 239 40</a></strong
+                  >
+                </div>
+                <div class="contact-item">
+                  <span>E-Mail</span>
+                  <strong
+                    ><a href="mailto:glanzwerkstatt.alzey@gmail.com"
+                      >glanzwerkstatt.alzey@gmail.com</a
+                    ></strong
+                  >
+                </div>
+                <div class="contact-item">
+                  <span>Instagram</span>
+                  <strong>
+                    <a
+                      href="https://www.instagram.com/glanzwerkstatt_alzey"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      @glanzwerkstatt_alzey
+                    </a>
+                  </strong>
+                </div>
+                <div class="contact-item">
+                  <span>Öffnungszeiten</span>
+                  <strong>
+                    Montag bis Freitag
+                    <br />
+                    10:00 - 20:00 Uhr
+                  </strong>
+                </div>
+                <div class="contact-item">
+                  <span>Route</span>
+                  <strong
+                    ><button class="map-link" id="mapOpen" type="button">
+                      Google Maps ansehen
+                    </button></strong
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="rechtliches">
+          <div class="container">
+            <div class="section-head">
+              <h2>Rechtliches</h2>
+              <p>
+                Impressum, Datenschutz und Geschäftsbedingungen transparent
+                zusammengefasst. Stand: Juni 2026.
+              </p>
+            </div>
+            <div class="legal">
+              <details>
+                <summary>Impressum</summary>
+                <div class="legal-content">
+                  <h3>Angaben gemäß § 5 DDG</h3>
+                  <p>
+                    GlanzWerkstatt
+                    <br />
+                    Artur Derr, Einzelunternehmen
+                    <br />
+                    Karl-Heinz-Kipp-Straße 28
+                    <br />
+                    55232 Alzey
+                    <br />
+                    Deutschland
+                  </p>
+                  <h3>Kontakt</h3>
+                  <p>
+                    Telefon:
+                    <a href="tel:+4915128823940">0151 / 288 239 40</a>
+                    <br />
+                    E-Mail:
+                    <a href="mailto:glanzwerkstatt.alzey@gmail.com"
+                      >glanzwerkstatt.alzey@gmail.com</a
+                    >
+                  </p>
+                  <h3>Umsatzsteuer und Steuernummer</h3>
+                  <p>
+                    USt-IdNr.: DE410265621
+                    <br />
+                    Steuer-Nr.: 08/029/53435
+                  </p>
+                  <h3>Registerangaben</h3>
+                  <p>
+                    GlanzWerkstatt wird als Einzelunternehmen geführt. Es
+                    besteht kein Handelsregistereintrag.
+                  </p>
+                  <h3>Verantwortlich für den Inhalt</h3>
+                  <p>
+                    Artur Derr
+                    <br />
+                    Karl-Heinz-Kipp-Straße 28
+                    <br />
+                    55232 Alzey
+                  </p>
+                  <h3>Verbraucherstreitbeilegung</h3>
+                  <p>
+                    Wir sind nicht verpflichtet und nicht bereit, an
+                    Streitbeilegungsverfahren vor einer
+                    Verbraucherschlichtungsstelle teilzunehmen.
+                  </p>
+                  <h3>Haftung für Inhalte und Links</h3>
+                  <p>
+                    Die Inhalte dieser Website werden mit Sorgfalt erstellt. Für
+                    Richtigkeit, Vollständigkeit und Aktualität kann dennoch
+                    keine Gewähr übernommen werden. Externe Links führen zu
+                    Angeboten Dritter, auf deren Inhalte wir keinen Einfluss
+                    haben.
+                  </p>
+                </div>
+              </details>
+              <details>
+                <summary>Datenschutz</summary>
+                <div class="legal-content">
+                  <h3>1. Verantwortlicher</h3>
+                  <p>
+                    Verantwortlich für die Datenverarbeitung auf dieser Website
+                    ist GlanzWerkstatt, Artur Derr, Karl-Heinz-Kipp-Straße 28,
+                    55232 Alzey. Kontakt:
+                    <a href="mailto:glanzwerkstatt.alzey@gmail.com"
+                      >glanzwerkstatt.alzey@gmail.com</a
+                    >
+                    , Telefon:
+                    <a href="tel:+4915128823940">0151 / 288 239 40</a>
+                    .
+                  </p>
+                  <h3>2. Allgemeine Hinweise</h3>
+                  <p>
+                    Wir verarbeiten personenbezogene Daten nur, soweit dies für
+                    Darstellung, Kontaktaufnahme, Terminabstimmung,
+                    Angebotserstellung, Leistungserbringung oder gesetzliche
+                    Pflichten erforderlich ist. Personenbezogene Daten sind alle
+                    Informationen, mit denen eine Person direkt oder indirekt
+                    identifiziert werden kann.
+                  </p>
+                  <h3>3. Zugriffsdaten und Hosting</h3>
+                  <p>
+                    Beim Aufruf der Website können durch den Hosting-Anbieter
+                    technische Zugriffsdaten verarbeitet werden, zum Beispiel
+                    IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Datei,
+                    Browsertyp, Betriebssystem, Referrer-URL und übertragene
+                    Datenmenge. Diese Daten dienen der sicheren und stabilen
+                    Bereitstellung der Website, der Fehleranalyse und dem Schutz
+                    vor Missbrauch.
+                  </p>
+                  <p>
+                    Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser
+                    berechtigtes Interesse liegt im sicheren Betrieb dieser
+                    Website.
+                  </p>
+                  <h3>4. Kontakt per WhatsApp, Telefon oder E-Mail</h3>
+                  <p>
+                    Wenn du uns kontaktierst, verarbeiten wir die von dir
+                    übermittelten Daten, zum Beispiel Name, Telefonnummer,
+                    E-Mail-Adresse, Fahrzeugdaten, Fotos, Nachrichteninhalte und
+                    Termininformationen. Die Verarbeitung erfolgt zur
+                    Bearbeitung deiner Anfrage, zur Beratung, zur
+                    Angebotserstellung und zur Durchführung vorvertraglicher
+                    oder vertraglicher Maßnahmen.
+                  </p>
+                  <p>
+                    Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die
+                    Kontaktaufnahme auf einen Auftrag oder eine
+                    Vertragsanbahnung gerichtet ist. In anderen Fällen erfolgt
+                    die Verarbeitung auf Grundlage unseres berechtigten
+                    Interesses an der Beantwortung von Anfragen gemäß Art. 6
+                    Abs. 1 lit. f DSGVO.
+                  </p>
+                  <p>
+                    Bei Nutzung von WhatsApp gelten zusätzlich die
+                    Datenschutzbedingungen des jeweiligen Anbieters. Bitte sende
+                    über WhatsApp keine sensiblen Daten, die für die Anfrage
+                    nicht erforderlich sind.
+                  </p>
+                  <h3>5. Fotos und Fahrzeugdaten</h3>
+                  <p>
+                    Fotos, Videos, Kennzeichen, Fahrzeugidentifikationsdaten
+                    oder Angaben zum Fahrzeugzustand werden nur verarbeitet,
+                    wenn sie für Beratung, Dokumentation, Angebot oder
+                    Durchführung der Leistung erforderlich sind.
+                    Veröffentlichungen zu Referenz- oder Werbezwecken erfolgen
+                    nur, wenn eine entsprechende Einwilligung vorliegt oder
+                    erkennbare personenbezogene Bezüge zuvor entfernt wurden.
+                  </p>
+                  <h3>6. Cookies und lokale Speicherung</h3>
+                  <p>
+                    Diese Website nutzt keine Tracking-Cookies und keine
+                    Analyse-Tools. Der Cookie-Hinweis speichert lediglich lokal
+                    im Browser, ob die Auswahl getroffen wurde. Diese
+                    Speicherung ist technisch notwendig, damit der Hinweis nicht
+                    bei jedem Seitenaufruf erneut erscheint.
+                  </p>
+                  <h3>7. Google Fonts und externe Dienste</h3>
+                  <p>
+                    Zur hochwertigen Darstellung können Schriftarten von Google
+                    Fonts eingebunden werden. Dabei kann der Browser Verbindung
+                    zu Servern von Google aufnehmen und technische Daten wie die
+                    IP-Adresse übermitteln. Außerdem enthält die Website externe
+                    Links zu WhatsApp und Google Maps. Diese Dienste werden erst
+                    aktiv aufgerufen, wenn du den jeweiligen Link anklickst.
+                  </p>
+                  <h3>8. Empfänger und Weitergabe</h3>
+                  <p>
+                    Eine Weitergabe personenbezogener Daten erfolgt nur, wenn
+                    sie zur Bearbeitung deiner Anfrage oder zur Durchführung des
+                    Auftrags erforderlich ist, wenn eine gesetzliche Pflicht
+                    besteht oder wenn du eingewilligt hast. Eine Weitergabe zu
+                    Werbezwecken findet nicht statt.
+                  </p>
+                  <h3>9. Speicherdauer</h3>
+                  <p>
+                    Wir speichern personenbezogene Daten nur so lange, wie es
+                    für den jeweiligen Zweck erforderlich ist. Daten aus
+                    Anfragen werden gelöscht, sobald sie nicht mehr benötigt
+                    werden, sofern keine gesetzlichen Aufbewahrungsfristen,
+                    steuerlichen Pflichten oder berechtigten Interessen
+                    entgegenstehen.
+                  </p>
+                  <h3>10. Deine Rechte</h3>
+                  <p>
+                    Du hast nach Maßgabe der DSGVO das Recht auf Auskunft,
+                    Berichtigung, Löschung, Einschränkung der Verarbeitung,
+                    Datenübertragbarkeit sowie Widerspruch gegen bestimmte
+                    Verarbeitungen. Erteilte Einwilligungen kannst du jederzeit
+                    mit Wirkung für die Zukunft widerrufen.
+                  </p>
+                  <p>
+                    Außerdem hast du das Recht, dich bei einer
+                    Datenschutzaufsichtsbehörde zu beschweren, wenn du der
+                    Ansicht bist, dass die Verarbeitung deiner personenbezogenen
+                    Daten gegen Datenschutzrecht verstößt.
+                  </p>
+                  <h3>11. Sicherheit</h3>
+                  <p>
+                    Wir behandeln deine Daten vertraulich und treffen
+                    angemessene technische und organisatorische Maßnahmen, um
+                    personenbezogene Daten vor Verlust, Missbrauch und
+                    unbefugtem Zugriff zu schützen.
+                  </p>
+                </div>
+              </details>
+              <details>
+                <summary>AGB</summary>
+                <div class="legal-content">
+                  <h3>1. Geltungsbereich</h3>
+                  <p>
+                    Diese Allgemeinen Geschäftsbedingungen gelten für alle
+                    Leistungen von GlanzWerkstatt, Artur Derr, gegenüber
+                    Kundinnen und Kunden. Abweichende Vereinbarungen gelten nur,
+                    wenn sie ausdrücklich individuell vereinbart wurden.
+                  </p>
+                  <h3>2. Angebote und Vertragsschluss</h3>
+                  <p>
+                    Darstellungen auf der Website, Preislisten und
+                    Paketbeschreibungen sind unverbindliche Orientierungshilfen.
+                    Ein verbindlicher Auftrag kommt erst zustande, wenn
+                    Leistungsumfang, Termin und Preis individuell abgestimmt und
+                    durch GlanzWerkstatt bestätigt wurden.
+                  </p>
+                  <h3>3. Leistungsumfang</h3>
+                  <p>
+                    Der konkrete Leistungsumfang richtet sich nach der
+                    individuellen Absprache, dem Fahrzeugzustand und dem
+                    gewünschten Ergebnis. Sichtbare Preise verstehen sich als
+                    Richtwerte. Zusätzlicher Aufwand, starke Verschmutzung,
+                    Tierhaare, Gerüche, Lackdefekte, Sondergrößen,
+                    Spezialmaterialien oder nicht erkennbare Vorschäden können
+                    zu abweichenden Preisen führen.
+                  </p>
+                  <h3>4. Fahrzeugzustand und Mitwirkungspflichten</h3>
+                  <p>
+                    Kundinnen und Kunden sind verpflichtet, vor Beginn der
+                    Leistung auf bekannte Schäden, empfindliche Materialien,
+                    technische Besonderheiten, Undichtigkeiten, lose Bauteile,
+                    Nachlackierungen oder sonstige relevante Umstände
+                    hinzuweisen. Wertgegenstände sind vor Übergabe aus dem
+                    Fahrzeug zu entfernen.
+                  </p>
+                  <h3>5. Termine und Fahrzeugübergabe</h3>
+                  <p>
+                    Termine gelten erst nach Bestätigung als verbindlich. Kann
+                    ein Termin nicht eingehalten werden, ist GlanzWerkstatt
+                    frühzeitig zu informieren. Bei verspäteter Übergabe,
+                    verspäteter Abholung oder kurzfristiger Absage können
+                    Mehraufwand und Ausfallzeiten angemessen berücksichtigt
+                    werden.
+                  </p>
+                  <h3>6. Preise und Zahlung</h3>
+                  <p>
+                    Der endgültige Preis richtet sich nach dem vereinbarten
+                    Leistungsumfang und dem tatsächlichen Fahrzeugzustand.
+                    Zahlungen sind spätestens bei Abholung des Fahrzeugs fällig,
+                    sofern nichts anderes vereinbart wurde. Akzeptierte
+                    Zahlungsarten werden individuell abgestimmt.
+                  </p>
+                  <h3>7. Ergebnis und Grenzen der Aufbereitung</h3>
+                  <p>
+                    GlanzWerkstatt arbeitet sorgfältig und fachgerecht. Ein
+                    bestimmtes optisches Ergebnis kann jedoch nicht garantiert
+                    werden, wenn der Fahrzeugzustand, Materialalterung, tiefe
+                    Kratzer, Lackschäden, eingebrannte Verschmutzungen, Gerüche
+                    oder Vorschäden eine vollständige Beseitigung nicht
+                    zulassen.
+                  </p>
+                  <h3>8. Beanstandungen und Nachbesserung</h3>
+                  <p>
+                    Offensichtliche Beanstandungen sind möglichst direkt bei
+                    Abholung, spätestens jedoch zeitnah nach Übergabe
+                    mitzuteilen. Bei berechtigten Beanstandungen erhält
+                    GlanzWerkstatt zunächst die Möglichkeit zur Nachbesserung.
+                  </p>
+                  <h3>9. Haftung</h3>
+                  <p>
+                    GlanzWerkstatt haftet nach den gesetzlichen Vorschriften bei
+                    Vorsatz, grober Fahrlässigkeit sowie bei Verletzung von
+                    Leben, Körper oder Gesundheit. Für einfache Fahrlässigkeit
+                    wird nur bei Verletzung wesentlicher Vertragspflichten
+                    gehaftet, begrenzt auf den vorhersehbaren, vertragstypischen
+                    Schaden. Für Schäden, die auf verschwiegene Vorschäden, lose
+                    Bauteile, nicht erkennbare Materialmängel oder unsachgemäße
+                    Vorbehandlung zurückzuführen sind, wird keine Haftung
+                    übernommen, soweit gesetzlich zulässig.
+                  </p>
+                  <h3>10. Fotos, Videos und Referenzen</h3>
+                  <p>
+                    Fotos oder Videos von Kundenfahrzeugen werden für Werbung
+                    oder Referenzen nur verwendet, wenn eine Einwilligung
+                    vorliegt oder personenbezogene Merkmale, insbesondere
+                    Kennzeichen und identifizierende Daten, unkenntlich gemacht
+                    wurden.
+                  </p>
+                  <h3>11. Eigentumsvorbehalt und Unterlagen</h3>
+                  <p>
+                    Ausgehändigte Produkte, Unterlagen oder sonstige Leistungen
+                    bleiben bis zur vollständigen Bezahlung Eigentum von
+                    GlanzWerkstatt, soweit dies rechtlich möglich ist.
+                  </p>
+                  <h3>12. Schlussbestimmungen</h3>
+                  <p>
+                    Es gilt deutsches Recht. Sollten einzelne Bestimmungen
+                    unwirksam sein oder werden, bleibt die Wirksamkeit der
+                    übrigen Regelungen unberührt. Individuelle Absprachen haben
+                    Vorrang vor diesen AGB.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="container footer-grid">
+          <a href="#home" aria-label="GlanzWerkstatt Startseite">
+            <img
+              src="assets/preview/logo.webp"
+              alt="GlanzWerkstatt"
+              width="170"
+              loading="lazy"
+            />
+          </a>
           <div>
-            <h2>Direkt Kontakt aufnehmen.</h2>
-            <p>Kein unnötiges Formular: Wähle den schnellsten Weg, schick uns Fahrzeug, Wunschleistung und ein paar Bilder. Wir melden uns mit einer ehrlichen Einschätzung und einem passenden Terminvorschlag.</p>
-            <div class="contact-actions">
-              <a class="btn" href="https://wa.me/4915128823940" target="_blank" rel="noreferrer">WhatsApp öffnen</a>
-              <a class="btn secondary" href="tel:+4915128823940">Telefon öffnen</a>
-              <a class="btn secondary" href="mailto:glanzwerkstatt.alzey@gmail.com?subject=Termin%20anfragen%20-%20GlanzWerkstatt">Mail öffnen</a>
-            </div>
-            <p class="note" id="requestHint">Tipp: Für eine genaue Einschätzung helfen Modell, Baujahr, gewünschte Leistung und Fotos vom aktuellen Zustand.</p>
+            <p>
+              ©
+              <span id="year"></span>
+              GlanzWerkstatt Alzey. Alle Rechte vorbehalten.
+            </p>
+            <nav aria-label="Weitere Links">
+              <a href="#ablauf">Ablauf</a>
+              <a href="#rechtliches">Rechtliches</a>
+              <a
+                href="https://www.instagram.com/glanzwerkstatt_alzey"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram
+              </a>
+            </nav>
           </div>
-          <div class="contact-card">
-            <div class="contact-item"><span>Adresse</span><strong>Karl-Heinz-Kipp-Straße 28<br>55232 Alzey</strong></div>
-            <div class="contact-item"><span>Telefon</span><strong><a href="tel:+4915128823940">0151 / 288 239 40</a></strong></div>
-            <div class="contact-item"><span>E-Mail</span><strong><a href="mailto:glanzwerkstatt.alzey@gmail.com">glanzwerkstatt.alzey@gmail.com</a></strong></div>
-            <div class="contact-item"><span>Instagram</span><strong><a href="https://www.instagram.com/glanzwerkstatt_alzey" target="_blank" rel="noopener noreferrer">@glanzwerkstatt_alzey</a></strong></div>
-            <div class="contact-item"><span>Öffnungszeiten</span><strong>Montag bis Freitag<br>10:00 - 20:00 Uhr</strong></div>
-            <div class="contact-item"><span>Route</span><strong><button class="map-link" id="mapOpen" type="button">Google Maps ansehen</button></strong></div>
-          </div>
+          <a class="circle up" href="#home" aria-label="Nach oben">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 3v18m-7-7 7 7 7-7" />
+            </svg>
+          </a>
         </div>
-      </div>
-    </section>
-
-    <section id="rechtliches">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Rechtliches.</h2>
-          <p>Impressum, Datenschutz und Geschäftsbedingungen transparent zusammengefasst. Stand: Juni 2026.</p>
-        </div>
-        <div class="legal reveal">
-          <details>
-            <summary>Impressum</summary>
-            <div class="legal-content">
-              <h3>Angaben gemäß § 5 DDG</h3>
-              <p>GlanzWerkstatt<br>Artur Derr, Einzelunternehmen<br>Karl-Heinz-Kipp-Straße 28<br>55232 Alzey<br>Deutschland</p>
-              <h3>Kontakt</h3>
-              <p>Telefon: <a href="tel:+4915128823940">0151 / 288 239 40</a><br>E-Mail: <a href="mailto:glanzwerkstatt.alzey@gmail.com">glanzwerkstatt.alzey@gmail.com</a></p>
-              <h3>Umsatzsteuer und Steuernummer</h3>
-              <p>USt-IdNr.: DE410265621<br>Steuer-Nr.: 08/029/53435</p>
-              <h3>Registerangaben</h3>
-              <p>GlanzWerkstatt wird als Einzelunternehmen geführt. Es besteht kein Handelsregistereintrag.</p>
-              <h3>Verantwortlich für den Inhalt</h3>
-              <p>Artur Derr<br>Karl-Heinz-Kipp-Straße 28<br>55232 Alzey</p>
-              <h3>Verbraucherstreitbeilegung</h3>
-              <p>Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-              <h3>Haftung für Inhalte und Links</h3>
-              <p>Die Inhalte dieser Website werden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität kann dennoch keine Gewähr übernommen werden. Externe Links führen zu Angeboten Dritter, auf deren Inhalte wir keinen Einfluss haben.</p>
-            </div>
-          </details>
-          <details>
-            <summary>Datenschutz</summary>
-            <div class="legal-content">
-              <h3>1. Verantwortlicher</h3>
-              <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist GlanzWerkstatt, Artur Derr, Karl-Heinz-Kipp-Straße 28, 55232 Alzey. Kontakt: <a href="mailto:glanzwerkstatt.alzey@gmail.com">glanzwerkstatt.alzey@gmail.com</a>, Telefon: <a href="tel:+4915128823940">0151 / 288 239 40</a>.</p>
-              <h3>2. Allgemeine Hinweise</h3>
-              <p>Wir verarbeiten personenbezogene Daten nur, soweit dies für Darstellung, Kontaktaufnahme, Terminabstimmung, Angebotserstellung, Leistungserbringung oder gesetzliche Pflichten erforderlich ist. Personenbezogene Daten sind alle Informationen, mit denen eine Person direkt oder indirekt identifiziert werden kann.</p>
-              <h3>3. Zugriffsdaten und Hosting</h3>
-              <p>Beim Aufruf der Website können durch den Hosting-Anbieter technische Zugriffsdaten verarbeitet werden, zum Beispiel IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Datei, Browsertyp, Betriebssystem, Referrer-URL und übertragene Datenmenge. Diese Daten dienen der sicheren und stabilen Bereitstellung der Website, der Fehleranalyse und dem Schutz vor Missbrauch.</p>
-              <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt im sicheren Betrieb dieser Website.</p>
-              <h3>4. Kontakt per WhatsApp, Telefon oder E-Mail</h3>
-              <p>Wenn du uns kontaktierst, verarbeiten wir die von dir übermittelten Daten, zum Beispiel Name, Telefonnummer, E-Mail-Adresse, Fahrzeugdaten, Fotos, Nachrichteninhalte und Termininformationen. Die Verarbeitung erfolgt zur Bearbeitung deiner Anfrage, zur Beratung, zur Angebotserstellung und zur Durchführung vorvertraglicher oder vertraglicher Maßnahmen.</p>
-              <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Kontaktaufnahme auf einen Auftrag oder eine Vertragsanbahnung gerichtet ist. In anderen Fällen erfolgt die Verarbeitung auf Grundlage unseres berechtigten Interesses an der Beantwortung von Anfragen gemäß Art. 6 Abs. 1 lit. f DSGVO.</p>
-              <p>Bei Nutzung von WhatsApp gelten zusätzlich die Datenschutzbedingungen des jeweiligen Anbieters. Bitte sende über WhatsApp keine sensiblen Daten, die für die Anfrage nicht erforderlich sind.</p>
-              <h3>5. Fotos und Fahrzeugdaten</h3>
-              <p>Fotos, Videos, Kennzeichen, Fahrzeugidentifikationsdaten oder Angaben zum Fahrzeugzustand werden nur verarbeitet, wenn sie für Beratung, Dokumentation, Angebot oder Durchführung der Leistung erforderlich sind. Veröffentlichungen zu Referenz- oder Werbezwecken erfolgen nur, wenn eine entsprechende Einwilligung vorliegt oder erkennbare personenbezogene Bezüge zuvor entfernt wurden.</p>
-              <h3>6. Cookies und lokale Speicherung</h3>
-              <p>Diese Website nutzt keine Tracking-Cookies und keine Analyse-Tools. Der Cookie-Hinweis speichert lediglich lokal im Browser, ob die Auswahl getroffen wurde. Diese Speicherung ist technisch notwendig, damit der Hinweis nicht bei jedem Seitenaufruf erneut erscheint.</p>
-              <h3>7. Google Fonts und externe Dienste</h3>
-              <p>Zur hochwertigen Darstellung können Schriftarten von Google Fonts eingebunden werden. Dabei kann der Browser Verbindung zu Servern von Google aufnehmen und technische Daten wie die IP-Adresse übermitteln. Außerdem enthält die Website externe Links zu WhatsApp und Google Maps. Diese Dienste werden erst aktiv aufgerufen, wenn du den jeweiligen Link anklickst.</p>
-              <h3>8. Empfänger und Weitergabe</h3>
-              <p>Eine Weitergabe personenbezogener Daten erfolgt nur, wenn sie zur Bearbeitung deiner Anfrage oder zur Durchführung des Auftrags erforderlich ist, wenn eine gesetzliche Pflicht besteht oder wenn du eingewilligt hast. Eine Weitergabe zu Werbezwecken findet nicht statt.</p>
-              <h3>9. Speicherdauer</h3>
-              <p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck erforderlich ist. Daten aus Anfragen werden gelöscht, sobald sie nicht mehr benötigt werden, sofern keine gesetzlichen Aufbewahrungsfristen, steuerlichen Pflichten oder berechtigten Interessen entgegenstehen.</p>
-              <h3>10. Deine Rechte</h3>
-              <p>Du hast nach Maßgabe der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen bestimmte Verarbeitungen. Erteilte Einwilligungen kannst du jederzeit mit Wirkung für die Zukunft widerrufen.</p>
-              <p>Außerdem hast du das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren, wenn du der Ansicht bist, dass die Verarbeitung deiner personenbezogenen Daten gegen Datenschutzrecht verstößt.</p>
-              <h3>11. Sicherheit</h3>
-              <p>Wir behandeln deine Daten vertraulich und treffen angemessene technische und organisatorische Maßnahmen, um personenbezogene Daten vor Verlust, Missbrauch und unbefugtem Zugriff zu schützen.</p>
-            </div>
-          </details>
-          <details>
-            <summary>AGB</summary>
-            <div class="legal-content">
-              <h3>1. Geltungsbereich</h3>
-              <p>Diese Allgemeinen Geschäftsbedingungen gelten für alle Leistungen von GlanzWerkstatt, Artur Derr, gegenüber Kundinnen und Kunden. Abweichende Vereinbarungen gelten nur, wenn sie ausdrücklich individuell vereinbart wurden.</p>
-              <h3>2. Angebote und Vertragsschluss</h3>
-              <p>Darstellungen auf der Website, Preislisten und Paketbeschreibungen sind unverbindliche Orientierungshilfen. Ein verbindlicher Auftrag kommt erst zustande, wenn Leistungsumfang, Termin und Preis individuell abgestimmt und durch GlanzWerkstatt bestätigt wurden.</p>
-              <h3>3. Leistungsumfang</h3>
-              <p>Der konkrete Leistungsumfang richtet sich nach der individuellen Absprache, dem Fahrzeugzustand und dem gewünschten Ergebnis. Sichtbare Preise verstehen sich als Richtwerte. Zusätzlicher Aufwand, starke Verschmutzung, Tierhaare, Gerüche, Lackdefekte, Sondergrößen, Spezialmaterialien oder nicht erkennbare Vorschäden können zu abweichenden Preisen führen.</p>
-              <h3>4. Fahrzeugzustand und Mitwirkungspflichten</h3>
-              <p>Kundinnen und Kunden sind verpflichtet, vor Beginn der Leistung auf bekannte Schäden, empfindliche Materialien, technische Besonderheiten, Undichtigkeiten, lose Bauteile, Nachlackierungen oder sonstige relevante Umstände hinzuweisen. Wertgegenstände sind vor Übergabe aus dem Fahrzeug zu entfernen.</p>
-              <h3>5. Termine und Fahrzeugübergabe</h3>
-              <p>Termine gelten erst nach Bestätigung als verbindlich. Kann ein Termin nicht eingehalten werden, ist GlanzWerkstatt frühzeitig zu informieren. Bei verspäteter Übergabe, verspäteter Abholung oder kurzfristiger Absage können Mehraufwand und Ausfallzeiten angemessen berücksichtigt werden.</p>
-              <h3>6. Preise und Zahlung</h3>
-              <p>Der endgültige Preis richtet sich nach dem vereinbarten Leistungsumfang und dem tatsächlichen Fahrzeugzustand. Zahlungen sind spätestens bei Abholung des Fahrzeugs fällig, sofern nichts anderes vereinbart wurde. Akzeptierte Zahlungsarten werden individuell abgestimmt.</p>
-              <h3>7. Ergebnis und Grenzen der Aufbereitung</h3>
-              <p>GlanzWerkstatt arbeitet sorgfältig und fachgerecht. Ein bestimmtes optisches Ergebnis kann jedoch nicht garantiert werden, wenn der Fahrzeugzustand, Materialalterung, tiefe Kratzer, Lackschäden, eingebrannte Verschmutzungen, Gerüche oder Vorschäden eine vollständige Beseitigung nicht zulassen.</p>
-              <h3>8. Beanstandungen und Nachbesserung</h3>
-              <p>Offensichtliche Beanstandungen sind möglichst direkt bei Abholung, spätestens jedoch zeitnah nach Übergabe mitzuteilen. Bei berechtigten Beanstandungen erhält GlanzWerkstatt zunächst die Möglichkeit zur Nachbesserung.</p>
-              <h3>9. Haftung</h3>
-              <p>GlanzWerkstatt haftet nach den gesetzlichen Vorschriften bei Vorsatz, grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Für einfache Fahrlässigkeit wird nur bei Verletzung wesentlicher Vertragspflichten gehaftet, begrenzt auf den vorhersehbaren, vertragstypischen Schaden. Für Schäden, die auf verschwiegene Vorschäden, lose Bauteile, nicht erkennbare Materialmängel oder unsachgemäße Vorbehandlung zurückzuführen sind, wird keine Haftung übernommen, soweit gesetzlich zulässig.</p>
-              <h3>10. Fotos, Videos und Referenzen</h3>
-              <p>Fotos oder Videos von Kundenfahrzeugen werden für Werbung oder Referenzen nur verwendet, wenn eine Einwilligung vorliegt oder personenbezogene Merkmale, insbesondere Kennzeichen und identifizierende Daten, unkenntlich gemacht wurden.</p>
-              <h3>11. Eigentumsvorbehalt und Unterlagen</h3>
-              <p>Ausgehändigte Produkte, Unterlagen oder sonstige Leistungen bleiben bis zur vollständigen Bezahlung Eigentum von GlanzWerkstatt, soweit dies rechtlich möglich ist.</p>
-              <h3>12. Schlussbestimmungen</h3>
-              <p>Es gilt deutsches Recht. Sollten einzelne Bestimmungen unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Regelungen unberührt. Individuelle Absprachen haben Vorrang vor diesen AGB.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-grid">
-      <a class="brand" href="#home">
-        <span class="brand-mark"><img src="assets/images/brand/logo-primary.jpg" alt="GlanzWerkstatt Logo"></span>
-        <span>GlanzWerkstatt</span>
-      </a>
-      <p>© <span id="year"></span> GlanzWerkstatt Alzey. Alle Rechte vorbehalten. · <a href="https://www.instagram.com/glanzwerkstatt_alzey" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </footer>
     </div>
-  </footer>
-
-  <div class="cookie" id="cookie" role="status" aria-live="polite">
-    <p><strong>Cookies & Datenschutz:</strong> Diese Website nutzt notwendige Funktionen für Darstellung, Kontakt und Bedienung.</p>
-    <button class="btn secondary" id="cookieReject">Nur notwendig</button>
-    <button class="btn" id="cookieAccept">Akzeptieren</button>
-  </div>
-  <div class="floating-socials" aria-label="Kontaktmöglichkeiten">
-    <a class="floating-social whatsapp" href="https://wa.me/4915128823940" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp öffnen">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.8L.2 24l6.6-1.7a11.8 11.8 0 0 0 5.3 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3Zm-8.3 18.1h-.1c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.9 1 1-3.8-.2-.3a9.8 9.8 0 1 1 8.3 4.6Zm5.4-7.3c-.3-.2-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.8 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.3-.3-.5.3-.5.8-1.6.1-.2.1-.4 0-.6l-.8-2c-.2-.5-.4-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.3 3.6 5.6 4.9 2.1.8 2.5.6 3 .5.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.3Z"/></svg>
-    </a>
-    <a class="floating-social instagram-float" href="https://www.instagram.com/glanzwerkstatt_alzey" target="_blank" rel="noopener noreferrer" aria-label="Instagram öffnen">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
-    </a>
-  </div>
-  <div class="map-popover" id="mapPopover" aria-hidden="true">
-    <div class="map-box" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
-      <div class="map-head">
-        <strong id="mapTitle">GlanzWerkstatt Alzey</strong>
-        <button class="map-close" id="mapClose" type="button" aria-label="Karte schließen">×</button>
+    <aside class="contact-dock" aria-label="Direkter Kontakt">
+      <a href="#kontakt">Termin anfragen</a>
+      <div class="socials">
+        <a
+          class="social"
+          href="https://wa.me/4915128823940"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp öffnen"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.8L.2 24l6.6-1.7a11.8 11.8 0 0 0 5.3 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3Zm-8.3 18.1h-.1c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.9 1 1-3.8-.2-.3a9.8 9.8 0 1 1 8.3 4.6Zm5.4-7.3c-.3-.2-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.8 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.3-.3-.5.3-.5.8-1.6.1-.2.1-.4 0-.6l-.8-2c-.2-.5-.4-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.3 3.6 5.6 4.9 2.1.8 2.5.6 3 .5.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.3Z"
+            />
+          </svg>
+        </a>
+        <a
+          class="social"
+          href="https://www.instagram.com/glanzwerkstatt_alzey"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram öffnen"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect
+              x="3"
+              y="3"
+              width="18"
+              height="18"
+              rx="5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <circle
+              cx="12"
+              cy="12"
+              r="4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+          </svg>
+        </a>
       </div>
-      <iframe
-        class="map-frame"
-        title="Google Maps Karte GlanzWerkstatt Alzey"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=Karl-Heinz-Kipp-Stra%C3%9Fe%2028%2055232%20Alzey&output=embed"></iframe>
-      <div class="map-actions">
-        <a class="btn" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=Karl-Heinz-Kipp-Stra%C3%9Fe%2028%2055232%20Alzey">Route planen</a>
+    </aside>
+
+    <div class="map-popover" id="mapPopover" aria-hidden="true">
+      <div
+        class="map-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mapTitle"
+      >
+        <div class="map-head">
+          <strong id="mapTitle">GlanzWerkstatt Alzey</strong>
+          <button
+            class="map-close"
+            id="mapClose"
+            type="button"
+            aria-label="Karte schließen"
+          >
+            ×
+          </button>
+        </div>
+        <iframe
+          class="map-frame"
+          title="Google Maps Karte GlanzWerkstatt Alzey"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Karl-Heinz-Kipp-Stra%C3%9Fe%2028%2055232%20Alzey&output=embed"
+        ></iframe>
+        <div class="map-actions">
+          <a
+            class="btn"
+            target="_blank"
+            rel="noreferrer"
+            href="https://www.google.com/maps/dir/?api=1&destination=Karl-Heinz-Kipp-Stra%C3%9Fe%2028%2055232%20Alzey"
+          >
+            Route planen
+          </a>
+        </div>
       </div>
     </div>
-  </div>
 
-  <script>
-    // Diese Daten bündeln die echten Kontaktwege und Leistungen der GlanzWerkstatt.
-    // Dadurch bleiben Links und Paket-Anfragen an einer Stelle nachvollziehbar.
-    const businessProfile = Object.freeze({
-      name: 'GlanzWerkstatt Alzey',
-      phone: '4915128823940',
-      whatsappMessage: 'Hallo GlanzWerkstatt Alzey, ich möchte einen Termin für die Fahrzeugaufbereitung anfragen.',
-      instagram: 'https://www.instagram.com/glanzwerkstatt_alzey'
-    });
-
-    const packageCatalog = Object.freeze({
-      basis: { name: 'Innenraum Basis', focus: 'regelmäßige Innenraumpflege' },
-      gold: { name: 'Innenraum Gold', focus: 'intensive Reinigung inklusive Tornado-Drucklufttechnik' },
-      diamant: { name: 'Innenraum Diamant', focus: 'Tiefenreinigung sowie Lederreinigung und -pflege' }
-    });
-
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    const closeMobileMenu = () => {
-      if (!menuBtn || !navLinks) return;
-      navLinks.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.setAttribute('aria-label', 'Menü öffnen');
-      menuBtn.textContent = '☰';
-    };
-
-    if (menuBtn && navLinks) {
-      menuBtn.addEventListener('click', () => {
-        const isOpen = navLinks.classList.toggle('open');
-        menuBtn.setAttribute('aria-expanded', String(isOpen));
-        menuBtn.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
-        menuBtn.textContent = isOpen ? '×' : '☰';
+    <script>
+      // Diese Daten bündeln die echten Kontaktwege und Leistungen der GlanzWerkstatt.
+      // Dadurch bleiben Links und Paket-Anfragen an einer Stelle nachvollziehbar.
+      const businessProfile = Object.freeze({
+        name: "GlanzWerkstatt Alzey",
+        phone: "4915128823940",
+        whatsappMessage:
+          "Hallo GlanzWerkstatt Alzey, ich möchte einen Termin für die Fahrzeugaufbereitung anfragen.",
+        instagram: "https://www.instagram.com/glanzwerkstatt_alzey",
       });
 
-      document.addEventListener('click', (event) => {
-        if (navLinks.classList.contains('open') && !navLinks.contains(event.target) && event.target !== menuBtn) {
-          closeMobileMenu();
-        }
+      const packageCatalog = Object.freeze({
+        basis: {
+          name: "Innenraum Basis",
+          focus: "regelmäßige Innenraumpflege",
+        },
+        gold: {
+          name: "Innenraum Gold",
+          focus: "intensive Reinigung inklusive Tornado-Drucklufttechnik",
+        },
+        diamant: {
+          name: "Innenraum Diamant",
+          focus: "Tiefenreinigung sowie Lederreinigung und -pflege",
+        },
       });
-    }
 
-    // Ankerziele werden geprüft, damit ein versehentlich falscher interner Link
-    // nicht zu einer stillen Sprung- oder Scroll-Fehlfunktion führt.
-    document.querySelectorAll('a[href^="#"]').forEach((link) => {
-      link.addEventListener('click', (event) => {
-        const targetId = link.getAttribute('href').slice(1);
-        if (!document.getElementById(targetId)) {
-          event.preventDefault();
-          return;
-        }
-        closeMobileMenu();
-      });
-    });
-
-    document.querySelectorAll('a[target="_blank"]').forEach((link) => {
-      link.rel = 'noopener noreferrer';
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Paketlinks führen weiterhin zum Kontaktbereich, merken aber die Auswahl
-    // vor, damit der nächste Schritt für Kundinnen und Kunden eindeutig bleibt.
-    const requestHint = document.getElementById('requestHint');
-    document.querySelectorAll('[data-package]').forEach((link) => {
-      link.addEventListener('click', () => {
-        const selectedPackage = link.dataset.package;
-        const catalogEntry = Object.values(packageCatalog).find((item) => item.name === selectedPackage);
-        if (!requestHint || !catalogEntry) return;
-        requestHint.textContent = `${catalogEntry.name} ausgewählt (${catalogEntry.focus}) – nenne uns bitte Fahrzeugmodell, Baujahr und den aktuellen Zustand.`;
-        requestHint.classList.add('selected-request');
-      });
-    });
-
-    // WhatsApp öffnet mit einer sinnvollen ersten Nachricht statt mit einem leeren Chat.
-    const whatsappUrl = `https://wa.me/${businessProfile.phone}?text=${encodeURIComponent(businessProfile.whatsappMessage)}`;
-    document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
-      link.href = whatsappUrl;
-    });
-
-    const tabs = [...document.querySelectorAll('[role="tab"]')];
-    const panels = [...document.querySelectorAll('[role="tabpanel"]')];
-    const activatePriceTab = (tab, moveFocus = false) => {
-      const panelId = tab.dataset.tab;
-      const panel = document.getElementById(panelId);
-      if (!panel) return;
-
-      tabs.forEach((button) => {
-        const active = button === tab;
-        button.classList.toggle('active', active);
-        button.setAttribute('aria-selected', String(active));
-        button.tabIndex = active ? 0 : -1;
-      });
-      panels.forEach((item) => {
-        const active = item === panel;
-        item.classList.toggle('active', active);
-        item.hidden = !active;
-      });
-      if (moveFocus) tab.focus();
-    };
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => activatePriceTab(tab));
-      tab.addEventListener('keydown', (event) => {
-        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
-        event.preventDefault();
-        const nextIndex = event.key === 'Home' ? 0
-          : event.key === 'End' ? tabs.length - 1
-          : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-        activatePriceTab(tabs[nextIndex], true);
-      });
-    });
-
-    const mapOpen = document.getElementById('mapOpen');
-    const mapPopover = document.getElementById('mapPopover');
-    const mapClose = document.getElementById('mapClose');
-    let lastFocusedElement = null;
-    const closeMap = () => {
-      if (!mapPopover) return;
-      mapPopover.classList.remove('show');
-      mapPopover.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('modal-open');
-      lastFocusedElement?.focus();
-    };
-    const openMap = () => {
-      if (!mapOpen || !mapPopover) return;
-      lastFocusedElement = document.activeElement;
-      mapPopover.classList.add('show');
-      mapPopover.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('modal-open');
-      mapClose?.focus();
-    };
-    mapOpen?.addEventListener('click', openMap);
-    mapClose?.addEventListener('click', closeMap);
-    mapPopover?.addEventListener('click', (event) => {
-      if (event.target === mapPopover) closeMap();
-    });
-
-    // Die Animationen sind optional; ohne IntersectionObserver bleibt trotzdem
-    // der komplette Inhalt sichtbar.
-    const revealItems = [...document.querySelectorAll('.reveal')];
-    if ('IntersectionObserver' in window) {
-      const reveal = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            reveal.unobserve(entry.target);
-          }
+      // Paketlinks führen weiterhin zum Kontaktbereich, merken aber die Auswahl
+      // vor, damit der nächste Schritt für Kundinnen und Kunden eindeutig bleibt.
+      const requestHint = document.getElementById("requestHint");
+      document.querySelectorAll("[data-package]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const selectedPackage = link.dataset.package;
+          const catalogEntry = Object.values(packageCatalog).find(
+            (item) => item.name === selectedPackage,
+          );
+          if (!requestHint || !catalogEntry) return;
+          requestHint.textContent = `${catalogEntry.name} ausgewählt (${catalogEntry.focus}) – nenne uns bitte Fahrzeugmodell, Baujahr und den aktuellen Zustand.`;
+          requestHint.classList.add("selected-request");
         });
-      }, { threshold: .14 });
-      revealItems.forEach((element) => reveal.observe(element));
-    } else {
-      revealItems.forEach((element) => element.classList.add('active'));
-    }
-    setTimeout(() => revealItems.forEach((element) => element.classList.add('active')), 1400);
+      });
 
-    const cookie = document.getElementById('cookie');
-    const readConsent = () => {
-      try { return localStorage.getItem('gwCookie'); } catch { return null; }
-    };
-    const saveConsent = (value) => {
-      try { localStorage.setItem('gwCookie', value); } catch { /* private mode */ }
-      cookie?.classList.remove('show');
-    };
-    if (cookie && !readConsent()) setTimeout(() => cookie.classList.add('show'), 700);
-    document.getElementById('cookieAccept')?.addEventListener('click', () => saveConsent('accepted'));
-    document.getElementById('cookieReject')?.addEventListener('click', () => saveConsent('necessary'));
+      // WhatsApp öffnet mit einer sinnvollen ersten Nachricht statt mit einem leeren Chat.
+      const whatsappUrl = `https://wa.me/${businessProfile.phone}?text=${encodeURIComponent(businessProfile.whatsappMessage)}`;
+      document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
+        link.href = whatsappUrl;
+      });
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeMobileMenu();
-        if (mapPopover?.classList.contains('show')) closeMap();
-      }
-    });
-  </script>
-</body>
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+      const activatePriceTab = (tab, moveFocus = false) => {
+        const panelId = tab.dataset.tab;
+        const panel = document.getElementById(panelId);
+        if (!panel) return;
+
+        tabs.forEach((button) => {
+          const active = button === tab;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-selected", String(active));
+          button.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach((item) => {
+          const active = item === panel;
+          item.classList.toggle("active", active);
+          item.hidden = !active;
+        });
+        if (moveFocus) tab.focus();
+      };
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activatePriceTab(tab));
+        tab.addEventListener("keydown", (event) => {
+          if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key))
+            return;
+          event.preventDefault();
+          const nextIndex =
+            event.key === "Home"
+              ? 0
+              : event.key === "End"
+                ? tabs.length - 1
+                : (index +
+                    (event.key === "ArrowRight" ? 1 : -1) +
+                    tabs.length) %
+                  tabs.length;
+          activatePriceTab(tabs[nextIndex], true);
+        });
+      });
+
+      const mapOpen = document.getElementById("mapOpen");
+      const mapPopover = document.getElementById("mapPopover");
+      const mapClose = document.getElementById("mapClose");
+      let lastFocusedElement = null;
+      const closeMap = () => {
+        if (!mapPopover) return;
+        mapPopover.classList.remove("show");
+        mapPopover.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        queueMicrotask(() => lastFocusedElement?.focus());
+      };
+      const openMap = () => {
+        if (!mapOpen || !mapPopover) return;
+        lastFocusedElement = document.activeElement;
+        mapPopover.classList.add("show");
+        mapPopover.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        mapClose?.focus();
+      };
+      mapOpen?.addEventListener("click", openMap);
+      mapClose?.addEventListener("click", closeMap);
+      mapPopover?.addEventListener("click", (event) => {
+        if (event.target === mapPopover) closeMap();
+      });
+
+      const cookie = document.getElementById("cookie");
+      const readConsent = () => {
+        try {
+          return localStorage.getItem("gwCookie");
+        } catch {
+          return null;
+        }
+      };
+      const saveConsent = (value) => {
+        try {
+          localStorage.setItem("gwCookie", value);
+        } catch {
+          /* private mode */
+        }
+        cookie?.classList.remove("show");
+      };
+      if (cookie && !readConsent()) cookie.classList.add("show");
+      document
+        .getElementById("cookieAccept")
+        ?.addEventListener("click", () => saveConsent("accepted"));
+      document
+        .getElementById("cookieReject")
+        ?.addEventListener("click", () => saveConsent("necessary"));
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          if (mapPopover?.classList.contains("show")) closeMap();
+        }
+      });
+    </script>
+  </body>
 </html>

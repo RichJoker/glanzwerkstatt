@@ -62,3 +62,25 @@ Fuer GitHub Pages, Netlify oder klassischen Webspace reicht es, den kompletten O
 Hinweis Rechtliches
 -------------------
 Impressum, Datenschutz und AGB sind als ausfuehrliche Website-Texte vorbereitet. Vor finaler Veroeffentlichung sollten die Rechtstexte bei Bedarf juristisch geprueft werden.
+
+Google reviews
+--------------
+The official Maps JavaScript Places API integration is in assets/reviews.js.
+Set the verified business Place ID and public browser API key in assets/reviews-config.js.
+Enable Maps JavaScript API and Places API (New) on a billing-enabled Google Cloud project.
+Restrict the key to those APIs and the production website HTTP referrers. Add localhost
+only when local testing is needed. Never use a secret server key in this browser file.
+Reviews load only after the visitor clicks Google-Bewertungen laden. No review data is
+stored locally. Google supplies a limited selection sorted by relevance.
+Without configuration, the section links to a Google Maps search and shows no ratings,
+review counts or testimonials. The write-review link requires the verified Place ID.
+Live review retrieval and its populated layout still need verification with real credentials.
+Official documentation https://developers.google.com/maps/documentation/javascript/place-reviews
+
+Interaction verification
+------------------------
+Playwright checked both pages at 320, 375, 390, 430, 768, 1024, 1440 and 1920 CSS pixels,
+plus landscape. Two screenshot refinement passes covered the contact dock and review
+fallback. Menu, cookies, accordion toggling, price tabs, film and gallery dialogs,
+focus isolation, reduced motion and review network-error handling were exercised.
+The static project has no package manifest, build command or existing automated test suite.
