@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Text.Json;
 using System.Windows;
@@ -18,22 +19,92 @@ internal static class Program
         {
             var app = new App();
             app.InitializeComponent();
-            var window = new MainWindow();
+            var window = new MainWindow(temp.FullName);
             Click(window.SignIn);
             var view = (Dashboard)window.Content;
             var editor = view.Editor;
             Check(editor.LoadDraft(temp.FullName), "Entwurf öffnen");
             CheckEditor(view, editor, temp.FullName);
+            CheckDocuments(view, temp.FullName);
             Click(view.SignOut);
             Check(window.Content == window.Login, "Abmelden");
+            CheckLogin(window, temp.FullName);
             window.Close();
-            Console.WriteLine("Alle Editorprüfungen erfolgreich.");
+            CheckUpgrade(temp.FullName);
+            Console.WriteLine("Alle lokalen Prüfungen erfolgreich.");
         }
         finally
         {
+            foreach (var name in new[] { "Website", "Vorschau", "Dokumente", "Alt" })
+            {
+                var folder = new DirectoryInfo(Path.Combine(temp.FullName, name));
+                if (!folder.Exists || folder.Attributes.HasFlag(FileAttributes.ReparsePoint)) continue;
+                foreach (var file in folder.GetFiles()) file.Delete();
+                folder.Delete();
+            }
             foreach (var file in temp.GetFiles()) file.Delete();
             temp.Delete();
         }
+    }
+
+    private static void CheckLogin(MainWindow window, string directory)
+    {
+        var login = new LocalLogin(directory);
+        const string email = "test@example.org";
+        string password = Guid.NewGuid().ToString();
+        Check(!login.Enabled, "Direktzugang beim ersten Start");
+        login.Enable(email, password);
+        Check(!File.ReadAllText(Path.Combine(directory, "Anmeldung.json")).Contains(password), "Kein Klartextpasswort");
+        window.Email.Text = email;
+        window.Password.Password = "falsch";
+        Click(window.SignIn);
+        Check(window.Content == window.Login && window.Password.Password.Length == 0, "Falsche Anmeldung");
+        window.Password.Password = password;
+        Click(window.SignIn);
+        Check(window.Content is Dashboard, "Anmeldung mit Kennwort");
+        Click(((Dashboard)window.Content).SignOut);
+        try { login.Disable("falsch"); throw new InvalidOperationException("Passwortprüfung fehlt."); }
+        catch (UnauthorizedAccessException) { }
+        login.Disable(password);
+        Check(!login.Enabled, "Abschalten der Anmeldesperre");
+    }
+
+    private static void CheckDocuments(Dashboard view, string directory)
+    {
+        var store = new DocumentStore(Path.Combine(directory, "Dokumente"));
+        var file = Path.Combine(directory, "Import.jpg");
+        using (var picture = typeof(Draft).Assembly.GetManifestResourceStream(
+                   "Glanzwerkstatt.Manager.Assets.Galerie.porsche-showroom-rear.jpg")!)
+        using (var output = File.Create(file)) picture.CopyTo(output);
+        var first = store.Import(file);
+        var second = store.Import(file);
+        Check(first.Name != second.Name, "Gleichnamige Dokumente");
+        var scan = store.SaveScan(File.ReadAllBytes(file));
+        var renamed = store.Rename(first, "Rechnung");
+        view.Files.IsChecked = true;
+        view.DocumentPage.DocumentSearch.Text = "Rechnung";
+        Check(view.DocumentPage.DocumentList.Items.Count == 1, "Dokument suchen");
+        view.Scan.IsChecked = true;
+        Check(view.DocumentPage.DocumentList.Items.Count == 3 && view.DocumentPage.ScanPage.Visibility == Visibility.Visible,
+              "Scanansicht mit importierten Dateien");
+        store.Delete(renamed);
+        Check(File.Exists(file) && store.Files().Length == 2 && File.Exists(store.OpenPath(scan)), "Original bleibt erhalten");
+    }
+
+    private static void CheckUpgrade(string directory)
+    {
+        var old = Directory.CreateDirectory(Path.Combine(directory, "Alt"));
+        var sections = Draft.Originals();
+        foreach (var item in sections.Values.SelectMany(items => items)) item.Key = "";
+        sections[Area.Pages][0].Title = "Lokale Überschrift";
+        sections[Area.Prices].Reverse();
+        sections[Area.Gallery].RemoveAt(1);
+        using (var zip = ZipFile.Open(Path.Combine(old.FullName, "Entwurf.zip"), ZipArchiveMode.Create))
+        using (var stream = zip.CreateEntry("Inhalte.json").Open())
+            JsonSerializer.Serialize(stream, new { Revision = Guid.NewGuid(), Sections = sections });
+        var data = new Draft(old.FullName);
+        Check(data[Area.Pages][0].Key == "p0" && data[Area.Pages][0].Title == "Lokale Überschrift" &&
+              data[Area.Gallery][1].Key == "g2" && data[Area.Prices][^1].Key == "r0", "Bestehende Entwürfe zuordnen");
     }
 
     private static void CheckEditor(Dashboard view, ContentEditor editor, string directory)
@@ -60,6 +131,7 @@ internal static class Program
         view.Banners.IsChecked = true;
         Click(editor.AddButton);
         editor.NameBox.Text = "Aktion";
+        editor.TargetPage.SelectedIndex = 2;
         editor.StartDate.SelectedDate = new DateTime(2027, 1, 1);
         editor.Theme.SelectedIndex = 2;
         editor.VisibleCheck.IsChecked = true;
@@ -83,14 +155,23 @@ internal static class Program
         Click(editor.Down);
         view.Pages.IsChecked = true;
         Check(editor.NameBox.Text == "Neue Überschrift", "Bereich wechseln");
+        Check(File.Exists(LocalWebsite.Generate(data, preview: true)) && data.SavedAt == null, "Vorschau ohne Speichern");
         Check(ApplicationCommands.Save.CanExecute(null, editor.NameBox), "Speicherbefehl verfügbar");
         ApplicationCommands.Save.Execute(null, editor.NameBox);
         Check(!editor.IsDirty, "Speichern");
+        var website = Path.Combine(directory, "Website");
+        var script = File.ReadAllText(Path.Combine(website, "inhalte.js"));
+        Check(File.Exists(Path.Combine(website, "galerie.html")) && File.Exists(Path.Combine(website, "index.html"))
+              && script.Contains("Aktion") && script.Contains("Testbild") && Directory.GetFiles(website, "foto-*").Length == 1,
+              "Website nach Strg+S");
+        Check(script == File.ReadAllText(Path.Combine(directory, "Vorschau", "inhalte.js")), "Vorschau aktualisiert");
+        view.Home.IsChecked = true;
+        Check(view.History.Items.Count == 1 && view.StoragePercent.Text.Contains('%'), "Lokale Übersicht");
 
         var saved = data.Reload();
         Check(saved[Area.Pages][0].Title == "Neue Überschrift" && saved[Area.Prices][0].Price == "ab 75 €", "Texte und Preise");
         var banner = saved[Area.Banners][0];
-        Check(banner.Title == "Aktion" && banner.Palette == 2 && banner.Start?.Year == 2027 && banner.Enabled, "Banner");
+        Check(banner.Title == "Aktion" && banner.Group == "Galerie" && banner.Palette == 2 && banner.Start?.Year == 2027 && banner.Enabled, "Banner");
         Check(saved[Area.Popups][0].Frequency == 2, "Pop-up");
         Check(saved[Area.Gallery][2].Alt == "Testbild" && saved.Preview(saved[Area.Gallery][2]) != null, "Bild ohne Original");
         saved[Area.Gallery].RemoveAt(2);
@@ -100,6 +181,12 @@ internal static class Program
         {
             data.Save();
             throw new InvalidOperationException("Veralteter Entwurf überschreibt aktuellere Daten.");
+        }
+        catch (IOException) { }
+        try
+        {
+            LocalWebsite.Generate(data);
+            throw new InvalidOperationException("Altes Fenster überschreibt neuere Website.");
         }
         catch (IOException) { }
         try
@@ -125,6 +212,8 @@ internal static class Program
         draft.FactoryReset();
 
         var reset = draft.Reload();
+        LocalWebsite.Generate(reset);
+        Check(!Directory.EnumerateFiles(Path.Combine(directory, "Website"), "foto-*").Any(), "Bild nach Reset entfernt");
         foreach (var (area, name) in new[] { (Area.Pages, "Texte"), (Area.Prices, "Preise"), (Area.Gallery, "Galerie") })
         {
             using var seed = typeof(Draft).Assembly.GetManifestResourceStream($"Glanzwerkstatt.Manager.Assets.{name}.json")!;
@@ -136,6 +225,9 @@ internal static class Program
         var backup = reset.Backups().Single();
         reset.Restore(backup);
         var restored = reset.Reload();
+        LocalWebsite.Generate(restored);
+        Check(restored.History.Count == 3 && Directory.EnumerateFiles(Path.Combine(directory, "Website"), "foto-*").Count() == 1,
+              "Verlauf und Website nach Wiederherstellung");
         foreach (var area in previous.Keys)
             Check(JsonSerializer.Serialize(restored[area]) == previous[area], "Wiederherstellung " + area);
         Check(restored.Preview(restored[Area.Popups][0]) != null, "Ungespeicherten Bildimport wiederherstellen");

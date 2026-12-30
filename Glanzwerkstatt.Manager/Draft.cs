@@ -12,7 +12,8 @@ namespace Glanzwerkstatt.Manager;
 // Images already shipped with the app are referenced by resource name.
 internal sealed class Draft
 {
-    private sealed record Document(Guid Revision, Dictionary<Area, List<ContentEntry>> Sections);
+    internal sealed record Activity(DateTime When, string Action);
+    private sealed record Document(Guid Revision, Dictionary<Area, List<ContentEntry>> Sections, List<Activity>? History = null);
     private const string Manifest = "Inhalte.json";
     private readonly string path;
     private readonly Dictionary<string, byte[]> imports = new();
@@ -20,12 +21,15 @@ internal sealed class Draft
 
     public List<ContentEntry> this[Area area] => document.Sections[area];
     public DateTime? SavedAt { get; private set; }
+    internal static string DefaultFolder => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Glanzwerkstatt.Manager");
+    internal string Folder => Path.GetDirectoryName(path)!;
+    internal IReadOnlyList<Activity> History => document.History ?? [];
     public Draft Reload() => new(Path.GetDirectoryName(path));
 
     public Draft(string? directory = null)
     {
-        directory ??= Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                                   "Glanzwerkstatt.Manager");
+        directory ??= DefaultFolder;
         path = Path.Combine(directory, "Entwurf.zip");
         using var file = File.Exists(path) ? ZipFile.OpenRead(path) : null;
         if (file != null)
@@ -43,6 +47,7 @@ internal sealed class Draft
                 Group = "Startseite", Label = "Pakete ansehen", Link = "#pakete", Enabled = false, Palette = 1 });
         }
 
+        AssignMissingKeys(document);
         LoadImages(document, file);
     }
 
@@ -54,6 +59,35 @@ internal sealed class Draft
         [Area.Banners] = [],
         [Area.Popups] = []
     });
+
+    internal static Dictionary<Area, List<ContentEntry>> Originals() => Website().Sections;
+
+    // Older drafts had no identifiers. Match unchanged records before considering edits.
+    private static void AssignMissingKeys(Document data)
+    {
+        if (data.Sections.Values.SelectMany(items => items).All(i => i.Key.Length > 0)) return;
+        var defaults = Originals();
+        foreach (var (area, rows) in data.Sections)
+        {
+            var seeds = defaults[area];
+            var remaining = seeds.Where(s => rows.All(i => i.Key != s.Key)).ToList();
+            void Match(Func<ContentEntry, ContentEntry, bool> matches)
+            {
+                foreach (var item in rows.Where(i => i.Key.Length == 0))
+                {
+                    var seed = remaining.FirstOrDefault(s => matches(item, s));
+                    if (seed == null) continue;
+                    item.Key = seed.Key;
+                    remaining.Remove(seed);
+                }
+            }
+            if (area == Area.Gallery) Match((i, s) => i.Source == s.Source);
+            Match((i, s) => i.Group == s.Group && i.Title == s.Title);
+            Match((i, s) => i.Title == s.Title || (i.Body != "" && i.Body == s.Body));
+            if (rows.Count == seeds.Count) Match((i, s) => rows.IndexOf(i) == seeds.IndexOf(s));
+            foreach (var item in rows.Where(i => i.Key.Length == 0)) item.Key = Guid.NewGuid().ToString("N");
+        }
+    }
 
     private void LoadImages(Document data, ZipArchive? file)
     {
@@ -125,6 +159,13 @@ internal sealed class Draft
         return Decode(ReadImage(item.Image, file), 800);
     }
 
+    internal byte[] ImportedImage(string image)
+    {
+        if (imports.TryGetValue(image, out var bytes)) return bytes;
+        using var file = ZipFile.OpenRead(path);
+        return ReadImage(image, file);
+    }
+
     public void ImportImage(ContentEntry target, string filename)
     {
         string extension = Path.GetExtension(filename).ToLowerInvariant();
@@ -150,13 +191,13 @@ internal sealed class Draft
             : [];
     }
 
-    public void Save() => Commit();
-    public void FactoryReset() => Commit(Website());
+    public void Save(string action = "Entwurf gespeichert") => Commit(action);
+    public void FactoryReset() => Commit("Website zurückgesetzt", Website());
 
     public void Restore(FileInfo backup)
     {
         using var source = ZipFile.OpenRead(backup.FullName);
-        Commit(ReadDocument(source), source);
+        Commit("Sicherung wiederhergestellt", ReadDocument(source), source);
     }
 
     private void WriteArchive(string destination, Document data, ZipArchive? source)
@@ -172,21 +213,40 @@ internal sealed class Draft
         }
     }
 
-    private void Commit(Document? replacement = null, ZipArchive? source = null)
+    // Both archive updates and exports must use the currently saved revision.
+    internal FileStream LockRevision()
     {
-        string directory = Path.GetDirectoryName(path)!;
-        Directory.CreateDirectory(directory);
-        using var saveLock = File.Open(path + ".lock", FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
-        var next = (replacement ?? document) with { Revision = Guid.NewGuid() };
+        Directory.CreateDirectory(Folder);
+        var handle = File.Open(path + ".lock", FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
+        try
+        {
+            using var archive = File.Exists(path) ? ZipFile.OpenRead(path) : null;
+            if ((archive == null ? Guid.Empty : ReadDocument(archive).Revision) != document.Revision)
+                throw new IOException("Der Entwurf hat sich in einem anderen Fenster geändert. Lade ihn vor dem Bearbeiten neu.");
+            return handle;
+        }
+        catch
+        {
+            handle.Dispose();
+            throw;
+        }
+    }
+
+    private void Commit(string action, Document? replacement = null, ZipArchive? source = null)
+    {
+        using var saveLock = LockRevision();
+        var next = (replacement ?? document) with
+        {
+            Revision = Guid.NewGuid(),
+            History = History.Prepend(new Activity(DateTime.Now, action)).Take(3).ToList()
+        };
+        AssignMissingKeys(next);
         string temp = path + "." + next.Revision.ToString("N") + ".tmp";
-        string backup = Path.Combine(directory, $"Sicherung-{DateTime.Now:yyyyMMdd-HHmmss}-{next.Revision:N}.zip");
+        string backup = Path.Combine(Folder, $"Sicherung-{DateTime.Now:yyyyMMdd-HHmmss}-{next.Revision:N}.zip");
         try
         {
             using (var original = File.Exists(path) ? ZipFile.OpenRead(path) : null)
             {
-                if ((original == null ? Guid.Empty : ReadDocument(original).Revision) != document.Revision)
-                    throw new IOException("Der Entwurf hat sich in einem anderen Fenster geändert. Lade ihn vor dem Bearbeiten neu.");
-
                 if (replacement != null)
                 {
                     // Validate the replacement before backing up all edits, including pending imports.

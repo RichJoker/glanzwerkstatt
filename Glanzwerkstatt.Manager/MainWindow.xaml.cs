@@ -1,30 +1,72 @@
-using System.Windows;
+using System;
 using System.ComponentModel;
+using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Threading;
 
 namespace Glanzwerkstatt.Manager;
 
 public partial class MainWindow : Window
 {
-    public MainWindow()
+    private readonly LocalLogin login;
+    private readonly string directory;
+
+    public MainWindow() : this(Draft.DefaultFolder) { }
+
+    internal MainWindow(string directory)
     {
+        this.directory = directory;
+        login = new LocalLogin(directory);
         System.Globalization.CultureInfo.CurrentUICulture = System.Globalization.CultureInfo.GetCultureInfo("de-DE");
         InitializeComponent();
+        RefreshLogin();
+    }
+
+    private void RefreshLogin()
+    {
+        LoginError.Visibility = Visibility.Collapsed;
+        bool enabled;
+        try { enabled = login.Enabled; }
+        catch (Exception) { enabled = true; }
+        LoginHint.Text = enabled
+            ? "Verwende deine lokalen Zugangsdaten für diese App."
+            : "Direktzugang · Beide Felder können leer bleiben.";
+        AutomationProperties.SetHelpText(SignIn, LoginHint.Text);
     }
 
     private void OpenDashboard(object sender, RoutedEventArgs e)
     {
+        RefreshLogin();
+        try
+        {
+            if (login.Enabled && !login.Verify(Email.Text, Password.Password))
+            {
+                LoginError.Text = "E-Mail-Adresse oder Passwort ist falsch.";
+                LoginError.Visibility = Visibility.Visible;
+                Password.Focus();
+                return;
+            }
+        }
+        catch (Exception)
+        {
+            LoginError.Text = "Die lokale Anmeldung konnte nicht gelesen werden. Bitte prüfe die Datei „Anmeldung.json“ im Windows-Benutzerprofil.";
+            LoginError.Visibility = Visibility.Visible;
+            return;
+        }
+        finally { Password.Clear(); }
+
         Email.Clear();
-        Password.Clear();
         var dashboard = new Dashboard();
+        if (directory != Draft.DefaultFolder && !dashboard.Editor.LoadDraft(directory)) return;
         dashboard.SignOut.Click += ReturnToLogin;
         ShowView(dashboard, dashboard.Overview);
     }
 
     private void ReturnToLogin(object sender, RoutedEventArgs e)
     {
-        if (Content is Dashboard dashboard && dashboard.Editor.ConfirmLeave())
-            ShowView(Login, Email);
+        if (Content is not Dashboard dashboard || !dashboard.Editor.ConfirmLeave()) return;
+        RefreshLogin();
+        ShowView(Login, Email);
     }
 
     protected override void OnClosing(CancelEventArgs e)

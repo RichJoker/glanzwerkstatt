@@ -1,5 +1,6 @@
 [
   {
+    "Key": "g0",
     "Group": "Film",
     "Title": "Werkstattfilm · 59 Sek.",
     "Alt": "Reifenwechsel am silbernen Fahrzeug auf der Hebebühne",
@@ -8,6 +9,7 @@
     "IsVideo": true
   },
   {
+    "Key": "g1",
     "Group": "Porsche",
     "Title": "Porsche · Finish",
     "Alt": "Porsche von hinten in der Werkstatt",
@@ -16,6 +18,7 @@
     "IsVideo": false
   },
   {
+    "Key": "g2",
     "Group": "Porsche",
     "Title": "Porsche · Detail",
     "Alt": "Porsche Seitenpartie und Felge",
@@ -24,6 +27,7 @@
     "IsVideo": false
   },
   {
+    "Key": "g3",
     "Group": "Porsche",
     "Title": "Porsche · Heck",
     "Alt": "Porsche Heckdetail",
@@ -32,6 +36,7 @@
     "IsVideo": false
   },
   {
+    "Key": "g4",
     "Group": "Porsche",
     "Title": "Porsche · Lackdetail",
     "Alt": "Porsche Wappen auf dem Lack",
@@ -40,6 +45,7 @@
     "IsVideo": false
   },
   {
+    "Key": "g5",
     "Group": "Porsche",
     "Title": "Porsche · Lackfinish",
     "Alt": "Lichtreflexe auf der blauen Motorhaube eines Porsche",
@@ -48,6 +54,7 @@
     "IsVideo": true
   },
   {
+    "Key": "g6",
     "Group": "Porsche",
     "Title": "Porsche · Innenraum",
     "Alt": "Gepflegter Porsche Innenraum im Fond",
@@ -56,6 +63,7 @@
     "IsVideo": false
   },
   {
+    "Key": "g7",
     "Group": "Porsche",
     "Title": "Porsche · Innenraum",
     "Alt": "Porsche Fußraum und Einstiegsleiste",
@@ -64,6 +72,7 @@
     "IsVideo": false
   },
   {
+    "Key": "g8",
     "Group": "Porsche",
     "Title": "Porsche · Glanz",
     "Alt": "Blauer Porsche mit glänzendem Lack",
@@ -72,6 +81,7 @@
     "IsVideo": false
   },
   {
+    "Key": "g9",
     "Group": "Porsche",
     "Title": "Porsche · Werkstatt",
     "Alt": "Blauer Porsche in der Werkstatt",
@@ -80,6 +90,7 @@
     "IsVideo": false
   },
   {
+    "Key": "g10",
     "Group": "Porsche",
     "Title": "Porsche · Video",
     "Alt": "Silberner Porsche vor dem Werkstatttor",
@@ -88,6 +99,7 @@
     "IsVideo": true
   },
   {
+    "Key": "g11",
     "Group": "Porsche",
     "Title": "Taycan · Finish",
     "Alt": "Front und Vorderrad eines weißen Porsche Taycan",
@@ -96,6 +108,7 @@
     "IsVideo": true
   },
   {
+    "Key": "g12",
     "Group": "BMW",
     "Title": "BMW · Finish",
     "Alt": "BMW auf der Hebebühne mit freiliegender Bremsscheibe",
@@ -104,6 +117,7 @@
     "IsVideo": true
   },
   {
+    "Key": "g13",
     "Group": "BMW",
     "Title": "BMW E60 · Politur",
     "Alt": "Poliermaschine auf der dunklen Motorhaube eines BMW E60",
@@ -112,6 +126,7 @@
     "IsVideo": true
   },
   {
+    "Key": "g14",
     "Group": "BMW",
     "Title": "BMW · Werkstatt",
     "Alt": "Blick unter die geöffnete Motorhaube eines BMW",
@@ -120,6 +135,7 @@
     "IsVideo": true
   },
   {
+    "Key": "g15",
     "Group": "BMW",
     "Title": "BMW M4 · Politur",
     "Alt": "Weißer Hund vor dem schwarzen BMW M4 in der Werkstatt",
@@ -128,6 +144,7 @@
     "IsVideo": true
   },
   {
+    "Key": "g16",
     "Group": "Weitere Arbeiten",
     "Title": "Ford F-150 · Aufbereitung",
     "Alt": "F-150-Schriftzug auf dem rotbraunen Kotflügel",
@@ -136,6 +153,7 @@
     "IsVideo": true
   },
   {
+    "Key": "g17",
     "Group": "Weitere Arbeiten",
     "Title": "Ford F-150 · Front",
     "Alt": "Ford F-150 von vorne",
@@ -144,6 +162,7 @@
     "IsVideo": false
   },
   {
+    "Key": "g18",
     "Group": "Weitere Arbeiten",
     "Title": "Ford F-150 · Detail",
     "Alt": "Ford F-150 Frontdetail",
@@ -152,6 +171,7 @@
     "IsVideo": false
   },
   {
+    "Key": "g19",
     "Group": "Weitere Arbeiten",
     "Title": "Ford F-150 · Werkstatt",
     "Alt": "Ford F-150 vor der GlanzWerkstatt",
@@ -160,6 +180,7 @@
     "IsVideo": false
   },
   {
+    "Key": "g20",
     "Group": "Weitere Arbeiten",
     "Title": "F-Type · Finish",
     "Alt": "Jaguar-Schriftzug auf dem glänzenden Heck eines F-Type",
@@ -168,6 +189,7 @@
     "IsVideo": true
   },
   {
+    "Key": "g21",
     "Group": "Weitere Arbeiten",
     "Title": "Passat · Aufbereitung",
     "Alt": "Vorderrad und Kotflügel des Passat in der Sonne",
@@ -176,6 +198,7 @@
     "IsVideo": true
   },
   {
+    "Key": "g22",
     "Group": "Weitere Arbeiten",
     "Title": "Audi S7 · Finish",
     "Alt": "Heck eines weißen Audi S7 mit rotem Leuchtenband",
@@ -184,6 +207,7 @@
     "IsVideo": true
   },
   {
+    "Key": "g23",
     "Group": "Weitere Arbeiten",
     "Title": "BMW X1 · Innenraum",
     "Alt": "Armaturenbrett und Mittelkonsole eines BMW X1",
@@ -192,6 +216,7 @@
     "IsVideo": true
   },
   {
+    "Key": "g24",
     "Group": "Weitere Arbeiten",
     "Title": "Jaguar · Lackfinish",
     "Alt": "Hochglanzlack am Jaguar",

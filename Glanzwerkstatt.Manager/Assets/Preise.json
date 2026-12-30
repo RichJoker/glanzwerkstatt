@@ -1,5 +1,6 @@
 [
   {
+    "Key": "r0",
     "Group": "Pakete",
     "Title": "Innenraum Basis",
     "Body": "Leistungen\n• Aussaugen des Innenraums sowie der Teppiche (ohne Kofferraum)\n• Nassreinigung aller Oberflächen sowie Displays, Spiegel und Scheiben",
@@ -8,6 +9,7 @@
     "Link": "#kontakt"
   },
   {
+    "Key": "r1",
     "Group": "Pakete",
     "Title": "Innenraum Gold",
     "Body": "Leistungen\n• Intensives Aussaugen des Innenraums inklusive Kofferraum\n• Reinigung mit moderner Tornado-Drucklufttechnik\nDie Tornado-Drucklufttechnik löst Staub, Schmutz und Ablagerungen auch aus schwer zugänglichen Bereichen. So wird der Innenraum bis in die kleinsten Zwischenräume gründlich und schonend gereinigt.\n• Desinfektion des kompletten Innenraums\n• Intensive Reinigung aller Displays, Spiegel und Scheiben",
@@ -16,6 +18,7 @@
     "Link": "#kontakt"
   },
   {
+    "Key": "r2",
     "Group": "Pakete",
     "Title": "Innenraum Diamant",
     "Body": "Dieses Paket enthält alle Leistungen des Innenraum Gold Pakets.\nTiefenreinigung von Stoffsitzen\nDie Stoffsitze werden gründlich shampooniert, sorgfältig ausgebürstet und anschließend mit einem Nasssauger tiefenwirksam gereinigt. Dadurch werden Verschmutzungen und Rückstände effektiv aus dem Sitzpolster gelöst und abgesaugt – für einen sichtbar gepflegten und hygienisch sauberen Innenraum.\nProfessionelle Lederreinigung & Pflege\nDie Ledersitze inklusive Lederlenkrad werden gründlich gereinigt und sorgfältig ausgebürstet, um Schmutz und Ablagerungen schonend zu entfernen. Anschließend wird eine hochwertige Lederpflegemilch aufgetragen. Diese pflegt das Leder, hält es geschmeidig und sorgt für ein gepflegtes, mattes Erscheinungsbild.",
@@ -24,6 +27,7 @@
     "Link": "#kontakt"
   },
   {
+    "Key": "r3",
     "Group": "Aufbereitung · Kleinwagen",
     "Title": "Handwäsche",
     "Body": "",
@@ -32,6 +36,7 @@
     "Link": ""
   },
   {
+    "Key": "r4",
     "Group": "Aufbereitung · Kleinwagen",
     "Title": "Innenraum Basis",
     "Body": "",
@@ -40,6 +45,7 @@
     "Link": ""
   },
   {
+    "Key": "r5",
     "Group": "Aufbereitung · Kleinwagen",
     "Title": "Innenraum Gold",
     "Body": "",
@@ -48,6 +54,7 @@
     "Link": ""
   },
   {
+    "Key": "r6",
     "Group": "Aufbereitung · Kleinwagen",
     "Title": "Innenraum Diamant",
     "Body": "",
@@ -56,6 +63,7 @@
     "Link": ""
   },
   {
+    "Key": "r7",
     "Group": "Aufbereitung · Mittelklasse / Kombi",
     "Title": "Handwäsche",
     "Body": "",
@@ -64,6 +72,7 @@
     "Link": ""
   },
   {
+    "Key": "r8",
     "Group": "Aufbereitung · Mittelklasse / Kombi",
     "Title": "Innenraum Basis",
     "Body": "",
@@ -72,6 +81,7 @@
     "Link": ""
   },
   {
+    "Key": "r9",
     "Group": "Aufbereitung · Mittelklasse / Kombi",
     "Title": "Innenraum Gold",
     "Body": "",
@@ -80,6 +90,7 @@
     "Link": ""
   },
   {
+    "Key": "r10",
     "Group": "Aufbereitung · Mittelklasse / Kombi",
     "Title": "Innenraum Diamant",
     "Body": "",
@@ -88,6 +99,7 @@
     "Link": ""
   },
   {
+    "Key": "r11",
     "Group": "Aufbereitung · Oberklasse / SUV",
     "Title": "Handwäsche",
     "Body": "",
@@ -96,6 +108,7 @@
     "Link": ""
   },
   {
+    "Key": "r12",
     "Group": "Aufbereitung · Oberklasse / SUV",
     "Title": "Innenraum Basis",
     "Body": "",
@@ -104,6 +117,7 @@
     "Link": ""
   },
   {
+    "Key": "r13",
     "Group": "Aufbereitung · Oberklasse / SUV",
     "Title": "Innenraum Gold",
     "Body": "",
@@ -112,6 +126,7 @@
     "Link": ""
   },
   {
+    "Key": "r14",
     "Group": "Aufbereitung · Oberklasse / SUV",
     "Title": "Innenraum Diamant",
     "Body": "",
@@ -120,6 +135,7 @@
     "Link": ""
   },
   {
+    "Key": "r15",
     "Group": "Lackpflege · Basis",
     "Title": "Kleinwagen",
     "Body": "",
@@ -128,6 +144,7 @@
     "Link": ""
   },
   {
+    "Key": "r16",
     "Group": "Lackpflege · Basis",
     "Title": "Mittelklasse / Kombi",
     "Body": "",
@@ -136,6 +153,7 @@
     "Link": ""
   },
   {
+    "Key": "r17",
     "Group": "Lackpflege · Basis",
     "Title": "Oberklasse / SUV",
     "Body": "",
@@ -144,6 +162,7 @@
     "Link": ""
   },
   {
+    "Key": "r18",
     "Group": "Lackpflege · Gold",
     "Title": "Kleinwagen",
     "Body": "",
@@ -152,6 +171,7 @@
     "Link": ""
   },
   {
+    "Key": "r19",
     "Group": "Lackpflege · Gold",
     "Title": "Mittelklasse / Kombi",
     "Body": "",
@@ -160,6 +180,7 @@
     "Link": ""
   },
   {
+    "Key": "r20",
     "Group": "Lackpflege · Gold",
     "Title": "Oberklasse / SUV",
     "Body": "",
@@ -168,6 +189,7 @@
     "Link": ""
   },
   {
+    "Key": "r21",
     "Group": "Lackpflege · Premium Schutz",
     "Title": "Wachs",
     "Body": "",
@@ -176,6 +198,7 @@
     "Link": ""
   },
   {
+    "Key": "r22",
     "Group": "Lackpflege · Premium Schutz",
     "Title": "Nano",
     "Body": "",
@@ -184,6 +207,7 @@
     "Link": ""
   },
   {
+    "Key": "r23",
     "Group": "Lackpflege · Premium Schutz",
     "Title": "Keramik",
     "Body": "",
@@ -192,6 +216,7 @@
     "Link": ""
   },
   {
+    "Key": "r24",
     "Group": "Reifen · Montage",
     "Title": "Komplettradmontage Satz",
     "Body": "",
@@ -200,6 +225,7 @@
     "Link": ""
   },
   {
+    "Key": "r25",
     "Group": "Reifen · Montage",
     "Title": "14-19 Zoll pro Rad",
     "Body": "",
@@ -208,6 +234,7 @@
     "Link": ""
   },
   {
+    "Key": "r26",
     "Group": "Reifen · Montage",
     "Title": "20-24 Zoll pro Rad",
     "Body": "",
@@ -216,6 +243,7 @@
     "Link": ""
   },
   {
+    "Key": "r27",
     "Group": "Reifen · Service",
     "Title": "Wuchten bis 24 Zoll",
     "Body": "",
@@ -224,6 +252,7 @@
     "Link": ""
   },
   {
+    "Key": "r28",
     "Group": "Reifen · Service",
     "Title": "RDKS anlernen pro Rad",
     "Body": "",
@@ -232,6 +261,7 @@
     "Link": ""
   },
   {
+    "Key": "r29",
     "Group": "Reifen · Service",
     "Title": "RDKS montieren + anlernen",
     "Body": "",
@@ -240,6 +270,7 @@
     "Link": ""
   },
   {
+    "Key": "r30",
     "Group": "Reifen · Einlagerung",
     "Title": "Kompletträder pro Monat",
     "Body": "",
@@ -248,6 +279,7 @@
     "Link": ""
   },
   {
+    "Key": "r31",
     "Group": "Reifen · Einlagerung",
     "Title": "Felgen Instandsetzung",
     "Body": "",
@@ -256,6 +288,7 @@
     "Link": ""
   },
   {
+    "Key": "r32",
     "Group": "KFZ-Service",
     "Title": "Ölservice ohne Öl & Filter",
     "Body": "",
@@ -264,6 +297,7 @@
     "Link": ""
   },
   {
+    "Key": "r33",
     "Group": "KFZ-Service",
     "Title": "Fehlerspeicherabfrage",
     "Body": "",
@@ -272,6 +306,7 @@
     "Link": ""
   },
   {
+    "Key": "r34",
     "Group": "KFZ-Service",
     "Title": "Fahrzeug Check-up",
     "Body": "",
@@ -280,6 +315,7 @@
     "Link": ""
   },
   {
+    "Key": "r35",
     "Group": "KFZ-Service · Inspektion",
     "Title": "Nach Herstellervorgabe",
     "Body": "",
@@ -288,6 +324,7 @@
     "Link": ""
   },
   {
+    "Key": "r36",
     "Group": "KFZ-Service · Inspektion",
     "Title": "Zündkerzen, Luftfilter etc.",
     "Body": "",
@@ -296,6 +333,7 @@
     "Link": ""
   },
   {
+    "Key": "r37",
     "Group": "Extras",
     "Title": "Cabriodach Pflege",
     "Body": "",
@@ -304,6 +342,7 @@
     "Link": ""
   },
   {
+    "Key": "r38",
     "Group": "Extras",
     "Title": "Geruchsbeseitigung",
     "Body": "",
@@ -312,6 +351,7 @@
     "Link": ""
   },
   {
+    "Key": "r39",
     "Group": "Extras",
     "Title": "Sonderwünsche",
     "Body": "",

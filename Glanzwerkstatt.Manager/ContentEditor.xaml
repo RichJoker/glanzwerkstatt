@@ -152,7 +152,7 @@
             <DockPanel x:Name="SaveRow" HorizontalAlignment="Right" VerticalAlignment="Center">
                 <Button x:Name="SaveButton" DockPanel.Dock="Right" Content="Speichern" FontWeight="SemiBold"
                         Padding="18,0" Margin="6,0,0,0" Background="{StaticResource Gold}" Foreground="#19130B"
-                        Click="SaveClick" ToolTip="Alle Bereiche lokal speichern (Strg+S)" />
+                        Click="SaveClick" ToolTip="Entwurf speichern und lokale Website aktualisieren (Strg+S)" />
                 <Button x:Name="RevertButton" DockPanel.Dock="Right" Content="&#xE7A7;" Style="{StaticResource Tool}"
                         Click="Revert" ToolTip="Ungespeicherte Änderungen verwerfen" />
                 <TextBlock x:Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="13" Margin="0,0,8,0"
@@ -276,6 +276,12 @@
                             <Label x:Name="GroupLabel" Target="{Binding ElementName=GroupBox}" Content="Bereich" />
                             <TextBox x:Name="GroupBox" Style="{StaticResource Field}" Text="{Binding Group, UpdateSourceTrigger=PropertyChanged}" />
                             <StackPanel x:Name="Campaign">
+                                <ComboBox x:Name="TargetPage" MinHeight="44" HorizontalAlignment="Stretch"
+                                          SelectedValuePath="Content" SelectedValue="{Binding Group, Mode=TwoWay}">
+                                    <ComboBoxItem Content="Alle Seiten" />
+                                    <ComboBoxItem Content="Startseite" />
+                                    <ComboBoxItem Content="Galerie" />
+                                </ComboBox>
                                 <Label Target="{Binding ElementName=Theme}" Content="Farbkombination" />
                                 <ComboBox x:Name="Theme" MinHeight="44" HorizontalAlignment="Stretch" SelectedIndex="{Binding Palette, Mode=TwoWay}">
                                     <ComboBoxItem Content="Gold auf Schwarz" />
@@ -301,7 +307,7 @@
                                         <ComboBoxItem Content="Bei jedem Seitenaufruf" />
                                     </ComboBox>
                                 </StackPanel>
-                                <TextBlock Text="Die Anzeigezeiten gelten als Entwurf. Die Website bleibt unverändert."
+                                <TextBlock Text="Die lokale Website zeigt aktive Einträge im gewählten Zeitraum. Ohne Datum gelten sie unbegrenzt."
                                            Foreground="{StaticResource Secondary}" TextWrapping="Wrap" FontSize="13" Margin="0,12,0,0" />
                             </StackPanel>
                         </StackPanel>

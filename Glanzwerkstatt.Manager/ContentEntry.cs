@@ -20,6 +20,7 @@ public sealed class ContentEntry : INotifyPropertyChanged
         if (property == nameof(Title)) PropertyChanged?.Invoke(this, new(nameof(ListTitle)));
     }
 
+    public string Key { get; set; } = "";
     public string Title { get; set => Set(ref field, value); } = "";
     public string Group { get; set => Set(ref field, value); } = "";
     public string Body { get; set => Set(ref field, value); } = "";

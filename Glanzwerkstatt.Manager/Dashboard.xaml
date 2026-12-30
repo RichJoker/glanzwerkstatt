@@ -20,7 +20,7 @@
             <Setter Property="FontSize" Value="12" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Foreground" Value="#A7A7A9" />
-            <Setter Property="Margin" Value="14,26,0,8" />
+            <Setter Property="Margin" Value="14,16,0,6" />
         </Style>
         <ControlTemplate x:Key="NavigationRow" TargetType="ContentControl">
             <Border x:Name="Frame" Height="44" CornerRadius="7" Background="{TemplateBinding Background}"
@@ -48,12 +48,6 @@
                 </MultiTrigger>
             </ControlTemplate.Triggers>
         </ControlTemplate>
-        <Style TargetType="ContentControl">
-            <Setter Property="Template" Value="{StaticResource NavigationRow}" />
-            <Setter Property="Focusable" Value="False" />
-            <Setter Property="Foreground" Value="{StaticResource Secondary}" />
-            <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
-        </Style>
         <Style TargetType="RadioButton">
             <Setter Property="GroupName" Value="Navigation" />
             <Setter Property="Template" Value="{StaticResource NavigationRow}" />
@@ -88,12 +82,6 @@
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="Margin" Value="0,3,0,0" />
         </Style>
-        <Style x:Key="Thumbnail" TargetType="Border">
-            <Setter Property="Width" Value="72" />
-            <Setter Property="Height" Value="48" />
-            <Setter Property="CornerRadius" Value="5" />
-            <Setter Property="Margin" Value="0,0,16,0" />
-        </Style>
     </UserControl.Resources>
 
     <DockPanel>
@@ -106,6 +94,10 @@
                         ToolTip="Abmelden" />
                 <StackPanel DockPanel.Dock="Bottom" Margin="14,0">
                     <Border Height="1" Background="{StaticResource Rule}" Margin="10,8,10,8" />
+                    <Button x:Name="OpenWebsite" Template="{StaticResource NavigationRow}" Background="#252119"
+                            Content="Website öffnen" Tag="&#xE774;" Foreground="{StaticResource Gold}" FontWeight="SemiBold"
+                            Cursor="Hand" HorizontalAlignment="Stretch" ToolTip="Lokale Website im Browser öffnen"
+                            Click="OpenWebsiteClick" Margin="0,0,0,4" />
                     <RadioButton x:Name="Settings" Content="Einstellungen" Tag="&#xE713;" />
                 </StackPanel>
                 <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -123,14 +115,15 @@
                         <RadioButton x:Name="Banners" Content="Banner" Tag="&#xE789;" />
                         <RadioButton x:Name="Popups" Content="Pop-ups" Tag="&#xE8A7;" />
                         <TextBlock x:Name="FileSection" Style="{StaticResource Section}" Text="DOKUMENTE" />
-                        <ContentControl Content="Ablage" Tag="&#xE8B7;" />
-                        <ContentControl Content="Scannen" Tag="&#xE8FE;" />
+                        <RadioButton x:Name="Files" Content="Ablage" Tag="&#xE8B7;" />
+                        <RadioButton x:Name="Scan" Content="Scannen" Tag="&#xE8FE;" />
                     </StackPanel>
                 </ScrollViewer>
             </DockPanel>
         </Border>
 
         <Grid>
+        <local:Documents x:Name="DocumentPage" Visibility="Collapsed" />
         <local:ResetSettings x:Name="ResetPage" Visibility="Collapsed" />
         <local:ContentEditor x:Name="Editor" Visibility="Collapsed" />
         <ScrollViewer x:Name="Overview" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
@@ -141,7 +134,7 @@
                         <TextBlock Style="{StaticResource Icon}" Text="&#xE890;" Foreground="{StaticResource Gold}"
                                    FontSize="16" Margin="0,0,9,0" />
                         <TextBlock Foreground="{StaticResource Secondary}" FontSize="14" VerticalAlignment="Center">
-                            Vorschau<Run x:Name="DateLabel" Text=" · Stand 30.12.2026" />
+                            Lokal<Run x:Name="DateLabel" />
                         </TextBlock>
                     </StackPanel>
                     <TextBlock x:Name="Title" Text="Dashboard" FontSize="45" Style="{StaticResource Heading}"
@@ -218,41 +211,24 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel x:Name="Changes" Margin="0,0,36,0">
                         <TextBlock Style="{StaticResource Heading}" Text="Letzte Änderungen" Margin="0,0,0,8" />
-                        <DockPanel Margin="0,15">
-                            <Border Style="{StaticResource Thumbnail}">
-                                <Border.Background>
-                                    <ImageBrush ImageSource="Assets/Finish.jpg" Stretch="UniformToFill" AlignmentX="Right" />
-                                </Border.Background>
-                            </Border>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock FontWeight="SemiBold" TextWrapping="Wrap" Text="Startanimation ergänzt" />
-                                <TextBlock Style="{StaticResource Caption}" Text="Startseite  ·  30. Dez. 2026" />
-                            </StackPanel>
-                        </DockPanel>
-                        <Border Height="1" Background="{StaticResource Rule}" />
-                        <DockPanel Margin="0,15">
-                            <Border Style="{StaticResource Thumbnail}">
-                                <Border.Background>
-                                    <ImageBrush ImageSource="Assets/Galerie.jpg" Stretch="UniformToFill" />
-                                </Border.Background>
-                            </Border>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock FontWeight="SemiBold" TextWrapping="Wrap" Text="Design aktualisiert" />
-                                <TextBlock Style="{StaticResource Caption}" Text="Website  ·  20. Dez. 2026" />
-                            </StackPanel>
-                        </DockPanel>
-                        <Border Height="1" Background="{StaticResource Rule}" />
-                        <DockPanel Margin="0,15">
-                            <Border Style="{StaticResource Thumbnail}">
-                                <Border.Background>
-                                    <ImageBrush ImageSource="Assets/Politur.jpg" Stretch="UniformToFill" AlignmentX="Right" />
-                                </Border.Background>
-                            </Border>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock FontWeight="SemiBold" TextWrapping="Wrap" Text="Bilder ausgetauscht" />
-                                <TextBlock Style="{StaticResource Caption}" Text="Startseite  ·  5. Okt. 2026" />
-                            </StackPanel>
-                        </DockPanel>
+                        <TextBlock x:Name="NoActivity" Text="Speichere deine erste Änderung im Editor. Hier siehst du danach die letzten drei Änderungen."
+                                   Style="{StaticResource Caption}" Margin="0,10,0,0" />
+                        <ItemsControl x:Name="History">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{StaticResource Rule}" BorderThickness="0,0,0,1" Padding="0,14">
+                                        <DockPanel>
+                                            <TextBlock Style="{StaticResource Icon}" Text="&#xE81C;" Foreground="{StaticResource Gold}"
+                                                       Margin="2,0,18,0" />
+                                            <StackPanel>
+                                                <TextBlock FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding Action}" />
+                                                <TextBlock Style="{StaticResource Caption}" Text="{Binding When, StringFormat={}{0:dd.MM.yyyy · HH:mm:ss}}" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </StackPanel>
                     <Border x:Name="Storage" Grid.Column="1" BorderBrush="{StaticResource Rule}"
                             BorderThickness="1,0,0,0" Padding="36,0,0,0">
@@ -260,15 +236,15 @@
                             <TextBlock Text="Speicherplatz" Style="{StaticResource Heading}" />
                             <Grid Width="138" Height="138" Margin="0,22,0,15">
                                 <Ellipse Stroke="#2A2B2F" StrokeThickness="10" />
-                                <Path Data="M69,5 A64,64 0 0 1 112.81,22.35" Stroke="{StaticResource Gold}"
+                                <Path x:Name="StorageArc" Stroke="{StaticResource Gold}"
                                       StrokeThickness="10" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                                 <StackPanel VerticalAlignment="Center" TextBlock.TextAlignment="Center">
-                                    <TextBlock Text="12 %" FontWeight="SemiBold" FontSize="27" />
+                                    <TextBlock x:Name="StoragePercent" FontWeight="SemiBold" FontSize="27" />
                                     <TextBlock Text="belegt" Foreground="{StaticResource Secondary}" FontSize="14" />
                                 </StackPanel>
                             </Grid>
-                            <TextBlock Text="1,2 GB von 10 GB" TextAlignment="Center" FontWeight="SemiBold" />
-                            <TextBlock Text="8,8 GB frei" TextAlignment="Center" Style="{StaticResource Caption}" />
+                            <TextBlock x:Name="StorageUsed" TextWrapping="Wrap" TextAlignment="Center" FontWeight="SemiBold" />
+                            <TextBlock x:Name="StorageFree" TextAlignment="Center" Style="{StaticResource Caption}" />
                         </StackPanel>
                     </Border>
                 </Grid>

@@ -15,10 +15,15 @@ public partial class ContentEditor : UserControl
 {
     internal Draft? Data { get; private set; }
     internal bool IsDirty { get; private set; }
+    internal event EventHandler? Saved;
+    internal event EventHandler? Discarded;
     private Area area;
     private List<ContentEntry> Items => Data![area];
     private readonly Dictionary<Area, ContentEntry> selections = new();
+    private readonly HashSet<Area> changed = new();
     private ContentEntry? current;
+    internal bool TargetsGallery => area == Area.Gallery ||
+        (area is Area.Pages or Area.Banners or Area.Popups && (current?.Group == "Galerie" || current?.Key == "p30"));
     private BitmapSource? picture;
     private bool narrow;
     private bool showList;
@@ -57,6 +62,8 @@ public partial class ContentEditor : UserControl
         };
         NameLabel.Content = gallery || area == Area.Prices ? "Bezeichnung" : "Überschrift";
         GroupLabel.Content = promo ? "Anzeigen auf" : gallery ? "Kategorie" : "Bereich";
+        GroupLabel.Target = promo ? TargetPage : GroupBox;
+        GroupBox.Visibility = When(!promo);
         VisibleCheck.Content = promo ? "Aktiv" : "Sichtbar";
         PriceFields.Visibility = When(area == Area.Prices);
         Links.Visibility = BodyFields.Visibility = When(!gallery);
@@ -125,7 +132,7 @@ public partial class ContentEditor : UserControl
     private void EntryChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (current == null) return;
-        ShowStatus(true);
+        MarkChanged();
         if (e.PropertyName == nameof(ContentEntry.Image)) LoadPicture();
         else if (e.PropertyName == nameof(ContentEntry.Palette)) Preview.Present(area, current, picture);
         else Preview.UpdateText(current);
@@ -157,6 +164,7 @@ public partial class ContentEditor : UserControl
         }
         var entry = new ContentEntry
         {
+            Key = Guid.NewGuid().ToString("N"),
             Group = area switch
             {
                 Area.Banners or Area.Popups => "Alle Seiten",
@@ -166,7 +174,7 @@ public partial class ContentEditor : UserControl
             Enabled = area is not (Area.Banners or Area.Popups)
         };
         Items.Add(entry);
-        ShowStatus(true);
+        MarkChanged();
         Refresh(entry, clearSearch: true);
         SetLayout(false);
         NameBox.Focus();
@@ -191,7 +199,7 @@ public partial class ContentEditor : UserControl
         {
             try
             {
-                var item = replace ?? new ContentEntry { Group = "Galerie", Title = Path.GetFileNameWithoutExtension(filename) };
+                var item = replace ?? new ContentEntry { Key = Guid.NewGuid().ToString("N"), Group = "Galerie", Title = Path.GetFileNameWithoutExtension(filename) };
                 Data!.ImportImage(item, filename);
                 if (replace == null) Items.Add(item);
                 first ??= item;
@@ -199,7 +207,7 @@ public partial class ContentEditor : UserControl
             catch (Exception ex) { Error($"„{Path.GetFileName(filename)}“ konnte nicht als Bild geladen werden.", ex); }
         }
         if (first == null) return;
-        ShowStatus(true);
+        MarkChanged();
         Refresh(first, clearSearch: true);
         SetLayout(false);
     }
@@ -220,7 +228,7 @@ public partial class ContentEditor : UserControl
         int index = Items.IndexOf(current);
         Items.RemoveAt(index);
         selections.Remove(area);
-        ShowStatus(true);
+        MarkChanged();
         Refresh(Items.Count > 0 ? Items[Math.Min(index, Items.Count - 1)] : null);
     }
 
@@ -232,7 +240,7 @@ public partial class ContentEditor : UserControl
         if (target < 0 || target >= Items.Count || Search.Text.Trim().Length > 0) return;
         Items.RemoveAt(index);
         Items.Insert(target, current);
-        ShowStatus(true);
+        MarkChanged();
         Refresh(current);
     }
 
@@ -254,9 +262,16 @@ public partial class ContentEditor : UserControl
         window.ShowDialog();
     }
 
+    private void MarkChanged()
+    {
+        changed.Add(area);
+        ShowStatus(true);
+    }
+
     private void ShowStatus(bool dirty)
     {
         IsDirty = dirty;
+        if (!dirty) changed.Clear();
         Status.Text = dirty ? "Ungespeichert" : Data?.SavedAt is { } time
             ? $"Lokal gespeichert · {time:HH:mm}" : "Lokaler Entwurf";
         Status.Foreground = (System.Windows.Media.Brush)FindResource(dirty ? "Gold" : "Secondary");
@@ -281,8 +296,21 @@ public partial class ContentEditor : UserControl
         }
         try
         {
-            Data.Save();
+            Data.Save(changed.Count switch
+            {
+                0 => "Entwurf gespeichert",
+                1 => changed.Single() switch
+                {
+                    Area.Pages => "Seiteninhalte gespeichert",
+                    Area.Prices => "Pakete und Preise gespeichert",
+                    Area.Gallery => "Galerie gespeichert",
+                    Area.Banners => "Banner gespeichert",
+                    _ => "Pop-ups gespeichert"
+                },
+                _ => $"{changed.Count} Bereiche gespeichert"
+            });
             ShowStatus(false);
+            Saved?.Invoke(this, EventArgs.Empty);
             return true;
         }
         catch (Exception ex)
@@ -299,6 +327,7 @@ public partial class ContentEditor : UserControl
         try { Data = Data!.Reload(); }
         catch (Exception ex) { Error("Der letzte Stand konnte nicht geladen werden.", ex); return; }
         RefreshDraft();
+        Discarded?.Invoke(this, EventArgs.Empty);
     }
 
     internal void RefreshDraft()
@@ -317,9 +346,17 @@ public partial class ContentEditor : UserControl
             "Ungespeicherte Änderungen", MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.Yes) switch
         {
             MessageBoxResult.Yes => Save(),
-            MessageBoxResult.No => true,
+            MessageBoxResult.No => DiscardOnClose(),
             _ => false
         };
+    }
+
+    private bool DiscardOnClose()
+    {
+        if (Data == null || !Directory.Exists(Path.Combine(Data.Folder, "Vorschau"))) return true;
+        try { LocalWebsite.Generate(Data.Reload(), preview: true); }
+        catch (Exception ex) { Error("Die Browser-Vorschau konnte nicht zurückgesetzt werden.", ex); }
+        return true;
     }
 
     private void ShowLibrary(object sender, RoutedEventArgs e)

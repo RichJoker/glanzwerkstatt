@@ -16,6 +16,28 @@
             <Setter Property="Foreground" Value="{StaticResource Secondary}" />
             <Setter Property="Margin" Value="0,6,0,0" />
         </Style>
+        <Style x:Key="LoginInput" TargetType="Control">
+            <Setter Property="Foreground" Value="{StaticResource Ink}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="MinHeight" Value="44" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Control">
+                        <Border x:Name="Frame" Background="#141518" CornerRadius="6"
+                                BorderThickness="1" BorderBrush="#5C5D60">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="False" VerticalAlignment="Center"
+                                          HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Gold}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style TargetType="Button">
             <Setter Property="MinHeight" Value="46" />
             <Setter Property="Foreground" Value="{StaticResource Ink}" />
@@ -100,6 +122,36 @@
                 </ComboBox>
                 <Button x:Name="RestoreBackup" Click="RequestRestore" Content="Wiederherstellen" Height="46" VerticalAlignment="Top" />
             </WrapPanel>
+            <Border Height="1" Margin="0,26,0,22" Background="#2C2D30" />
+            <TextBlock Text="Anmeldung" Style="{StaticResource Heading}" />
+            <TextBlock x:Name="LoginStatus" TextWrapping="Wrap" Foreground="{StaticResource Gold}" Margin="0,8,0,0" />
+            <TextBlock Style="{StaticResource Description}" Text="Die Anmeldung gilt nur für diese App. Dateien bleiben über dein Windows-Konto zugänglich." />
+            <StackPanel x:Name="LoginForm" MaxWidth="440" HorizontalAlignment="Left">
+                <StackPanel.Resources>
+                    <Style TargetType="Label">
+                        <Setter Property="Foreground" Value="{StaticResource Ink}" />
+                        <Setter Property="Padding" Value="0,14,0,6" />
+                        <Setter Property="FontSize" Value="14" />
+                    </Style>
+                </StackPanel.Resources>
+                <StackPanel x:Name="EmailField">
+                    <Label x:Name="AddressLabel" Content="_E-Mail-Adresse" Target="{Binding ElementName=LoginEmail}" />
+                    <TextBox x:Name="LoginEmail" Style="{StaticResource LoginInput}" CaretBrush="{StaticResource Gold}"
+                             AutomationProperties.LabeledBy="{Binding ElementName=AddressLabel}" />
+                </StackPanel>
+                <Label x:Name="SecretLabel" Target="{Binding ElementName=LoginPassword}" />
+                <PasswordBox x:Name="LoginPassword" Style="{StaticResource LoginInput}" CaretBrush="{StaticResource Gold}"
+                             AutomationProperties.LabeledBy="{Binding ElementName=SecretLabel}" />
+                <StackPanel x:Name="RepeatField">
+                    <Label x:Name="RepeatLabel" Content="Passwort _wiederholen" Target="{Binding ElementName=LoginRepeat}" />
+                    <PasswordBox x:Name="LoginRepeat" Style="{StaticResource LoginInput}" CaretBrush="{StaticResource Gold}"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=RepeatLabel}" />
+                </StackPanel>
+                <Button x:Name="ChangeLogin" Click="UpdateLogin" Foreground="#1F1508" Background="{StaticResource Gold}"
+                        HorizontalAlignment="Left" Margin="0,20,0,0" />
+            </StackPanel>
+            <TextBlock x:Name="LoginFeedback" TextWrapping="Wrap" Foreground="{StaticResource Gold}"
+                       AutomationProperties.LiveSetting="Polite" Margin="0,12,0,0" Visibility="Collapsed" />
         </StackPanel>
     </ScrollViewer>
 </UserControl>
