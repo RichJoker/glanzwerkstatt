@@ -8,5 +8,20 @@
         <SolidColorBrush x:Key="Secondary" Color="#BEBDBB" />
         <SolidColorBrush x:Key="Gold" Color="#ECC987" />
         <FontFamily x:Key="Display">pack://application:,,,/Glanzwerkstatt.Manager;component/Assets/#Cormorant Garamond Light, Georgia</FontFamily>
+        <DataTemplate x:Key="Brand">
+            <StackPanel Orientation="Horizontal">
+                <Viewbox Width="50" Height="34">
+                    <Path Data="M0,37 L36,0 H162 L199,37 99.5,132 Z"
+                          RenderOptions.BitmapScalingMode="HighQuality">
+                        <Path.Fill>
+                            <ImageBrush ImageSource="Assets/Logo.png" Viewbox="0.31607,0.12064,0.35536,0.35389" />
+                        </Path.Fill>
+                    </Path>
+                </Viewbox>
+                <TextBlock Text="GlanzWerkstatt" FontFamily="{StaticResource Display}" FontWeight="Bold"
+                           Typography.Capitals="SmallCaps" TextOptions.TextFormattingMode="Ideal"
+                           FontSize="30" Foreground="{StaticResource Gold}" Margin="11,0,0,0" />
+            </StackPanel>
+        </DataTemplate>
     </Application.Resources>
 </Application>

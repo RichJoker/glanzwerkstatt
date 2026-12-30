@@ -1,0 +1,252 @@
+<UserControl x:Class="Glanzwerkstatt.Manager.Dashboard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#090A0C" Foreground="{StaticResource Ink}" FontSize="15"
+             IsTabStop="False" SizeChanged="UpdateLayoutForSize"
+             RenderOptions.BitmapScalingMode="HighQuality">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="Rule" Color="#2B2C2F" />
+        <Style x:Key="Icon" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Section" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#A7A7A9" />
+            <Setter Property="Margin" Value="14,26,0,8" />
+        </Style>
+        <ControlTemplate x:Key="NavigationRow" TargetType="ContentControl">
+            <Border x:Name="Frame" Height="44" CornerRadius="7" Background="{TemplateBinding Background}"
+                    BorderThickness="1" BorderBrush="Transparent">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="46" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{TemplateBinding Tag}" Style="{StaticResource Icon}" />
+                    <TextBlock Grid.Column="1" Text="{TemplateBinding Content}" VerticalAlignment="Center"
+                               Margin="2,0,0,0" />
+                </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Gold}" />
+                </Trigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOver" Value="True" />
+                        <Condition Property="Focusable" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <Setter TargetName="Frame" Property="Background" Value="#28292C" />
+                </MultiTrigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <Style TargetType="ContentControl">
+            <Setter Property="Template" Value="{StaticResource NavigationRow}" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Foreground" Value="{StaticResource Secondary}" />
+            <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
+        </Style>
+        <Style x:Key="Heading" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Display}" />
+            <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
+            <Setter Property="FontSize" Value="29" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="Metric" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource Gold}" />
+        </Style>
+        <Style x:Key="Caption" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="{StaticResource Secondary}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,3,0,0" />
+        </Style>
+        <Style x:Key="Thumbnail" TargetType="Border">
+            <Setter Property="Width" Value="72" />
+            <Setter Property="Height" Value="48" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Margin" Value="0,0,16,0" />
+        </Style>
+    </UserControl.Resources>
+
+    <DockPanel>
+        <Border x:Name="Sidebar" DockPanel.Dock="Left" Width="228" Background="#121315"
+                BorderBrush="{StaticResource Rule}" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <Button x:Name="SignOut" DockPanel.Dock="Bottom" Margin="14,6,14,16" HorizontalAlignment="Stretch"
+                        Content="Abmelden" Tag="&#xF3B1;" Background="Transparent" Foreground="{StaticResource Ink}"
+                        Template="{StaticResource NavigationRow}" AutomationProperties.Name="Abmelden"
+                        ToolTip="Abmelden" />
+                <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="14,0">
+                        <Grid x:Name="LogoArea" Height="102" ClipToBounds="True">
+                            <Viewbox Width="184" HorizontalAlignment="Left" Margin="6,0,0,0">
+                                <ContentPresenter ContentTemplate="{StaticResource Brand}" />
+                            </Viewbox>
+                        </Grid>
+                        <ContentControl Content="Dashboard" Tag="&#xECA5;" FontWeight="SemiBold"
+                                        Foreground="{StaticResource Gold}" Background="#322B21" />
+                        <TextBlock x:Name="SiteSection" Style="{StaticResource Section}" Text="WEBSITE" />
+                        <ContentControl Content="Seiten &amp; Inhalte" Tag="&#xE8A5;" />
+                        <ContentControl Content="Pakete &amp; Preise" Tag="&#xE8EC;" />
+                        <ContentControl Content="Galerie" Tag="&#xE91B;" />
+                        <ContentControl Content="Banner &amp; Pop-ups" Tag="&#xE789;" />
+                        <TextBlock x:Name="FileSection" Style="{StaticResource Section}" Text="DOKUMENTE" />
+                        <ContentControl Content="Ablage" Tag="&#xE8B7;" />
+                        <ContentControl Content="Scannen" Tag="&#xE8FE;" />
+                        <Border Height="1" Background="{StaticResource Rule}" Margin="10,20,10,12" />
+                        <ContentControl Content="Einstellungen" Tag="&#xE713;" />
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer x:Name="Overview" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      PanningMode="VerticalOnly">
+            <StackPanel x:Name="Page" Margin="40,26,40,36" MaxWidth="1260">
+                <DockPanel Margin="0,0,0,22">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE890;" Foreground="{StaticResource Gold}"
+                                   FontSize="16" Margin="0,0,9,0" />
+                        <TextBlock Foreground="{StaticResource Secondary}" FontSize="14" VerticalAlignment="Center">
+                            Vorschau<Run x:Name="DateLabel" Text=" · Stand 30.12.2026" />
+                        </TextBlock>
+                    </StackPanel>
+                    <TextBlock x:Name="Title" Text="Dashboard" FontSize="45" Style="{StaticResource Heading}"
+                               AutomationProperties.HeadingLevel="Level1" />
+                </DockPanel>
+
+                <Grid x:Name="Site" Height="250">
+                    <Border CornerRadius="11">
+                        <Border.Background>
+                            <ImageBrush ImageSource="Assets/Politur.jpg" Stretch="UniformToFill" AlignmentX="Right" />
+                        </Border.Background>
+                    </Border>
+                    <Border CornerRadius="11" BorderThickness="1" BorderBrush="#33D7BE95">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#FF131212" Offset="0" />
+                                <GradientStop Color="#EE11100E" Offset="0.41" />
+                                <GradientStop Color="#00000000" Offset="0.77" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border x:Name="PhotoShade" CornerRadius="11" Margin="1">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#BB080808" Offset="0" />
+                                <GradientStop Color="#88080808" Offset="0.29" />
+                                <GradientStop Color="#00080808" Offset="0.51" />
+                                <GradientStop Color="#B0080808" Offset="0.7" />
+                                <GradientStop Color="#F0080808" Offset="1" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Grid x:Name="SiteContent" Margin="32,30">
+                        <StackPanel VerticalAlignment="Top">
+                            <Viewbox HorizontalAlignment="Left" StretchDirection="DownOnly">
+                                <TextBlock Text="GlanzWerkstatt Alzey" Style="{StaticResource Heading}" FontSize="36" />
+                            </Viewbox>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <TextBlock Text="&#xE774;" Style="{StaticResource Icon}" FontSize="15"
+                                           Foreground="{StaticResource Gold}" Margin="0,0,9,0" />
+                                <TextBlock Foreground="{StaticResource Secondary}" Text="glanzwerkstatt-alzey.de" />
+                            </StackPanel>
+                        </StackPanel>
+                        <UniformGrid x:Name="Metrics" Columns="4" VerticalAlignment="Bottom" HorizontalAlignment="Left"
+                                     TextElement.Foreground="#D9D5CF" TextElement.FontSize="14">
+                            <StackPanel>
+                                <TextBlock Text="2" Style="{StaticResource Metric}" />
+                                <TextBlock Text="Seiten" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="3" Style="{StaticResource Metric}" />
+                                <TextBlock Text="Pakete" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="12" Style="{StaticResource Metric}" />
+                                <TextBlock Text="Bilder" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="13" Style="{StaticResource Metric}" />
+                                <TextBlock Text="Videos" />
+                            </StackPanel>
+                        </UniformGrid>
+                    </Grid>
+                </Grid>
+
+                <Grid Margin="0,34,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition x:Name="StorageColumn" Width="0.55*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel x:Name="Changes" Margin="0,0,36,0">
+                        <TextBlock Style="{StaticResource Heading}" Text="Letzte Änderungen" Margin="0,0,0,8" />
+                        <DockPanel Margin="0,15">
+                            <Border Style="{StaticResource Thumbnail}">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="Assets/Finish.jpg" Stretch="UniformToFill" AlignmentX="Right" />
+                                </Border.Background>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock FontWeight="SemiBold" TextWrapping="Wrap" Text="Startanimation ergänzt" />
+                                <TextBlock Style="{StaticResource Caption}" Text="Startseite  ·  30. Dez. 2026" />
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Height="1" Background="{StaticResource Rule}" />
+                        <DockPanel Margin="0,15">
+                            <Border Style="{StaticResource Thumbnail}">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="Assets/Galerie.jpg" Stretch="UniformToFill" />
+                                </Border.Background>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock FontWeight="SemiBold" TextWrapping="Wrap" Text="Design aktualisiert" />
+                                <TextBlock Style="{StaticResource Caption}" Text="Website  ·  20. Dez. 2026" />
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Height="1" Background="{StaticResource Rule}" />
+                        <DockPanel Margin="0,15">
+                            <Border Style="{StaticResource Thumbnail}">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="Assets/Politur.jpg" Stretch="UniformToFill" AlignmentX="Right" />
+                                </Border.Background>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock FontWeight="SemiBold" TextWrapping="Wrap" Text="Bilder ausgetauscht" />
+                                <TextBlock Style="{StaticResource Caption}" Text="Startseite  ·  5. Okt. 2026" />
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                    <Border x:Name="Storage" Grid.Column="1" BorderBrush="{StaticResource Rule}"
+                            BorderThickness="1,0,0,0" Padding="36,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Speicherplatz" Style="{StaticResource Heading}" />
+                            <Grid Width="138" Height="138" Margin="0,22,0,15">
+                                <Ellipse Stroke="#2A2B2F" StrokeThickness="10" />
+                                <Path Data="M69,5 A64,64 0 0 1 112.81,22.35" Stroke="{StaticResource Gold}"
+                                      StrokeThickness="10" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                <StackPanel VerticalAlignment="Center" TextBlock.TextAlignment="Center">
+                                    <TextBlock Text="12 %" FontWeight="SemiBold" FontSize="27" />
+                                    <TextBlock Text="belegt" Foreground="{StaticResource Secondary}" FontSize="14" />
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Text="1,2 GB von 10 GB" TextAlignment="Center" FontWeight="SemiBold" />
+                            <TextBlock Text="8,8 GB frei" TextAlignment="Center" Style="{StaticResource Caption}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

@@ -50,7 +50,7 @@
         </Style>
     </Window.Resources>
 
-    <Grid Background="Black">
+    <Grid x:Name="Login" Background="Black">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="3*" />
             <ColumnDefinition Width="7*" />
@@ -94,19 +94,7 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="0.25*" MaxHeight="40" />
                     </Grid.RowDefinitions>
-                    <StackPanel Grid.Row="1" Orientation="Horizontal">
-                        <Viewbox Width="50" Height="34">
-                            <Path Data="M0,37 L36,0 H162 L199,37 99.5,132 Z"
-                                  RenderOptions.BitmapScalingMode="HighQuality">
-                                <Path.Fill>
-                                    <ImageBrush ImageSource="Assets/Logo.png" Viewbox="0.31607,0.12064,0.35536,0.35389" />
-                                </Path.Fill>
-                            </Path>
-                        </Viewbox>
-                        <TextBlock Text="GlanzWerkstatt" FontFamily="{StaticResource Display}" FontWeight="Bold"
-                                   Typography.Capitals="SmallCaps" TextOptions.TextFormattingMode="Ideal"
-                                   FontSize="30" Foreground="{StaticResource Gold}" Margin="11,0,0,0" />
-                    </StackPanel>
+                    <ContentPresenter Grid.Row="1" ContentTemplate="{StaticResource Brand}" />
 
                     <StackPanel Grid.Row="3">
                         <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left">
@@ -125,23 +113,35 @@
                         <PasswordBox x:Name="Password" Style="{StaticResource Input}" CaretBrush="{StaticResource Gold}"
                                      AutomationProperties.LabeledBy="{Binding ElementName=PasswordLabel}"
                                      Tag="{StaticResource Lock}" />
-                        <Button IsEnabled="False" HorizontalAlignment="Stretch" Height="54"
+                        <Button x:Name="SignIn" IsDefault="True" Click="OpenDashboard" Height="54" HorizontalAlignment="Stretch"
                                 Margin="0,30,0,0" AutomationProperties.Name="Anmelden"
-                                AutomationProperties.HelpText="Die Anmeldung ist in dieser Vorschau noch nicht aktiv.">
+                                AutomationProperties.HelpText="Öffnet das Dashboard ohne Zugangsdaten.">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
-                                    <Border Background="{StaticResource Gold}" CornerRadius="7">
+                                    <Border x:Name="Frame" Background="{StaticResource Gold}" CornerRadius="7">
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <TextBlock Text="Anmelden" FontWeight="SemiBold" FontSize="16" Foreground="#15110A" />
                                             <Path Stroke="#15110A" StrokeThickness="1.7" StrokeLineJoin="Round"
                                                   VerticalAlignment="Center" Margin="14,0,0,0" Data="M0,7 H17 M10,0 L17,7 10,14" />
                                         </StackPanel>
                                     </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Frame" Property="Background" Value="#F8DCAA" />
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="Frame" Property="Background" Value="#D8AD65" />
+                                        </Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                            <Setter TargetName="Frame" Property="BorderThickness" Value="2" />
+                                            <Setter TargetName="Frame" Property="BorderBrush" Value="White" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
                                 </ControlTemplate>
                             </Button.Template>
                         </Button>
                     </StackPanel>
-                    <TextBlock Grid.Row="5" Text="Vorschau · Anmeldung noch nicht aktiv" FontSize="13"
+                    <TextBlock Grid.Row="5" Text="Vorschau · Keine Zugangsdaten erforderlich" FontSize="13"
                                Foreground="#A29F99" TextWrapping="Wrap" />
                 </Grid>
             </Grid>
