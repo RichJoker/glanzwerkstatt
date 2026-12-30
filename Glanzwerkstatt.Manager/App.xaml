@@ -1,0 +1,12 @@
+<Application x:Class="Glanzwerkstatt.Manager.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ThemeMode="Dark"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="Ink" Color="#FAF7EF" />
+        <SolidColorBrush x:Key="Secondary" Color="#BEBDBB" />
+        <SolidColorBrush x:Key="Gold" Color="#ECC987" />
+        <FontFamily x:Key="Display">pack://application:,,,/Glanzwerkstatt.Manager;component/Assets/#Cormorant Garamond Light, Georgia</FontFamily>
+    </Application.Resources>
+</Application>

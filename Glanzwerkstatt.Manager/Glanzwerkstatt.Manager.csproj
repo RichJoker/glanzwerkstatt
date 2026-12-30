@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Glanzwerkstatt.Manager</AssemblyName>
+    <Product>Glanzwerkstatt Manager</Product>
+    <ApplicationIcon>Assets\Glanzwerkstatt.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Finish.jpg;Assets\Logo.png;Assets\Glanzwerkstatt.ico;Assets\CormorantGaramond.ttf" />
+    <None Update="Assets\CormorantGaramond-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
