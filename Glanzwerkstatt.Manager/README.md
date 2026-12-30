@@ -1,16 +1,19 @@
 # Glanzwerkstatt Manager
 
-Klicke auf **Anmelden** oder drücke **Enter**, um das Dashboard zu öffnen.
-Beide Felder dürfen leer bleiben. **Abmelden** unten links führt zurück zum
-Anmeldebildschirm. Beim Wechsel ins Dashboard werden die Eingaben gelöscht.
-Unter **Einstellungen → Anmeldung** kannst du für dieses Windows-Profil
-eine E-Mail-Adresse und ein Passwort mit mindestens 12 Zeichen einrichten.
-Ab der nächsten Anmeldung prüft der Manager beides lokal. Zum Deaktivieren
-gibst du in den Einstellungen dein aktuelles Passwort ein.
+Beim ersten Start ohne Konto lässt du beide Felder leer und klickst auf
+**Anmelden**. Bis zum Einrichten des ersten Kontos ist der Direktzugang aktiv.
 
-Die Datei `Anmeldung.json` enthält die E-Mail-Adresse, einen zufälligen
-Salt und einen Passwortprüfwert. Die Anmeldung gilt nur für die App.
-Dateien im Windows-Profil bleiben über den Explorer zugänglich.
+1. Öffne **Einstellungen → Anmeldung und Admins**.
+2. Gib deine E-Mail-Adresse und zweimal ein Passwort mit mindestens 12 Zeichen
+   ein. Klicke auf **Anmeldung aktivieren**.
+3. Klicke unten links auf **Abmelden** und melde dich mit deinem Konto an.
+4. Unter **Einstellungen → Admin hinzufügen** kannst du weitere Konten anlegen.
+   Bestätige das Hinzufügen und Entfernen anderer Admins mit deinem Passwort.
+
+Alle Admins haben Zugriff auf dieselbe Ablage und denselben Website-Entwurf.
+Wenn nur noch ein Konto besteht, kann sein Inhaber die Anmeldung mit seinem
+Passwort deaktivieren. Dabei wird dieses Konto entfernt und der Direktzugang
+wieder aktiviert. Bei einem Datenbankfehler bleibt die Anmeldung gesperrt.
 
 ![Anmeldebildschirm der Windows-App](docs/Anmeldung.png)
 
@@ -92,10 +95,16 @@ PC vorgesehen. Es gibt keine Synchronisierung oder Verbindung zu Plesk.
 
 ## Ablage und Scannen
 
-**Ablage → Importieren** kopiert PDFs, JPEGs und PNGs nach
-`%LOCALAPPDATA%\Glanzwerkstatt.Manager\Dokumente`. Dort kannst du Dateien
-suchen, öffnen, umbenennen und nach Bestätigung löschen. Gleichnamige Kopien
-bekommen einen Nummernzusatz. **Ordner öffnen** zeigt die Dateien im Explorer.
+**Ablage → Importieren** speichert PDFs, JPEGs und PNGs bis zu 127 MiB pro Datei
+vollständig in MySQL. Du kannst sie suchen, öffnen, umbenennen und nach Bestätigung
+löschen. Gleichnamige Kopien bekommen einen Nummernzusatz. Das Original bleibt erhalten.
+
+Zum Öffnen erzeugt die App eine temporäre Kopie. Änderungen daran musst du
+erneut importieren. Beim Abmelden und beim Beenden versucht die App, temporäre
+Kopien zu entfernen. Geöffnete Dateien können auf dem PC zurückbleiben.
+**Ablage exportieren** kopiert alle Dokumente in einen neuen Ordner unter
+`%LOCALAPPDATA%\Glanzwerkstatt.Manager\Dokumentexporte` und öffnet ihn im Explorer.
+Diese Kopien bleiben auch nach dem Löschen in der App erhalten.
 
 **Scannen → Scan starten** öffnet die Windows-Scannerauswahl. Du brauchst
 dafür einen WIA-fähigen Scanner mit passendem Treiber. Jeder Vorgang legt
@@ -121,12 +130,41 @@ zurückzuholen. Die Sicherungen bleiben auf diesem PC.
 
 ![Factory Reset in den Einstellungen](docs/Einstellungen.png)
 
+## Lokale MySQL-Datenbank
+
+Der Manager verwendet [MySQL 8.4](https://dev.mysql.com/downloads/mysql/8.4.html)
+und [MySqlConnector](https://www.nuget.org/packages/MySqlConnector/3.1.0).
+Der Server lauscht auf `127.0.0.1:33307` und läuft unter dem aktuellen
+Windows-Konto. Die App startet ihn bei Bedarf. Er kann nach dem Schließen
+der App weiterlaufen. Es wird kein Windows-Dienst eingerichtet.
+
+- Die Datenbank `glanzwerkstatt` enthält in `admins` die E-Mail-Adressen,
+  individuelle Zufallswerte und Passwortprüfwerte (PBKDF2-SHA256).
+  Die Tabelle `documents` enthält Namen, Zeitstempel und die Dateiinhalte
+  als `LONGBLOB`. Das [Schema](Database/schema.sql) trennt diese Daten vom Entwurf.
+- Der Server und die Datendateien liegen unter
+  `%LOCALAPPDATA%\Glanzwerkstatt.Manager\MySQL`. Die Einrichtung beschränkt die
+  Ordnerrechte auf das Windows-Konto und schützt die Datenbankpasswörter mit
+  [Windows DPAPI](https://learn.microsoft.com/dotnet/api/system.security.cryptography.protecteddata)
+  für dieses Konto. Die Verbindung verwendet TLS und prüft die lokale CA.
+  Die App-Anmeldung ersetzt den Schutz des Windows-Kontos nicht.
+- Beim ersten Zugriff übernimmt der Manager die bisherige `Anmeldung.json`
+  und unterstützte Dateien aus `Dokumente` gemeinsam in einer Transaktion.
+  Die Originale bleiben im Profil. Bei einem Fehler wird die Übernahme
+  zurückgerollt. Prüfe die genannte Datei und klicke erneut auf **Anmelden**.
+  Neue Dokumente fügst du danach über **Importieren** hinzu.
+- Entwurfssicherungen und Factory Reset betreffen nur Website-Inhalte.
+  Für unabhängige Kopien der Dokumente nutze **Ablage exportieren**.
+
 ## Unter Windows starten
 
-Zum Bauen und Starten wird das .NET-10-SDK für Windows benötigt.
-Öffne PowerShell im Ordner `Glanzwerkstatt.Manager` und führe den Befehl aus.
+Zum Bauen brauchst du das .NET-10-SDK für Windows. Öffne PowerShell **ohne
+Administratorrechte** im Ordner `Glanzwerkstatt.Manager`. Führe die Einrichtung
+einmal pro Installation mit dem Windows-Konto aus, das die App nutzen soll.
+Das Skript lädt das Windows-x64-Archiv von MySQL und prüft die SHA-256-Prüfsumme.
 
 ```powershell
+.\Database\Install-MySQL.ps1
 dotnet run -c Release
 ```
 
@@ -137,8 +175,9 @@ Die Begleitdateien müssen im selben Ordner bleiben. Zum Ausführen genügt die
 
 Für einen anderen PC erzeugt `dotnet publish -c Release` ein Paket unter
 `bin\Release\net10.0-windows\publish`. Kopiere den vollständigen Ordner
-einschließlich `Website`. Persönliche Entwürfe und Dokumente sind darin
-nicht enthalten.
+einschließlich `Website` und `Database`. Führe auf dem Ziel-PC zuerst
+`.\Database\Install-MySQL.ps1` aus. Das Paket enthält weder persönliche
+Entwürfe noch Konten oder Dokumente.
 
 Die App verwendet WPF. Fahrzeugbilder, Logo, Symbol und Cormorant Garamond
 stammen aus den vorhandenen Website-Assets und sind in der App eingebettet.
@@ -148,8 +187,10 @@ Der Manager läuft unabhängig von der Website und gehört nicht in das
 
 ## Lokale Funktionen testen
 
-Im Projektordner startet der folgende Befehl die Prüfungen mit einem
-temporären Entwurf. Er benötigt keine weiteren Pakete.
+Nach der MySQL-Einrichtung startet der folgende Befehl die Prüfungen mit einem
+temporären Entwurf und dem separaten MySQL-Konto `gw_test`. Das Testprogramm
+leert die Tabellen der Testdatenbank `glanzwerkstatttest` vor und nach dem Test.
+Es prüft vorher den Datenbanknamen und das angemeldete Datenbankkonto.
 
 ```powershell
 dotnet run --project Tests/ManagerChecks.csproj

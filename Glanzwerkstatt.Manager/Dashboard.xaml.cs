@@ -12,8 +12,13 @@ namespace Glanzwerkstatt.Manager;
 
 public partial class Dashboard : UserControl
 {
-    public Dashboard()
+    private readonly string? signedInEmail;
+
+    public Dashboard() : this(null) { }
+
+    internal Dashboard(string? signedInEmail)
     {
+        this.signedInEmail = signedInEmail;
         InitializeComponent();
         Editor.Saved += (_, _) => RefreshWebsite();
         Editor.Discarded += (_, _) => RefreshWebsite();
@@ -95,7 +100,7 @@ public partial class Dashboard : UserControl
                 Home.IsChecked = true;
                 return;
             }
-            ResetPage.Open(Editor.Data!);
+            ResetPage.Open(Editor.Data!, signedInEmail);
             ResetPage.Visibility = Visibility.Visible;
             return;
         }

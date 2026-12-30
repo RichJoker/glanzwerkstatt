@@ -3,3 +3,10 @@ obj/
 .vs/
 *.user
 *.suo
+*.dpapi
+MySQL/
+Anmeldung.json
+Dokumente/
+Dokumentexporte/
+Entwurf.zip
+Sicherung-*.zip

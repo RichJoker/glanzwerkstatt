@@ -8,16 +8,22 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using Microsoft.Win32;
+using MySqlConnector;
 
 namespace Glanzwerkstatt.Manager;
 
 public partial class Documents : UserControl
 {
     private DocumentStore store = null!;
-    private FileInfo[] files = [];
-    private FileInfo? renaming;
+    private StoredDocument[] files = [];
+    private StoredDocument? renaming;
+    private bool exporting;
 
-    public Documents() => InitializeComponent();
+    public Documents()
+    {
+        InitializeComponent();
+        Unloaded += (_, _) => store?.ReleasePreviews();
+    }
 
     internal void Open(bool scan, string folder)
     {
@@ -43,12 +49,17 @@ public partial class Documents : UserControl
         catch (Exception ex)
         {
             files = [];
-            message = "Die Ablage konnte nicht gelesen werden. " + ex.Message;
+            message = "Die Ablage konnte nicht gelesen werden. " + Detail(ex);
         }
+        OpenFolder.IsEnabled = !exporting && files.Length > 0;
         Report(message);
         Filter();
         ArrangeTools();
     }
+
+    private static string Detail(Exception ex) => ex is MySqlException
+        ? "Prüfe die lokale MySQL-Verbindung und aktualisiere die Ablage."
+        : ex.Message;
 
     private void Report(string message)
     {
@@ -91,7 +102,7 @@ public partial class Documents : UserControl
                 await Task.Run(() => store.Import(source));
                 imported++;
             }
-            catch (Exception ex) { failure ??= $"{Path.GetFileName(source)} konnte nicht importiert werden. {ex.Message}"; }
+            catch (Exception ex) { failure ??= $"{Path.GetFileName(source)} konnte nicht importiert werden. {Detail(ex)}"; }
         }
         ImportFiles.IsEnabled = true;
         if (imported > 0) DocumentSearch.Clear();
@@ -135,26 +146,55 @@ public partial class Documents : UserControl
             DocumentSearch.Clear();
             Reload($"„{file.Name}“ wurde in der Ablage gespeichert.");
         }
-        catch (Exception ex) { Report("Der Scan konnte nicht gespeichert werden. " + ex.Message); }
+        catch (Exception ex) { Report("Der Scan konnte nicht gespeichert werden. " + Detail(ex)); }
     }
 
-    private void ShowFolder(object sender, RoutedEventArgs e) => Launch(null);
-    private void OpenDocument(object sender, RoutedEventArgs e) => Launch((FileInfo)((Button)sender).DataContext);
+    private static void Launch(string path) =>
+        Process.Start(new ProcessStartInfo(path) { UseShellExecute = true, Verb = "open" })?.Dispose();
 
-    private void Launch(FileInfo? file)
+    private async void ShowFolder(object sender, RoutedEventArgs e)
     {
+        if (MessageBox.Show(Window.GetWindow(this),
+            "Alle Dokumente in einen neuen Ordner im Windows-Profil kopieren? Die exportierten Dateien bleiben erhalten, auch wenn du die Dokumente aus der Ablage löschst.",
+            "Ablage exportieren", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No)
+            != MessageBoxResult.Yes) return;
+
+        exporting = true;
+        OpenFolder.IsEnabled = false;
+        Report("Dokumente werden exportiert …");
+        string? path = null;
         try
         {
-            var path = file == null ? store.Folder() : store.OpenPath(file);
-            Process.Start(new ProcessStartInfo(path) { UseShellExecute = true, Verb = "open" })?.Dispose();
-            Report("");
+            path = await Task.Run(store.Folder);
+            Launch(path);
+            Report($"Lokale Kopien gespeichert in {path}");
         }
-        catch (Exception ex) { Reload("Öffnen fehlgeschlagen. " + ex.Message); }
+        catch (Exception ex)
+        {
+            Report(path == null ? "Export fehlgeschlagen. " + Detail(ex)
+                                : $"Die Kopien liegen in {path}. Der Ordner konnte nicht geöffnet werden.");
+        }
+        finally
+        {
+            exporting = false;
+            OpenFolder.IsEnabled = files.Length > 0;
+        }
+    }
+
+    private void OpenDocument(object sender, RoutedEventArgs e)
+    {
+        var file = (StoredDocument)((Button)sender).DataContext;
+        try
+        {
+            Launch(store.OpenPath(file));
+            Report("Du öffnest eine temporäre Kopie. Änderungen daran werden nicht in die Ablage übernommen.");
+        }
+        catch (Exception ex) { Reload("Öffnen fehlgeschlagen. " + Detail(ex)); }
     }
 
     private void BeginRename(object sender, RoutedEventArgs e)
     {
-        renaming = (FileInfo)((Button)sender).DataContext;
+        renaming = (StoredDocument)((Button)sender).DataContext;
         NewName.Text = Path.GetFileNameWithoutExtension(renaming.Name);
         RenamePanel.Visibility = Visibility.Visible;
         NewName.Focus();
@@ -178,7 +218,7 @@ public partial class Documents : UserControl
             DocumentSearch.Clear();
             Reload($"Als „{renamed.Name}“ gespeichert.");
         }
-        catch (Exception ex) { Report("Umbenennen fehlgeschlagen. " + ex.Message); }
+        catch (Exception ex) { Report("Umbenennen fehlgeschlagen. " + Detail(ex)); }
     }
 
     private void RenameKey(object sender, KeyEventArgs e)
@@ -191,12 +231,12 @@ public partial class Documents : UserControl
 
     private void Delete(object sender, RoutedEventArgs e)
     {
-        var file = (FileInfo)((Button)sender).DataContext;
+        var file = (StoredDocument)((Button)sender).DataContext;
         if (MessageBox.Show(Window.GetWindow(this), $"„{file.Name}“ endgültig aus der lokalen Ablage löschen?",
                 "Dokument löschen", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No)
             != MessageBoxResult.Yes) return;
         try { store.Delete(file); Reload("Dokument aus der Ablage gelöscht."); }
-        catch (Exception ex) { Reload("Löschen fehlgeschlagen. " + ex.Message); }
+        catch (Exception ex) { Reload("Löschen fehlgeschlagen. " + Detail(ex)); }
     }
 
     private void ResizePage(object sender, SizeChangedEventArgs e)

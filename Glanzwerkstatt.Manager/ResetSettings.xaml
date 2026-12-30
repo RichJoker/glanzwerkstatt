@@ -58,16 +58,51 @@
                 <StackPanel>
                     <DockPanel>
                         <TextBlock Text="&#xE72E;" Style="{StaticResource Symbol}" />
-                        <TextBlock Text="Anmeldung" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="Anmeldung und Admins" Style="{StaticResource SectionTitle}" />
                     </DockPanel>
                     <TextBlock x:Name="LoginStatus" TextWrapping="Wrap" Foreground="{StaticResource Gold}" Margin="0,12,0,0" />
-                    <TextBlock Style="{StaticResource Hint}" Text="Die Anmeldung gilt nur für diese App. Deine Dateien bleiben über dein Windows-Konto zugänglich." />
+                    <TextBlock Style="{StaticResource Hint}" Text="Alle Admins haben dieselben Rechte in dieser App. Lokale Dateien bleiben über dein Windows-Konto zugänglich." />
                 </StackPanel>
                 <StackPanel x:Name="Account" Grid.Column="1">
+                    <StackPanel x:Name="AdminPanel" Visibility="Collapsed">
+                        <ItemsControl x:Name="AdminList" AutomationProperties.Name="Administratorkonten">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{StaticResource RuleBrush}" BorderThickness="0,0,0,1" Padding="0,3">
+                                        <DockPanel MinHeight="44">
+                                            <Button x:Name="RemoveAdmin" DockPanel.Dock="Right" Content="Entfernen"
+                                                    Style="{StaticResource ActionButton}" Background="Transparent"
+                                                    Foreground="{StaticResource ErrorBrush}" Click="StartRemove"
+                                                    AutomationProperties.Name="{Binding Email, StringFormat='Konto {0} entfernen'}" />
+                                            <TextBlock x:Name="Me" DockPanel.Dock="Right" Text="Dein Konto" Margin="10,0"
+                                                       VerticalAlignment="Center" Foreground="{StaticResource Gold}" Visibility="Collapsed" />
+                                            <TextBlock Text="{Binding Email}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                        </DockPanel>
+                                    </Border>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                            <Setter TargetName="RemoveAdmin" Property="Visibility" Value="Collapsed" />
+                                            <Setter TargetName="Me" Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <WrapPanel x:Name="AdminActions" Margin="0,16,0,0">
+                            <Button x:Name="AddAdmin" Content="Admin hinzufügen" Style="{StaticResource GoldButton}"
+                                    Click="StartAdd" Margin="0,0,8,6" />
+                            <Button x:Name="DisableLogin" Content="Anmeldung deaktivieren" Style="{StaticResource ActionButton}"
+                                    Click="StartDisable" Margin="0,0,0,6" />
+                        </WrapPanel>
+                        <TextBlock x:Name="MultipleHint" Style="{StaticResource Hint}"
+                                   Text="Solange es mehrere Admins gibt, bleibt die Anmeldung mit Passwort aktiv." />
+                    </StackPanel>
+                    <TextBlock x:Name="SignInHint" TextWrapping="Wrap" Visibility="Collapsed" />
                     <StackPanel x:Name="LoginForm">
+                        <TextBlock x:Name="ActionHint" Margin="0,18,0,16" TextWrapping="Wrap" Visibility="Collapsed" />
                         <StackPanel x:Name="EmailField" Margin="0,0,0,14">
                             <Label x:Name="AddressLabel" Content="_E-Mail-Adresse" Target="{Binding ElementName=LoginEmail}" />
-                            <TextBox x:Name="LoginEmail" Style="{StaticResource Field}" CaretBrush="{StaticResource Gold}"
+                            <TextBox x:Name="LoginEmail" Style="{StaticResource Field}" CaretBrush="{StaticResource Gold}" MaxLength="254"
                                      AutomationProperties.LabeledBy="{Binding ElementName=AddressLabel}" />
                         </StackPanel>
                         <Grid>
@@ -90,8 +125,16 @@
                                              AutomationProperties.LabeledBy="{Binding ElementName=RepeatLabel}" />
                             </StackPanel>
                         </Grid>
-                        <Button x:Name="ChangeLogin" Style="{StaticResource GoldButton}" Click="UpdateLogin"
-                                HorizontalAlignment="Left" Margin="0,18,0,0" />
+                        <StackPanel x:Name="ConfirmationField" Visibility="Collapsed" Margin="0,14,0,0">
+                            <Label x:Name="CurrentLabel" Content="Dein _aktuelles Passwort" Target="{Binding ElementName=ConfirmPassword}" />
+                            <PasswordBox x:Name="ConfirmPassword" Style="{StaticResource Field}" CaretBrush="{StaticResource Gold}"
+                                         AutomationProperties.LabeledBy="{Binding ElementName=CurrentLabel}" />
+                        </StackPanel>
+                        <WrapPanel Margin="0,18,0,0">
+                            <Button x:Name="ChangeLogin" Style="{StaticResource GoldButton}" Click="UpdateLogin" Margin="0,0,8,6" />
+                            <Button x:Name="CancelLogin" Content="Abbrechen" Style="{StaticResource ActionButton}"
+                                    Click="CancelChange" Margin="0,0,0,6" />
+                        </WrapPanel>
                     </StackPanel>
                     <TextBlock x:Name="LoginFeedback" TextWrapping="Wrap" Foreground="{StaticResource Gold}"
                                AutomationProperties.LiveSetting="Polite" Margin="0,12,0,0" Visibility="Collapsed" />

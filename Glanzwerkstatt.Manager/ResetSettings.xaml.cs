@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -7,9 +8,15 @@ namespace Glanzwerkstatt.Manager;
 
 public partial class ResetSettings : UserControl
 {
+    private enum LoginAction { Enable, Add, Remove, Disable }
+    private sealed record AdminProfile(string Email, bool IsCurrent);
+
     private Draft draft = null!;
     private LocalLogin login = null!;
-    private bool loginEnabled;
+    private string? signedInEmail;
+    private bool requireNewSession;
+    private LoginAction action;
+    private string? removeEmail;
     internal event EventHandler? DraftReplaced;
 
     public ResetSettings()
@@ -17,18 +24,23 @@ public partial class ResetSettings : UserControl
         InitializeComponent();
         IsVisibleChanged += (_, _) =>
         {
-            if (IsVisible) return;
-            LoginPassword.Clear();
-            LoginRepeat.Clear();
+            if (!IsVisible) ClearPasswords();
         };
     }
 
-    internal void Open(Draft data)
+    private void ClearPasswords()
+    {
+        LoginPassword.Clear();
+        LoginRepeat.Clear();
+        ConfirmPassword.Clear();
+    }
+
+    internal void Open(Draft data, string? signedInEmail = null)
     {
         draft = data;
         login = new LocalLogin(data.Folder);
+        this.signedInEmail = requireNewSession ? null : signedInEmail?.Trim();
         Feedback.Visibility = Visibility.Collapsed;
-        LoginFeedback.Visibility = Visibility.Collapsed;
         RefreshLogin();
         RefreshBackups();
         Scroll.ScrollToTop();
@@ -37,23 +49,83 @@ public partial class ResetSettings : UserControl
     private void RefreshLogin()
     {
         LoginEmail.Clear();
-        LoginPassword.Clear();
-        LoginRepeat.Clear();
-        try { loginEnabled = login.Enabled; }
+        ClearPasswords();
+        AdminList.ItemsSource = null;
+        AdminPanel.Visibility = LoginForm.Visibility = LoginFeedback.Visibility = SignInHint.Visibility = Visibility.Collapsed;
+        try
+        {
+            if (!login.Enabled)
+            {
+                LoginStatus.Text = "Direktzugang ohne Passwort aktiv";
+                ShowForm(LoginAction.Enable);
+                return;
+            }
+
+            LoginStatus.Text = "Anmeldung mit Passwort aktiv";
+            if (!string.IsNullOrEmpty(signedInEmail))
+            {
+                var admins = login.AdminEmails().Select(email => new AdminProfile(email,
+                    string.Equals(email, signedInEmail, StringComparison.OrdinalIgnoreCase))).ToArray();
+                if (admins.Any(item => item.IsCurrent))
+                {
+                    AdminList.ItemsSource = admins;
+                    AdminPanel.Visibility = AdminActions.Visibility = Visibility.Visible;
+                    DisableLogin.Visibility = admins.Length == 1 ? Visibility.Visible : Visibility.Collapsed;
+                    MultipleHint.Visibility = admins.Length > 1 ? Visibility.Visible : Visibility.Collapsed;
+                    return;
+                }
+            }
+
+            SignInHint.Text = "Melde dich ab und dann mit deinem Administratorkonto an, um die Zugänge zu verwalten.";
+            SignInHint.Visibility = Visibility.Visible;
+        }
         catch (Exception)
         {
-            LoginStatus.Text = "Die lokale Anmeldung konnte nicht gelesen werden.";
-            LoginForm.Visibility = Visibility.Collapsed;
-            return;
+            LoginStatus.Text = "Die Anmeldeeinstellungen konnten nicht geladen werden.";
+            SignInHint.Text = "Prüfe die lokale Datenbank und öffne die Einstellungen erneut.";
+            SignInHint.Visibility = Visibility.Visible;
         }
+    }
 
+    private void StartAdd(object sender, RoutedEventArgs e) => ShowForm(LoginAction.Add);
+    private void StartDisable(object sender, RoutedEventArgs e) => ShowForm(LoginAction.Disable);
+    private void StartRemove(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: AdminProfile { IsCurrent: false } target })
+            ShowForm(LoginAction.Remove, target.Email);
+    }
+
+    private void CancelChange(object sender, RoutedEventArgs e) => RefreshLogin();
+
+    private void ShowForm(LoginAction next, string? target = null)
+    {
+        action = next;
+        removeEmail = target;
+        LoginEmail.Clear();
+        ClearPasswords();
+        LoginFeedback.Visibility = AdminActions.Visibility = Visibility.Collapsed;
         LoginForm.Visibility = Visibility.Visible;
-        LoginStatus.Text = loginEnabled ? "Anmeldung mit Passwort aktiv" : "Direktzugang ohne Passwort aktiv";
-        EmailField.Visibility = RepeatField.Visibility = loginEnabled ? Visibility.Collapsed : Visibility.Visible;
-        ChangeLogin.Style = (Style)FindResource(loginEnabled ? "ActionButton" : "GoldButton");
-        SecretLabel.Content = loginEnabled ? "_Aktuelles Passwort" : "_Passwort (mindestens 12 Zeichen)";
-        ChangeLogin.Content = loginEnabled ? "Anmeldung deaktivieren" : "Anmeldung aktivieren";
+        bool first = action == LoginAction.Enable;
+        bool creating = first || action == LoginAction.Add;
+        EmailField.Visibility = RepeatField.Visibility = creating ? Visibility.Visible : Visibility.Collapsed;
+        ActionHint.Visibility = CancelLogin.Visibility = first ? Visibility.Collapsed : Visibility.Visible;
+        ConfirmationField.Visibility = action == LoginAction.Add ? Visibility.Visible : Visibility.Collapsed;
+        SecretLabel.Content = creating ? "_Passwort (min. 12 Zeichen)" : "Dein _aktuelles Passwort";
+        ChangeLogin.Style = (Style)FindResource(creating ? "GoldButton" : "ActionButton");
+        (ChangeLogin.Content, ActionHint.Text) = action switch
+        {
+            LoginAction.Add => ("Admin hinzufügen", "Lege die Zugangsdaten für das neue Konto fest und bestätige mit deinem eigenen Passwort."),
+            LoginAction.Remove => ("Admin entfernen", $"„{target}“ verliert den Zugang zum Manager. Alle Inhalte bleiben erhalten."),
+            LoginAction.Disable => ("Anmeldung deaktivieren", "Dein Konto wird entfernt. Der Manager lässt sich danach ohne Passwort öffnen."),
+            _ => ("Anmeldung aktivieren", "")
+        };
         ArrangeForms();
+        if (!first)
+        {
+            if (creating) LoginEmail.Focus();
+            else LoginPassword.Focus();
+            ChangeLogin.BringIntoView();
+        }
     }
 
     private void UpdateLogin(object sender, RoutedEventArgs e)
@@ -61,17 +133,33 @@ public partial class ResetSettings : UserControl
         string message;
         try
         {
-            if (loginEnabled)
+            if (action is LoginAction.Enable or LoginAction.Add && LoginPassword.Password != LoginRepeat.Password)
+                throw new ArgumentException("Die Passwörter stimmen nicht überein.");
+            if (action != LoginAction.Enable && string.IsNullOrEmpty(signedInEmail))
+                throw new UnauthorizedAccessException();
+
+            switch (action)
             {
-                login.Disable(LoginPassword.Password);
-                message = "Das Dashboard ist wieder ohne Zugangsdaten erreichbar.";
-            }
-            else
-            {
-                if (LoginPassword.Password != LoginRepeat.Password)
-                    throw new ArgumentException("Die Passwörter stimmen nicht überein.");
-                login.Enable(LoginEmail.Text, LoginPassword.Password);
-                message = "Nach dem Abmelden brauchst du deine E-Mail-Adresse und dein Passwort.";
+                case LoginAction.Enable:
+                    login.Enable(LoginEmail.Text, LoginPassword.Password);
+                    requireNewSession = true;
+                    signedInEmail = null;
+                    message = "Das erste Administratorkonto ist eingerichtet.";
+                    break;
+                case LoginAction.Add:
+                    login.AddAdmin(signedInEmail!, ConfirmPassword.Password, LoginEmail.Text, LoginPassword.Password);
+                    message = "Das neue Administratorkonto ist eingerichtet.";
+                    break;
+                case LoginAction.Remove:
+                    login.RemoveAdmin(signedInEmail!, LoginPassword.Password, removeEmail!);
+                    message = "Das Administratorkonto wurde entfernt.";
+                    break;
+                default:
+                    login.Disable(LoginPassword.Password, signedInEmail);
+                    requireNewSession = true;
+                    signedInEmail = null;
+                    message = "Das Dashboard ist wieder ohne Zugangsdaten erreichbar.";
+                    break;
             }
             RefreshLogin();
         }
@@ -81,17 +169,13 @@ public partial class ResetSettings : UserControl
         }
         catch (UnauthorizedAccessException)
         {
-            message = "Prüfe dein Passwort und die Zugriffsrechte für dein Windows-Benutzerprofil.";
+            message = "Prüfe dein aktuelles Passwort oder melde dich erneut an.";
         }
         catch (Exception)
         {
-            message = "Die Anmeldung konnte nicht geändert werden. Öffne die Einstellungen erneut.";
+            message = "Die Anmeldung konnte nicht geändert werden. Prüfe die lokale Datenbank.";
         }
-        finally
-        {
-            LoginPassword.Clear();
-            LoginRepeat.Clear();
-        }
+        finally { ClearPasswords(); }
         LoginFeedback.Text = message;
         LoginFeedback.Visibility = Visibility.Visible;
         LoginFeedback.BringIntoView();
@@ -169,7 +253,7 @@ public partial class ResetSettings : UserControl
         Place(History, 3);
         Place(Reset, 6);
 
-        bool beside = !loginEnabled && (stacked ? ActualWidth >= 520 : ActualWidth >= 890);
+        bool beside = RepeatField.Visibility == Visibility.Visible && (stacked ? ActualWidth >= 520 : ActualWidth >= 890);
         RepeatColumn.Width = new GridLength(beside ? 1 : 0, GridUnitType.Star);
         Grid.SetRow(RepeatField, beside ? 0 : 1);
         Grid.SetColumn(RepeatField, beside ? 1 : 0);

@@ -2,23 +2,31 @@ using System;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text.Json;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using Glanzwerkstatt.Manager;
+using MySqlConnector;
 
 internal static class Program
 {
     [STAThread]
     static void Main()
     {
+        using var guard = new Mutex(true, @"Local\Glanzwerkstatt.Manager.Checks", out bool acquired);
+        if (!acquired) throw new InvalidOperationException("Die MySQL-Tests laufen bereits.");
         var temp = Directory.CreateTempSubdirectory("Glanzwerkstatt-Test-");
+        var database = new ManagerDatabase(temp.FullName);
+        ResetTestDatabase(database);
         try
         {
             var app = new App();
             app.InitializeComponent();
+            SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
             var window = new MainWindow(temp.FullName);
             Click(window.SignIn);
             var view = (Dashboard)window.Content;
@@ -32,10 +40,12 @@ internal static class Program
             CheckLogin(window, temp.FullName);
             window.Close();
             CheckUpgrade(temp.FullName);
+            CheckMigration(database, temp.FullName);
             Console.WriteLine("Alle lokalen Prüfungen erfolgreich.");
         }
         finally
         {
+            ResetTestDatabase(database);
             foreach (var name in new[] { "Website", "Vorschau", "Dokumente", "Alt" })
             {
                 var folder = new DirectoryInfo(Path.Combine(temp.FullName, name));
@@ -46,6 +56,53 @@ internal static class Program
             foreach (var file in temp.GetFiles()) file.Delete();
             temp.Delete();
         }
+    }
+
+    private static void ResetTestDatabase(ManagerDatabase database)
+    {
+        using var connection = database.Connect();
+        using var identity = new MySqlCommand("SELECT CONCAT(DATABASE(), '/', CURRENT_USER())", connection);
+        Check(identity.ExecuteScalar() as string == ManagerDatabase.TestSchema + "/gw_test@127.0.0.1",
+            "Tests nur in der separaten Testdatenbank ausführen");
+        using var reset = new MySqlCommand(
+            "DELETE FROM documents; DELETE FROM admins; UPDATE manager_state SET direct_access=1, migrated=0 WHERE id=1",
+            connection);
+        reset.ExecuteNonQuery();
+    }
+
+    private static void Expect<T>(Action action, string message) where T : Exception
+    {
+        try { action(); }
+        catch (T) { return; }
+        throw new InvalidOperationException(message);
+    }
+
+    private static void CheckMigration(ManagerDatabase database, string directory)
+    {
+        ResetTestDatabase(database);
+        string password = Guid.NewGuid().ToString();
+        const string email = "alt@example.org";
+        var salt = RandomNumberGenerator.GetBytes(16);
+        var hash = Rfc2898DeriveBytes.Pbkdf2(password, salt, 600_000, HashAlgorithmName.SHA256, 32);
+        string path = Path.Combine(directory, "Anmeldung.json");
+        File.WriteAllText(path, JsonSerializer.Serialize(new { Email = email, Salt = salt, Hash = hash }));
+        var folder = Directory.CreateDirectory(Path.Combine(directory, "Dokumente"));
+        string pdf = Path.Combine(folder.FullName, "Beleg.pdf");
+        File.WriteAllText(pdf, "unvollständig");
+        var login = new LocalLogin(directory);
+        Expect<MigrationException>(() => _ = login.Enabled, "Fehlerhafte Altdaten abweisen");
+        using (var connection = database.Connect())
+        using (var check = new MySqlCommand(
+            "SELECT (SELECT COUNT(*) FROM admins) + (SELECT COUNT(*) FROM documents) + migrated FROM manager_state",
+            connection))
+            Check(Convert.ToInt32(check.ExecuteScalar()) == 0, "Fehlerhafte Übernahme vollständig zurückrollen");
+        File.WriteAllText(pdf, "%PDF-1.4\n%%EOF");
+        Check(login.Enabled && login.Verify(email, password), "Bestehende Anmeldung übernehmen");
+        var store = new DocumentStore(folder.FullName);
+        var file = store.Files().Single();
+        Check(File.ReadAllBytes(store.OpenPath(file)).SequenceEqual(File.ReadAllBytes(pdf)), "Altes PDF übernehmen");
+        store.Delete(file);
+        Check(store.Files().Length == 0 && File.Exists(pdf) && File.Exists(path), "Originale nur einmal übernehmen");
     }
 
     private static void CheckNavigation(Dashboard view)
@@ -85,7 +142,17 @@ internal static class Program
         string password = Guid.NewGuid().ToString();
         Check(!login.Enabled, "Direktzugang beim ersten Start");
         login.Enable(email, password);
-        Check(!File.ReadAllText(Path.Combine(directory, "Anmeldung.json")).Contains(password), "Kein Klartextpasswort");
+        Check(!File.Exists(Path.Combine(directory, "Anmeldung.json")) && new LocalLogin(directory).Enabled,
+            "Anmeldung in MySQL");
+        const string other = "zweiter@example.org";
+        string secret = Guid.NewGuid().ToString();
+        Expect<UnauthorizedAccessException>(() => login.AddAdmin(email, "falsch", other, secret), "Admin bestätigen");
+        login.AddAdmin(email, password, other, secret);
+        Expect<InvalidOperationException>(() => login.AddAdmin(email, password, other.ToUpperInvariant(), secret),
+            "Doppelte E-Mail verhindern");
+        Expect<InvalidOperationException>(() => login.RemoveAdmin(email, password, email), "Eigenes Konto schützen");
+        Expect<InvalidOperationException>(() => login.Disable(password), "Keine Deaktivierung mit zwei Konten");
+        Check(login.Verify(other.ToUpperInvariant(), secret) && !login.Verify(other, password), "Zweiter Admin");
         window.Email.Text = email;
         window.Password.Password = "falsch";
         Click(window.SignIn);
@@ -93,7 +160,12 @@ internal static class Program
         window.Password.Password = password;
         Click(window.SignIn);
         Check(window.Content is Dashboard, "Anmeldung mit Kennwort");
-        Click(((Dashboard)window.Content).SignOut);
+        var dashboard = (Dashboard)window.Content;
+        dashboard.Settings.IsChecked = true;
+        Check(dashboard.ResetPage.AdminList.Items.Count == 2, "Beide Konten in den Einstellungen");
+        Click(dashboard.SignOut);
+        login.RemoveAdmin(email, password, other);
+        Check(!login.Verify(other, secret), "Entferntes Konto gesperrt");
         try { login.Disable("falsch"); throw new InvalidOperationException("Passwortprüfung fehlt."); }
         catch (UnauthorizedAccessException) { }
         login.Disable(password);
@@ -112,6 +184,16 @@ internal static class Program
         Check(first.Name != second.Name, "Gleichnamige Dokumente");
         var scan = store.SaveScan(File.ReadAllBytes(file));
         var renamed = store.Rename(first, "Rechnung");
+        Expect<IOException>(() => store.Delete(first), "Kein Löschen veralteter Einträge");
+        var reopened = new DocumentStore(Path.Combine(directory, "Dokumente"));
+        string preview = reopened.OpenPath(reopened.Files().Single(f => f.Id == renamed.Id));
+        Check(File.ReadAllBytes(preview).SequenceEqual(File.ReadAllBytes(file)), "Bild vollständig in MySQL");
+        var export = new DirectoryInfo(reopened.Folder());
+        Check(export.GetFiles().Length == 3 && File.ReadAllBytes(Path.Combine(export.FullName, renamed.Name))
+            .SequenceEqual(File.ReadAllBytes(file)), "Export der vollständigen Ablage");
+        foreach (var copy in export.GetFiles()) copy.Delete();
+        export.Delete();
+        export.Parent!.Delete();
         view.Files.IsChecked = true;
         view.DocumentPage.DocumentSearch.Text = "Rechnung";
         Check(view.DocumentPage.DocumentList.Items.Count == 1, "Dokument suchen");
@@ -119,7 +201,9 @@ internal static class Program
         Check(view.DocumentPage.DocumentList.Items.Count == 3 && view.DocumentPage.ScanPage.Visibility == Visibility.Visible,
               "Scanansicht mit importierten Dateien");
         store.Delete(renamed);
+        Check(!File.Exists(preview), "Temporäre Kopie entfernt");
         Check(File.Exists(file) && store.Files().Length == 2 && File.Exists(store.OpenPath(scan)), "Original bleibt erhalten");
+        store.ReleasePreviews();
     }
 
     private static void CheckUpgrade(string directory)
@@ -275,7 +359,22 @@ internal static class Program
         Check(restored.Reload()[Area.Pages][0].Title == "Ungespeicherte Änderung", "Fehlgeschlagene Wiederherstellung");
     }
 
-    private static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    private static void Click(Button button)
+    {
+        void WaitForLogin()
+        {
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            while (button.Name == "SignIn" && !button.IsEnabled)
+            {
+                Check(timer.Elapsed.TotalSeconds < 30, "Zeitüberschreitung bei der Anmeldung");
+                Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                Thread.Sleep(5);
+            }
+        }
+        WaitForLogin();
+        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        WaitForLogin();
+    }
     private static void Check(bool success, string action)
     {
         if (!success) throw new InvalidOperationException(action);

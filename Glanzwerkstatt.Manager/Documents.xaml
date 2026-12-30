@@ -77,10 +77,10 @@
                 <Button DockPanel.Dock="Right" Content="&#xE72C;" Style="{StaticResource IconButton}" Click="RefreshList"
                         ToolTip="Ablage aktualisieren" Margin="6,0,0,0" />
                 <Button x:Name="OpenFolder" DockPanel.Dock="Right" Click="ShowFolder" Style="{StaticResource ActionButton}"
-                        AutomationProperties.Name="Ordner öffnen" ToolTip="Ordner öffnen">
+                        AutomationProperties.Name="Ablage exportieren" ToolTip="Lokale Kopien exportieren und Ordner öffnen">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE8B7;" Style="{StaticResource Symbol}" />
-                        <TextBlock x:Name="FolderLabel" Text="Ordner öffnen" Margin="9,0,0,0" />
+                        <TextBlock x:Name="FolderLabel" Text="Ablage exportieren" Margin="9,0,0,0" />
                     </StackPanel>
                 </Button>
                 <TextBlock x:Name="Title" Text="Ablage" Style="{StaticResource PageTitle}" VerticalAlignment="Center" />
@@ -88,7 +88,7 @@
             <DockPanel Grid.Row="1" Margin="0,8,0,0">
                 <TextBlock Text="&#xE72E;" Style="{StaticResource Symbol}" Foreground="{StaticResource Secondary}"
                            FontSize="13" VerticalAlignment="Top" Margin="0,4,8,0" />
-                <TextBlock Text="Nur in deinem Windows-Profil gespeichert" Style="{StaticResource Hint}" />
+                <TextBlock Text="Deine Dokumente liegen in der lokalen MySQL-Datenbank." Style="{StaticResource Hint}" />
             </DockPanel>
             <Border Grid.Row="2" Background="{StaticResource RuleBrush}" Height="1" Margin="0,24,0,0" />
 
@@ -162,7 +162,7 @@
                                                 Click="BeginRename" ToolTip="Umbenennen"
                                                 AutomationProperties.Name="{Binding Name, StringFormat='{}{0} umbenennen'}" />
                                         <Button Style="{StaticResource ActionButton}" Background="Transparent" HorizontalAlignment="Stretch"
-                                                HorizontalContentAlignment="Stretch" Padding="4,8" Click="OpenDocument" ToolTip="Öffnen"
+                                                HorizontalContentAlignment="Stretch" Padding="4,8" Click="OpenDocument" ToolTip="Temporäre Kopie öffnen"
                                                 AutomationProperties.Name="{Binding Name, StringFormat='{}{0} öffnen'}">
                                             <DockPanel>
                                                 <Grid VerticalAlignment="Center" Margin="0,0,15,0" Width="26">
@@ -185,10 +185,6 @@
                                 </Border>
                                 <DataTemplate.Triggers>
                                     <DataTrigger Binding="{Binding Extension}" Value=".pdf">
-                                        <Setter TargetName="PageIcon" Property="Visibility" Value="Visible" />
-                                        <Setter TargetName="ImageIcon" Property="Visibility" Value="Collapsed" />
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Extension}" Value=".PDF">
                                         <Setter TargetName="PageIcon" Property="Visibility" Value="Visible" />
                                         <Setter TargetName="ImageIcon" Property="Visibility" Value="Collapsed" />
                                     </DataTrigger>

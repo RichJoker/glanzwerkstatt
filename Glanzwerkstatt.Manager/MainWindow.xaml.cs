@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -20,19 +21,31 @@ public partial class MainWindow : Window
         login = new LocalLogin(directory);
         System.Globalization.CultureInfo.CurrentUICulture = System.Globalization.CultureInfo.GetCultureInfo("de-DE");
         InitializeComponent();
-        RefreshLogin();
+        _ = RefreshLogin();
     }
 
-    private void RefreshLogin()
+    private async Task<bool?> RefreshLogin()
     {
+        SignIn.IsEnabled = false;
+        LoginHint.Text = "Die lokale Anmeldung wird vorbereitet …";
         LoginError.Visibility = Visibility.Collapsed;
         bool enabled;
-        try { enabled = login.Enabled; }
-        catch (Exception) { enabled = true; }
+        try { enabled = await Task.Run(() => login.Enabled); }
+        catch (Exception ex)
+        {
+            LoginHint.Text = "Die lokale Anmeldung ist gerade nicht verfügbar.";
+            LoginError.Text = ex is MigrationException ? ex.Message :
+                "Prüfe die lokale MySQL-Einrichtung und ob Port 33307 belegt ist. Klicke dann erneut auf „Anmelden“.";
+            LoginError.Visibility = Visibility.Visible;
+            AutomationProperties.SetHelpText(SignIn, LoginError.Text);
+            return null;
+        }
+        finally { SignIn.IsEnabled = true; }
         LoginHint.Text = enabled
             ? "Verwende deine lokalen Zugangsdaten für diese App."
-            : "Du kannst beide Felder leer lassen.";
+            : "Lass beide Felder leer. Dein erstes Admin-Konto legst du unter „Einstellungen“ an.";
         AutomationProperties.SetHelpText(SignIn, LoginHint.Text);
+        return enabled;
     }
 
     private void LayoutLogin(object sender, SizeChangedEventArgs e)
@@ -55,29 +68,37 @@ public partial class MainWindow : Window
         LoginHint.Margin = new Thickness(0, 8, 0, compact ? 20 : 32);
     }
 
-    private void OpenDashboard(object sender, RoutedEventArgs e)
+    private async void OpenDashboard(object sender, RoutedEventArgs e)
     {
-        RefreshLogin();
+        if (!SignIn.IsEnabled) return;
+        string? signedInEmail = null;
+        string email = Email.Text.Trim(), password = Password.Password;
+        Password.Clear();
+        Email.IsEnabled = Password.IsEnabled = false;
         try
         {
-            if (login.Enabled && !login.Verify(Email.Text, Password.Password))
+            if (await RefreshLogin() is not bool enabled) return;
+            SignIn.IsEnabled = false;
+            if (enabled && !await Task.Run(() => login.Verify(email, password)))
             {
                 LoginError.Text = "E-Mail-Adresse oder Passwort ist falsch.";
                 LoginError.Visibility = Visibility.Visible;
+                Password.IsEnabled = true;
                 Password.Focus();
                 return;
             }
+            if (enabled) signedInEmail = email;
         }
         catch (Exception)
         {
-            LoginError.Text = "Die lokale Anmeldung konnte nicht gelesen werden. Bitte prüfe die Datei „Anmeldung.json“ im Windows-Benutzerprofil.";
+            LoginError.Text = "Die lokale MySQL-Datenbank ist nicht erreichbar. Bitte versuche es erneut.";
             LoginError.Visibility = Visibility.Visible;
             return;
         }
-        finally { Password.Clear(); }
+        finally { SignIn.IsEnabled = Email.IsEnabled = Password.IsEnabled = true; }
 
         Email.Clear();
-        var dashboard = new Dashboard();
+        var dashboard = new Dashboard(signedInEmail);
         if (directory != Draft.DefaultFolder && !dashboard.Editor.LoadDraft(directory)) return;
         dashboard.SignOut.Click += ReturnToLogin;
         ShowView(dashboard, dashboard.Overview);
@@ -86,7 +107,7 @@ public partial class MainWindow : Window
     private void ReturnToLogin(object sender, RoutedEventArgs e)
     {
         if (Content is not Dashboard dashboard || !dashboard.Editor.ConfirmLeave()) return;
-        RefreshLogin();
+        _ = RefreshLogin();
         ShowView(Login, Email);
     }
 
