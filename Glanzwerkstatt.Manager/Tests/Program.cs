@@ -24,6 +24,7 @@ internal static class Program
             var view = (Dashboard)window.Content;
             var editor = view.Editor;
             Check(editor.LoadDraft(temp.FullName), "Entwurf öffnen");
+            CheckNavigation(view);
             CheckEditor(view, editor, temp.FullName);
             CheckDocuments(view, temp.FullName);
             Click(view.SignOut);
@@ -45,6 +46,36 @@ internal static class Program
             foreach (var file in temp.GetFiles()) file.Delete();
             temp.Delete();
         }
+    }
+
+    private static void CheckNavigation(Dashboard view)
+    {
+        void SizeTo(int width, int height)
+        {
+            view.Measure(new Size(width, height));
+            view.Arrange(new Rect(0, 0, width, height));
+            view.UpdateLayout();
+        }
+        SizeTo(390, 790);
+        Check(view.CompactBar.Visibility == Visibility.Visible && view.Sidebar.Visibility == Visibility.Collapsed,
+            "Kompakte Navigation");
+        Click(view.ShowMenu);
+        Check(view.Sidebar.Visibility == Visibility.Visible && !view.Workspace.IsEnabled, "Menü geöffnet");
+        Click(view.HideMenu);
+        Check(view.Workspace.IsEnabled && view.Sidebar.Visibility == Visibility.Collapsed, "Menü geschlossen");
+        SizeTo(1144, 711);
+        Check(view.Sidebar.Visibility == Visibility.Visible && view.CompactBar.Visibility == Visibility.Collapsed,
+            "Seitennavigation");
+        view.Gallery.IsChecked = true;
+        view.Home.IsChecked = true;
+        Check(view.Filmstrip.Items.Count == 3, "Bilder auf dem Dashboard");
+        Click(view.Metrics.Children.OfType<Button>().Single(b => (string)b.Tag == "Video"));
+        Check(view.Gallery.IsChecked == true && view.Editor.Entries.SelectedItem is ContentEntry { IsVideo: true },
+            "Video direkt bearbeiten");
+        view.Home.IsChecked = true;
+        Click(view.EditHome);
+        Check(view.Pages.IsChecked == true && view.Editor.Entries.SelectedItem is ContentEntry { Key: "p0" } &&
+            !view.Editor.IsDirty, "Startseite direkt bearbeiten");
     }
 
     private static void CheckLogin(MainWindow window, string directory)

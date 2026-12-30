@@ -18,7 +18,10 @@ Dateien im Windows-Profil bleiben über den Explorer zugänglich.
 
 ![Dashboard mit Website-Übersicht, letzten Änderungen und Speicherplatz](docs/Dashboard.png)
 
-Die Anzahl der sichtbaren Pakete, Fotos und Videos folgt dem lokalen Entwurf.
+Mit **Seite bearbeiten** öffnest du den Einstieg der Startseite. Ein Klick
+auf ein Foto führt direkt zum passenden Galerieeintrag. Auch die Zahlen für
+Seiten, Pakete, Bilder und Videos öffnen den jeweiligen Editor. Die Anzahl
+der sichtbaren Pakete, Fotos und Videos folgt dem lokalen Entwurf.
 Darunter siehst du die letzten drei Speichervorgänge einschließlich
 Zurücksetzen und Wiederherstellen. Der Speicherplatz bezieht sich auf
 das lokale Laufwerk, auf dem dein Entwurf liegt.
@@ -26,7 +29,8 @@ das lokale Laufwerk, auf dem dein Entwurf liegt.
 ## Die Website auf diesem PC öffnen
 
 1. Öffne einen Bereich, z. B. **Seiten & Inhalte**, und bearbeite einen Eintrag.
-2. Klicke links unten auf **Website öffnen**. Der Standardbrowser zeigt die
+2. Klicke links unten auf **Website öffnen**. In schmalen Fenstern findest du
+   die Funktion oben rechts über den Globus. Der Standardbrowser zeigt die
    Startseite oder bei Galerieinhalten die Galerie. Offene Änderungen siehst
    du als separate Vorschau im Ordner `Vorschau`.
 3. Mit **Speichern** oder **Strg+S** übernimmst du alle Bereiche in den
@@ -45,8 +49,10 @@ Die Karte und externe Links brauchen beim Aufruf Internetzugang.
 
 ![Texteditor mit Vorschau, Suche und Eingabefeldern](docs/Editor.png)
 
-Wähle links einen Bereich. Über die Suche findest du bestehende Einträge.
-In schmalen Fenstern öffnet das Listensymbol die Auswahl. Das Plus fügt
+Wähle links einen Bereich. In schmalen Fenstern öffnest du die Navigation
+über das Menü oben links. Mit **Esc** kannst du es wieder schließen.
+Über die Suche findest du bestehende Einträge. In schmalen Fenstern
+führt der Pfeil nach links zurück zur Auswahl. Das Plus fügt
 einen Eintrag hinzu. Über die Pfeile verschiebst du ihn bei leerer Suche.
 Das Symbol mit dem diagonalen Pfeil öffnet eine größere Vorschau.
 
@@ -70,6 +76,8 @@ Das Symbol mit dem diagonalen Pfeil öffnet eine größere Vorschau.
   Schalte **Aktiv** ein und wähle „Alle Seiten“, „Startseite“ oder „Galerie“.
   Start- und Enddatum zählen jeweils mit. Zum wiederholten Testen eines
   Pop-ups im Browser wähle „Bei jedem Seitenaufruf“.
+
+![Galerie mit ausgewähltem Foto und den zugehörigen Eingabefeldern](docs/Galerie.png)
 
 **Speichern** oder **Strg+S** sichert alle Bereiche gemeinsam. Die App
 lädt beim nächsten Start den Entwurf aus
@@ -97,7 +105,7 @@ Factory Reset getrennt.
 
 ## Website-Stand wiederherstellen
 
-Unter **Einstellungen → Factory Reset** setzt du nach Bestätigung alle fünf
+Unter **Einstellungen → Entwurf zurücksetzen** setzt du nach Bestätigung alle fünf
 Bereiche auf den mitgelieferten Stand der lokalen Website vom 30.12.2026
 zurück. Die App stellt Texte, Pakete, Preise, Galerie und Reihenfolge wieder
 her. Banner und Pop-ups sind anschließend leer, auch die Beispiele entfallen.

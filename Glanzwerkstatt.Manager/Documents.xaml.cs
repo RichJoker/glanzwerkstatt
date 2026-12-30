@@ -23,12 +23,13 @@ public partial class Documents : UserControl
     {
         store = new DocumentStore(Path.Combine(folder, "Dokumente"));
         Title.Text = scan ? "Scannen" : "Ablage";
+        Prompt.Text = scan ? "Eine Seite scannen" : "Deine Ablage ist noch leer";
         Instruction.Text = scan
-            ? "Lege eine Seite ein und wähle deinen Scanner im Windows-Dialog aus. Der Scan wird als JPEG abgelegt. Du kannst auch PDFs und Bilder importieren."
-            : "Kopien von PDF-, JPEG- und PNG-Dateien bleiben lokal in deinem Windows-Benutzerprofil.";
+            ? "Lege ein Blatt ein und wähle deinen Scanner im Windows-Dialog aus. Die App speichert die Seite als JPEG."
+            : "Importiere Rechnungen und Belege als PDF, JPEG oder PNG. Hier findest du auch deine Scans.";
         ScanPage.Visibility = scan ? Visibility.Visible : Visibility.Collapsed;
-        ImportFiles.Background = scan ? OpenFolder.Background : ScanPage.Background;
-        ImportFiles.Foreground = scan ? OpenFolder.Foreground : ScanPage.Foreground;
+        ImportFiles.Style = (Style)FindResource(scan ? "ActionButton" : "GoldButton");
+        Illustration.ContentTemplate = (DataTemplate)FindResource(scan ? "ScannerIllustration" : "FolderIllustration");
         DocumentSearch.Clear();
         Reload();
         Scroll.ScrollToTop();
@@ -46,6 +47,7 @@ public partial class Documents : UserControl
         }
         Report(message);
         Filter();
+        ArrangeTools();
     }
 
     private void Report(string message)
@@ -60,13 +62,12 @@ public partial class Documents : UserControl
     private void Filter()
     {
         string search = DocumentSearch.Text.Trim();
+        SearchHint.Visibility = DocumentSearch.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         var matches = files.Where(f => f.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase)).ToArray();
         DocumentList.ItemsSource = matches;
         Count.Text = search.Length > 0 ? $"{matches.Length} von {files.Length} gefunden"
             : files.Length switch { 0 => "Dokumente", 1 => "1 Dokument", _ => $"{files.Length} Dokumente" };
         Empty.Visibility = matches.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-        Empty.Text = files.Length == 0 ? "Deine Ablage ist noch leer. Importierte Dateien und Scans erscheinen hier."
-                                      : "Zu diesem Namen wurde keine Datei gefunden.";
     }
 
     private async void Import(object sender, RoutedEventArgs e)
@@ -201,7 +202,30 @@ public partial class Documents : UserControl
     private void ResizePage(object sender, SizeChangedEventArgs e)
     {
         bool compact = ActualWidth < 590;
-        Page.Margin = compact ? new Thickness(16, 16, 20, 26) : new Thickness(40, 26, 40, 36);
-        Title.FontSize = compact ? 34 : 45;
+        Page.Margin = new Thickness(compact ? 18 : 36);
+        Title.FontSize = compact ? 24 : 28;
+        FolderLabel.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
+        OpenFolder.Padding = compact ? new Thickness(0) : new Thickness(16, 8, 16, 8);
+        ArrangeTools();
+    }
+
+    private void ArrangeTools()
+    {
+        bool empty = files.Length == 0;
+        bool scan = ScanPage.Visibility == Visibility.Visible;
+        bool toolbar = !empty && !scan && ActualWidth >= 450;
+        Search.Visibility = Library.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
+        Body.VerticalAlignment = empty ? VerticalAlignment.Center : VerticalAlignment.Top;
+        Intro.Visibility = scan || empty ? Visibility.Visible : Visibility.Collapsed;
+        Artwork.Height = !empty ? 78 : ActualHeight < 600 ? 90 : 140;
+        Grid.SetRow(Actions, toolbar ? 3 : 1);
+        Grid.SetColumn(Actions, toolbar ? 1 : 0);
+        Grid.SetColumnSpan(Actions, toolbar ? 1 : 2);
+        Grid.SetColumnSpan(Search, toolbar ? 1 : 2);
+        Actions.Margin = new Thickness(toolbar ? 14 : 0, 20, 0, 0);
+        Actions.HorizontalAlignment = scan || empty ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+        var padding = ActualWidth < 380 ? new Thickness(9,8,9,8) : new Thickness(16,8,16,8);
+        ScanPage.Padding = ImportFiles.Padding = padding;
+        Feedback.TextAlignment = empty ? TextAlignment.Center : TextAlignment.Left;
     }
 }

@@ -67,7 +67,7 @@ public partial class ContentEditor : UserControl
         VisibleCheck.Content = promo ? "Aktiv" : "Sichtbar";
         PriceFields.Visibility = When(area == Area.Prices);
         Links.Visibility = BodyFields.Visibility = When(!gallery);
-        Campaign.Visibility = When(promo);
+        Campaign.Visibility = TargetPage.Visibility = When(promo);
         PopupFields.Visibility = When(area == Area.Popups);
         showList = false;
         Refresh(selections.GetValueOrDefault(area), clearSearch: true);
@@ -87,7 +87,7 @@ public partial class ContentEditor : UserControl
         Entries.SelectedItem = select != null && rows.Contains(select) ? select : rows.FirstOrDefault();
         Total.Text = query.Length == 0 ? (rows.Count == 1 ? "1 Eintrag" : $"{rows.Count} Einträge")
             : $"{rows.Count} von {Items.Count} Einträgen";
-        EmptyMessage.Text = Items.Count == 0 ? "Über + kannst du einen Eintrag anlegen." : "Keine Treffer. Ändere den Suchbegriff.";
+        EmptyMessage.Text = Items.Count == 0 ? "Noch keine Einträge." : "Keine Treffer. Ändere den Suchbegriff.";
         refreshing = false;
         SelectItem();
         if (current != null) Entries.ScrollIntoView(current);
@@ -385,31 +385,56 @@ public partial class ContentEditor : UserControl
         Library.Visibility = When(!narrow || showList);
         Workspace.Visibility = When(!showList);
         ShowList.Visibility = When(narrow);
-        ListColumn.Width = new GridLength(showList ? 1 : narrow ? 0 : Math.Clamp(ActualWidth * 0.28, 222, 305),
-                                           showList ? GridUnitType.Star : GridUnitType.Pixel);
+        ListColumn.Width = showList
+            ? new GridLength(1, GridUnitType.Star)
+            : new GridLength(narrow ? 0 : Math.Clamp(ActualWidth * 0.30, 230, 330));
         Grid.SetColumnSpan(Library, showList ? 2 : 1);
-        Library.Padding = narrow ? new Thickness() : new Thickness(0, 0, 14, 0);
+        Library.Padding = new Thickness(0, 0, narrow ? 0 : 16, 0);
         Library.BorderThickness = new Thickness(0, 0, narrow ? 0 : 1, 0);
-        Workspace.Margin = new Thickness(narrow ? 0 : 25, 0, 0, 0);
+        Workspace.Margin = new Thickness(narrow ? 0 : 26, 0, 0, 0);
+        ArrangeForm();
     }
 
     private void ResizeEditor(object sender, SizeChangedEventArgs e)
     {
-        narrow = ActualWidth < 710;
-        CanvasArea.Margin = narrow ? new Thickness(14) : new Thickness(30, 24, 30, 20);
-        SectionName.FontSize = narrow ? 30 : 40;
-        bool splitHeader = ActualWidth < 610;
+        narrow = ActualWidth < 680;
+        CanvasArea.Margin = narrow ? new Thickness(18) : new Thickness(36, 36, 36, 28);
+        Header.Margin = new Thickness(0, 0, 0, narrow ? 14 : 24);
+        SectionName.FontSize = narrow ? 24 : 28;
+        bool splitHeader = ActualWidth < 615;
         Grid.SetRow(SaveRow, splitHeader ? 1 : 0);
         SaveRow.Margin = new Thickness(0, splitHeader ? 8 : 0, 0, 0);
-        Headline.Margin = new Thickness(0, 0, splitHeader ? 0 : 335, 0);
+        Headline.Margin = new Thickness(0, 0, splitHeader ? 0 : 338, 0);
         SetLayout(showList || current == null);
     }
 
-    private void ResizeForm(object sender, SizeChangedEventArgs e)
+    private void ResizeForm(object sender, SizeChangedEventArgs e) => ArrangeForm();
+
+    private void ArrangeForm()
     {
-        bool single = Workspace.ActualWidth < 395;
-        VisibleCheck.Tag = Workspace.ActualWidth < 333 ? "Small" : null;
+        double width = Workspace.ActualWidth;
+        ListCaption.Visibility = When(width >= 435);
+        VisibleCheck.Tag = width < (narrow ? 342 : 300) ? "Small" : null;
+
+        // Portrait photos sit next to their metadata. Give text previews the full width on laptops.
+        bool sideBySide = width >= (area == Area.Gallery ? 540 : 890);
+        double previewWidth = sideBySide ? Math.Round(width * 0.49) : 0;
+        Preview.SetViewport(sideBySide, Workspace.ActualHeight);
+        BodyBox.MinHeight = sideBySide ? 155 : 82;
+        PreviewColumn.Width = new GridLength(previewWidth);
+        Grid.SetColumnSpan(PreviewArea, sideBySide ? 1 : 2);
+        PreviewArea.Margin = new Thickness(0, 0, sideBySide ? 24 : 0, 0);
+        Grid.SetRow(Fields, sideBySide ? 0 : 1);
+        Fields.Margin = new Thickness(0, sideBySide ? -14 : 0, 0, 0);
+
+        double fieldWidth = width - previewWidth - 10;
+        bool pairCategory = fieldWidth >= 470;
+        CategoryWidth.Width = new GridLength(pairCategory ? fieldWidth * 0.38 : 0);
+        Grid.SetRow(Category, pairCategory ? 0 : 1);
+        Grid.SetColumn(Category, pairCategory ? 1 : 0);
+        Category.Margin = new Thickness(pairCategory ? 14 : 0, 0, 0, 0);
+        bool single = fieldWidth < 395;
         Links.Columns = Dates.Columns = single ? 1 : 2;
-        ActionText.Margin = FromPanel.Margin = new Thickness(0, 0, single ? 0 : 12, 0);
+        ActionText.Margin = FromPanel.Margin = new Thickness(0, 0, single ? 0 : 14, 0);
     }
 }

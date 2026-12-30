@@ -50,8 +50,10 @@ public partial class ResetSettings : UserControl
         LoginForm.Visibility = Visibility.Visible;
         LoginStatus.Text = loginEnabled ? "Anmeldung mit Passwort aktiv" : "Direktzugang ohne Passwort aktiv";
         EmailField.Visibility = RepeatField.Visibility = loginEnabled ? Visibility.Collapsed : Visibility.Visible;
+        ChangeLogin.Style = (Style)FindResource(loginEnabled ? "ActionButton" : "GoldButton");
         SecretLabel.Content = loginEnabled ? "_Aktuelles Passwort" : "_Passwort (mindestens 12 Zeichen)";
         ChangeLogin.Content = loginEnabled ? "Anmeldung deaktivieren" : "Anmeldung aktivieren";
+        ArrangeForms();
     }
 
     private void UpdateLogin(object sender, RoutedEventArgs e)
@@ -119,7 +121,7 @@ public partial class ResetSettings : UserControl
 
     private void ChangeDraft(FileInfo? backup)
     {
-        string action = backup == null ? "Factory Reset" : "Sicherung wiederherstellen";
+        string action = backup == null ? "Entwurf zurücksetzen" : "Sicherung wiederherstellen";
         string question = backup == null
             ? "Alle fünf Bereiche auf den Website-Stand vom 30.12.2026 zurücksetzen? Eigene Banner und Pop-ups werden dabei entfernt."
             : $"Den Entwurf durch die Sicherung vom {backup.LastWriteTime:dd.MM.yyyy} um {backup.LastWriteTime:HH:mm:ss} Uhr ersetzen?";
@@ -153,11 +155,31 @@ public partial class ResetSettings : UserControl
     private void ResizePage(object sender, SizeChangedEventArgs e)
     {
         bool compact = ActualWidth < 590;
-        Page.Margin = compact ? new Thickness(16, 16, 20, 26) : new Thickness(40, 26, 40, 36);
-        Title.FontSize = compact ? 34 : 45;
-        LoginForm.Width = Math.Clamp(ActualWidth - Page.Margin.Left - Page.Margin.Right, 0, 440);
-        Shade.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
-        Banner.MinHeight = compact ? 122 : 156;
-        Caption.Margin = compact ? new Thickness(14) : new Thickness(28, 22, 28, 22);
+        Page.Margin = new Thickness(compact ? 18 : 36);
+        Title.FontSize = compact ? 24 : 28;
+        Site.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
+        ArrangeForms();
+    }
+
+    private void ArrangeForms()
+    {
+        bool stacked = ActualWidth < 720;
+        FormColumn.Width = new GridLength(stacked ? 0 : 1.45, GridUnitType.Star);
+        Place(Account, 0);
+        Place(History, 3);
+        Place(Reset, 6);
+
+        bool beside = !loginEnabled && (stacked ? ActualWidth >= 520 : ActualWidth >= 890);
+        RepeatColumn.Width = new GridLength(beside ? 1 : 0, GridUnitType.Star);
+        Grid.SetRow(RepeatField, beside ? 0 : 1);
+        Grid.SetColumn(RepeatField, beside ? 1 : 0);
+        RepeatField.Margin = beside ? new Thickness(14, 0, 0, 0) : new Thickness(0, 14, 0, 0);
+
+        void Place(FrameworkElement element, int row)
+        {
+            Grid.SetRow(element, stacked ? row + 1 : row);
+            Grid.SetColumn(element, stacked ? 0 : 1);
+            element.Margin = stacked ? new Thickness(0, 16, 0, 0) : new Thickness(42, 0, 0, 0);
+        }
     }
 }

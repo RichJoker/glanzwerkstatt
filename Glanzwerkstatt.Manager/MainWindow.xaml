@@ -4,148 +4,105 @@
         Title="Glanzwerkstatt Manager – Lokal" Icon="Assets/Glanzwerkstatt.ico"
         Width="1160" Height="750" MinWidth="400" MinHeight="500"
         WindowStartupLocation="CenterScreen" Language="de-DE"
-        Background="Black" Foreground="{StaticResource Ink}" FontFamily="Segoe UI"
+        Background="{StaticResource CanvasBrush}" Foreground="{StaticResource Ink}" FontFamily="Segoe UI"
         FontSize="15" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
     <Window.Resources>
-        <Geometry x:Key="Envelope">M3,3 H19 Q21,3 21,5 V16 Q21,18 19,18 H3 Q1,18 1,16 V5 Q1,3 3,3 Z M1,4 L11,11 L21,4</Geometry>
-        <Geometry x:Key="Lock">M5,9 V6 A5,5 0 0 1 15,6 V9 M4,9 H16 Q18,9 18,11 V19 Q18,21 16,21 H4 Q2,21 2,19 V11 Q2,9 4,9 Z M10,13 V17</Geometry>
-        <Style x:Key="Input" TargetType="Control">
-            <Setter Property="Foreground" Value="{StaticResource Ink}" />
-            <Setter Property="Background" Value="#111214" />
-            <Setter Property="BorderBrush" Value="#646363" />
-            <Setter Property="Height" Value="54" />
+        <Style x:Key="LoginInput" TargetType="Control" BasedOn="{StaticResource Field}">
+            <Setter Property="MinHeight" Value="51" />
             <Setter Property="FontSize" Value="16" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Control">
-                        <Border x:Name="Frame" Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7">
-                            <Grid x:Name="InputContent" Margin="17,0">
-                                <Path Data="{TemplateBinding Tag}" Stroke="{StaticResource Secondary}"
-                                      StrokeThickness="1.5" StrokeLineJoin="Round"
-                                      HorizontalAlignment="Left" VerticalAlignment="Center" />
-                                <ScrollViewer x:Name="PART_ContentHost" Margin="34,0,0,0"
-                                              VerticalAlignment="Center" Focusable="False"
-                                              HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
-                            </Grid>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Frame" Property="BorderBrush" Value="#85817B" />
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                                <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Gold}" />
-                                <Setter TargetName="Frame" Property="BorderThickness" Value="2" />
-                                <Setter TargetName="InputContent" Property="Margin" Value="16,0" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
+            <Setter Property="Padding" Value="44,10,14,10" />
         </Style>
-        <Style TargetType="Label">
+        <Style x:Key="LoginLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
             <Setter Property="Foreground" Value="{StaticResource Ink}" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Padding" Value="0,0,0,9" />
         </Style>
+        <Style x:Key="LoginIcon" TargetType="Path">
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="Stroke" Value="{StaticResource Secondary}" />
+            <Setter Property="StrokeThickness" Value="1.5" />
+            <Setter Property="StrokeLineJoin" Value="Round" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="15,0,0,0" />
+        </Style>
     </Window.Resources>
 
-    <Grid x:Name="Login" Background="Black">
+    <Grid x:Name="Login" SizeChanged="LayoutLogin" Background="{StaticResource CanvasBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition x:Name="CoverRow" Height="0" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="3*" />
-            <ColumnDefinition Width="7*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition x:Name="CoverColumn" Width="1.21*" />
         </Grid.ColumnDefinitions>
-        <Border Grid.Column="1" RenderOptions.BitmapScalingMode="HighQuality">
-            <Border.Background>
-                <ImageBrush ImageSource="Assets/Finish.jpg" Stretch="UniformToFill" />
-            </Border.Background>
-            <Border.OpacityMask>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#00000000" Offset="0" />
-                    <GradientStop Color="#FF000000" Offset="0.4" />
-                </LinearGradientBrush>
-            </Border.OpacityMask>
-        </Border>
-
-        <ScrollViewer Grid.ColumnSpan="2" Focusable="False" VerticalScrollBarVisibility="Auto"
-                      HorizontalScrollBarVisibility="Disabled">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="1*" MinWidth="24" />
-                    <ColumnDefinition Width="5*" MinWidth="332" MaxWidth="440" />
-                    <ColumnDefinition Width="8*" MinWidth="24" />
-                </Grid.ColumnDefinitions>
-                <Border Grid.ColumnSpan="2" Margin="0,0,-140,0" IsHitTestVisible="False">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                            <GradientStop Color="Black" Offset="0.25" />
-                            <GradientStop Color="#CC000000" Offset="0.68" />
-                            <GradientStop Color="#00000000" Offset="1" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                </Border>
-                <Grid Grid.Column="1" Margin="0,14">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="0.25*" MaxHeight="40" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" MinHeight="18" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" MinHeight="18" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="0.25*" MaxHeight="40" />
-                    </Grid.RowDefinitions>
-                    <ContentPresenter Grid.Row="1" ContentTemplate="{StaticResource Brand}" />
-
-                    <StackPanel Grid.Row="3">
-                        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left">
-                            <TextBlock Text="Willkommen zurück." FontFamily="{StaticResource Display}"
-                                       FontSize="50" FontWeight="SemiBold" TextOptions.TextFormattingMode="Ideal" />
-                        </Viewbox>
-                        <TextBlock Text="Melde dich im Glanzwerkstatt Manager an." TextWrapping="Wrap"
-                                   Foreground="{StaticResource Secondary}" FontSize="16" Margin="0,7,0,34" />
-
-                        <Label x:Name="EmailLabel" Content="_E-Mail-Adresse" Target="{Binding ElementName=Email}" />
-                        <TextBox x:Name="Email" Style="{StaticResource Input}" CaretBrush="{StaticResource Gold}"
-                                 AutomationProperties.LabeledBy="{Binding ElementName=EmailLabel}"
-                                 Tag="{StaticResource Envelope}" />
-                        <Label x:Name="PasswordLabel" Content="_Passwort" Margin="0,20,0,0"
-                               Target="{Binding ElementName=Password}" />
-                        <PasswordBox x:Name="Password" Style="{StaticResource Input}" CaretBrush="{StaticResource Gold}"
-                                     AutomationProperties.LabeledBy="{Binding ElementName=PasswordLabel}"
-                                     Tag="{StaticResource Lock}" />
-                        <TextBlock x:Name="LoginError" TextWrapping="Wrap" Foreground="#FFB5A4" FontSize="14"
-                                   AutomationProperties.LiveSetting="Assertive" Visibility="Collapsed" Margin="0,12,0,0" />
-                        <Button x:Name="SignIn" IsDefault="True" Click="OpenDashboard" Height="54" HorizontalAlignment="Stretch"
-                                Margin="0,30,0,0" AutomationProperties.Name="Anmelden"
-                                AutomationProperties.HelpText="Öffnet das Dashboard ohne Zugangsdaten.">
-                            <Button.Template>
-                                <ControlTemplate TargetType="Button">
-                                    <Border x:Name="Frame" Background="{StaticResource Gold}" CornerRadius="7">
-                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                            <TextBlock Text="Anmelden" FontWeight="SemiBold" FontSize="16" Foreground="#15110A" />
-                                            <Path Stroke="#15110A" StrokeThickness="1.7" StrokeLineJoin="Round"
-                                                  VerticalAlignment="Center" Margin="14,0,0,0" Data="M0,7 H17 M10,0 L17,7 10,14" />
-                                        </StackPanel>
-                                    </Border>
-                                    <ControlTemplate.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter TargetName="Frame" Property="Background" Value="#F8DCAA" />
-                                        </Trigger>
-                                        <Trigger Property="IsPressed" Value="True">
-                                            <Setter TargetName="Frame" Property="Background" Value="#D8AD65" />
-                                        </Trigger>
-                                        <Trigger Property="IsKeyboardFocused" Value="True">
-                                            <Setter TargetName="Frame" Property="BorderThickness" Value="2" />
-                                            <Setter TargetName="Frame" Property="BorderBrush" Value="White" />
-                                        </Trigger>
-                                    </ControlTemplate.Triggers>
-                                </ControlTemplate>
-                            </Button.Template>
-                        </Button>
-                    </StackPanel>
-                    <TextBlock x:Name="LoginHint" Grid.Row="5" FontSize="13"
-                               Foreground="#A29F99" TextWrapping="Wrap" />
-                </Grid>
+        <Grid x:Name="Cover" Grid.Row="1" Grid.Column="1" Margin="0,18,18,18" RenderOptions.BitmapScalingMode="HighQuality">
+            <Border CornerRadius="19">
+                <Border.Background>
+                    <ImageBrush ImageSource="Assets/Finish.jpg" Stretch="UniformToFill"
+                                Viewbox="0.28,0,0.72,1" AlignmentX="Center" />
+                </Border.Background>
+            </Border>
+            <Border CornerRadius="19" BorderThickness="1" BorderBrush="#26E8C486">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#00000000" Offset="0.49" />
+                        <GradientStop Color="#74050505" Offset="0.69" />
+                        <GradientStop Color="#F0050505" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+            <StackPanel x:Name="Signature" VerticalAlignment="Bottom" Margin="48">
+                <TextBlock Text="Glanz ist&#x0a;Handwerk." FontFamily="{StaticResource Display}" FontWeight="SemiBold"
+                           x:Name="Motto" FontSize="72" LineHeight="65" LineStackingStrategy="BlockLineHeight"
+                           TextOptions.TextFormattingMode="Ideal" />
+                <StackPanel Orientation="Horizontal" Margin="1,22,0,0" TextElement.Foreground="{StaticResource Gold}">
+                    <Path Data="M8,18Q1,11 1,8A7,7 0 1 1 15,8Q15,11 8,18Z M10.5,8A2.5,2.5 0 1 1 5.5,8A2.5,2.5 0 1 1 10.5,8"
+                          Stroke="{StaticResource Gold}" StrokeLineJoin="Round" StrokeThickness="1.5" VerticalAlignment="Center" />
+                    <TextBlock Text="Alzey, Rheinhessen" Margin="9,0,0,0" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+        <ScrollViewer Grid.Row="1" Focusable="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid x:Name="LoginArea" Margin="60,36" MaxWidth="408">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" MinHeight="30" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="1.23*" MinHeight="16" />
+                </Grid.RowDefinitions>
+                <Viewbox x:Name="LoginBrand" Width="211" HorizontalAlignment="Left">
+                    <ContentPresenter ContentTemplate="{StaticResource Brand}" />
+                </Viewbox>
+                <StackPanel Grid.Row="2">
+                    <Viewbox HorizontalAlignment="Left" StretchDirection="DownOnly">
+                        <TextBlock x:Name="Welcome" Text="Willkommen zurück." FontSize="35" Style="{StaticResource PageTitle}" />
+                    </Viewbox>
+                    <TextBlock x:Name="LoginHint" Margin="0,9,0,30" TextWrapping="Wrap" Foreground="{StaticResource Secondary}"
+                               LineHeight="22" />
+                    <Label x:Name="EmailLabel" Style="{StaticResource LoginLabel}" Content="_E-Mail-Adresse"
+                           Target="{Binding ElementName=Email}" />
+                    <Grid>
+                        <TextBox x:Name="Email" Style="{StaticResource LoginInput}" CaretBrush="{StaticResource Gold}"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=EmailLabel}" />
+                        <Path Style="{StaticResource LoginIcon}" Data="M3,3H19 Q21,3 21,5 V16 Q21,18 19,18 H3 Q1,18 1,16 V5 Q1,3 3,3 Z M1,4 L11,11 L21,4" />
+                    </Grid>
+                    <Label x:Name="PasswordLabel" Style="{StaticResource LoginLabel}" Content="_Passwort"
+                           Margin="0,20,0,0" Target="{Binding ElementName=Password}" />
+                    <Grid>
+                        <PasswordBox x:Name="Password" Style="{StaticResource LoginInput}" CaretBrush="{StaticResource Gold}"
+                                     AutomationProperties.LabeledBy="{Binding ElementName=PasswordLabel}" />
+                        <Path Style="{StaticResource LoginIcon}" Margin="16,0,0,0"
+                              Data="M3,9 H17 Q19,9 19,11 V19 Q19,21 17,21 H3 Q1,21 1,19 V11 Q1,9 3,9 Z M5,9 V6 A5,5 0 0 1 15,6 V9 M10,13 V17" />
+                    </Grid>
+                    <TextBlock x:Name="LoginError" TextWrapping="Wrap" Foreground="{StaticResource ErrorBrush}" FontSize="14"
+                               AutomationProperties.LiveSetting="Assertive" Visibility="Collapsed" Margin="0,12,0,0" />
+                    <Button x:Name="SignIn" IsDefault="True" Style="{StaticResource GoldButton}" Click="OpenDashboard"
+                            Height="52" HorizontalAlignment="Stretch" FontSize="16" Content="Anmelden"
+                            Margin="0,30,0,0" AutomationProperties.Name="Anmelden" />
+                </StackPanel>
             </Grid>
         </ScrollViewer>
     </Grid>

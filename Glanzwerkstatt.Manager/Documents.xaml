@@ -1,174 +1,203 @@
 <UserControl x:Class="Glanzwerkstatt.Manager.Documents"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             IsTabStop="False" FontSize="15" Foreground="{StaticResource Ink}" SizeChanged="ResizePage">
+             IsTabStop="False" FontSize="14" Foreground="{StaticResource Ink}" SizeChanged="ResizePage">
     <UserControl.Resources>
-        <Style x:Key="Heading" TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="{StaticResource Display}" />
-            <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="FontSize" Value="29" />
-            <Setter Property="TextWrapping" Value="Wrap" />
-        </Style>
         <Style x:Key="Hint" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{StaticResource Secondary}" />
             <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="LineHeight" Value="22" />
+            <Setter Property="LineHeight" Value="21" />
         </Style>
-        <Style TargetType="Button">
-            <Setter Property="Foreground" Value="{StaticResource Ink}" />
-            <Setter Property="Background" Value="#1B1C20" />
-            <Setter Property="MinHeight" Value="44" />
-            <Setter Property="MinWidth" Value="44" />
-            <Setter Property="Padding" Value="14,8" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Frame" CornerRadius="7" Padding="{TemplateBinding Padding}"
-                                Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="Transparent">
-                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Gold}" />
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Frame" Property="BorderBrush" Value="White" />
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Frame" Property="Opacity" Value="0.75" />
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="Frame" Property="Opacity" Value="0.45" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
+        <Style x:Key="Symbol" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Symbols}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
-        <Style x:Key="IconAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
-            <Setter Property="FontSize" Value="17" />
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
-        </Style>
-        <Style TargetType="TextBox">
-            <Setter Property="Foreground" Value="{StaticResource Ink}" />
-            <Setter Property="Background" Value="#141518" />
-            <Setter Property="CaretBrush" Value="{StaticResource Gold}" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-            <Setter Property="HorizontalAlignment" Value="Stretch" />
-            <Setter Property="MinHeight" Value="44" />
-            <Setter Property="Padding" Value="12,8" />
-            <Setter Property="BorderBrush" Value="#434449" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
-                        <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="6"
-                                BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}">
-                            <ScrollViewer x:Name="PART_ContentHost" Focusable="False"
-                                          HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                                <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Gold}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+        <DataTemplate x:Key="FolderIllustration">
+            <Canvas Width="168" Height="128">
+                <Canvas.Resources>
+                    <Style TargetType="Path">
+                        <Setter Property="Stroke" Value="#796344" />
+                        <Setter Property="StrokeLineJoin" Value="Round" />
+                        <Setter Property="StrokeThickness" Value="1.5" />
+                    </Style>
+                </Canvas.Resources>
+                <Path Fill="#28231E" Data="M22,102 V36 Q22,29 29,29 H62 L72,40 H140 Q147,40 147,47 V102 Q147,110 139,110 H30 Q22,110 22,102 Z" />
+                <Path Fill="{StaticResource FieldBrush}" Stroke="#727479"
+                      Data="M49,80 L41,25 Q40,20 45,19 L111,9 Q116,8 117,13 L126,68 Z" />
+                <Path Fill="#2D3034" Stroke="#8D8F93"
+                      Data="M45,76 L49,24 Q50,19 55,19 L115,24 L128,39 L124,84 Z M115,24 L114,38 L128,39" />
+                <Path Stroke="#85878C" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Data="M64,34 L97,37 M63,42 L105,45 M63,50 L85,52" />
+                <Path Stroke="{StaticResource Gold}" StrokeThickness="1.8"
+                      Data="M14,60 Q13,54 21,54 H61 L72,63 H148 Q156,63 154,70 L146,105 Q145,112 137,112 H32 Q25,112 24,105 Z">
+                    <Path.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#52412A" Offset="0" />
+                            <GradientStop Color="#221E19" Offset="1" />
+                        </LinearGradientBrush>
+                    </Path.Fill>
+                </Path>
+                <Path Stroke="{StaticResource Gold}" Data="M69,84 L75,78 H93 L99,84 L84,98 Z M69,84 H99 M79,84 L84,78 L89,84 L84,98 Z" />
+            </Canvas>
+        </DataTemplate>
+        <DataTemplate x:Key="ScannerIllustration">
+            <Canvas Width="168" Height="128">
+                <Canvas.Resources>
+                    <Style TargetType="Path">
+                        <Setter Property="Stroke" Value="#96989F" />
+                        <Setter Property="StrokeLineJoin" Value="Round" />
+                        <Setter Property="StrokeThickness" Value="1.5" />
+                    </Style>
+                </Canvas.Resources>
+                <Path Fill="{StaticResource FieldBrush}" Data="M26,62 V16 Q26,10 32,10 H136 Q142,10 142,16 V62 Z" />
+                <Path Stroke="#575A61" Fill="{StaticResource PanelBrush}" Data="M36,55 V19 H132 V55 Z" />
+                <Path Stroke="#B8A17F" Data="M70,33 L76,27 H92 L98,33 L84,46 Z M70,33 H98 M79,33 L84,27 L89,33 L84,46 Z" />
+                <Path Fill="#202124" Data="M15,92 L26,60 H142 L153,92 V107 Q153,114 146,114 H22 Q15,114 15,107 Z" />
+                <Path Stroke="#676970" Fill="#111114" Data="M15,92 H153 M30,85 L36,66 H132 L138,85 Z" />
+                <Path Stroke="#D4B886" Fill="#453C2F" Data="M48,84 L53,67 H116 L121,84 Z" />
+                <Path Stroke="#D4B886" Fill="#373029" Data="M43,104 H125 L131,123 H37 Z" />
+                <Path Stroke="{StaticResource Gold}" StrokeThickness="2.5" Data="M30,75 H138" />
+                <Path Stroke="#997D52" Data="M54,110 H112 M53,115 H85" />
+                <Ellipse Canvas.Left="133" Canvas.Top="100" Width="6" Height="6" Fill="{StaticResource Gold}" />
+            </Canvas>
+        </DataTemplate>
     </UserControl.Resources>
-    <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
-                  PanningMode="VerticalOnly">
-        <StackPanel x:Name="Page" Margin="40,26,40,36" MaxWidth="940">
-            <TextBlock x:Name="Title" Text="Ablage" Style="{StaticResource Heading}" FontSize="45"
-                       AutomationProperties.HeadingLevel="Level1" />
-            <TextBlock x:Name="Instruction" Style="{StaticResource Hint}" Margin="0,10,0,20" />
-            <WrapPanel>
-                <Button x:Name="ScanPage" Click="Acquire" Margin="0,0,10,10" Foreground="#1F1508"
-                        Background="{StaticResource Gold}" FontWeight="SemiBold" AutomationProperties.Name="Scan starten">
+
+    <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
+        <Grid x:Name="Page" Margin="36" MaxWidth="1120">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="&#xE72C;" Style="{StaticResource IconButton}" Click="RefreshList"
+                        ToolTip="Ablage aktualisieren" Margin="6,0,0,0" />
+                <Button x:Name="OpenFolder" DockPanel.Dock="Right" Click="ShowFolder" Style="{StaticResource ActionButton}"
+                        AutomationProperties.Name="Ordner öffnen" ToolTip="Ordner öffnen">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE8FE;"
-                                   FontSize="17" Margin="0,0,10,0" VerticalAlignment="Center" />
-                        <TextBlock Text="Scan starten" />
+                        <TextBlock Text="&#xE8B7;" Style="{StaticResource Symbol}" />
+                        <TextBlock x:Name="FolderLabel" Text="Ordner öffnen" Margin="9,0,0,0" />
                     </StackPanel>
                 </Button>
-                <Button x:Name="ImportFiles" Click="Import" Content="Importieren" Margin="0,0,10,10" FontWeight="SemiBold" />
-                <Button x:Name="OpenFolder" Click="ShowFolder" Content="Ordner öffnen" Margin="0,0,0,10" />
-            </WrapPanel>
-            <TextBlock x:Name="Feedback" Margin="0,4,0,8" TextWrapping="Wrap" Foreground="{StaticResource Gold}"
-                       Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
-            <Border BorderBrush="#2C2D30" BorderThickness="0,1,0,0" Margin="0,16,0,0" Padding="0,20,0,0">
-                <StackPanel>
-                    <TextBlock x:Name="Count" Style="{StaticResource Heading}" Margin="0,0,0,12" />
-                    <DockPanel>
-                        <Button DockPanel.Dock="Right" Content="&#xE72C;" Style="{StaticResource IconAction}" Click="RefreshList"
-                                ToolTip="Ablage aktualisieren" Margin="6,0,0,0" />
-                        <Grid>
-                            <TextBox x:Name="DocumentSearch" AutomationProperties.Name="Dateinamen suchen"
-                                     TextChanged="SearchChanged" />
-                            <TextBlock Text="Dateinamen suchen" IsHitTestVisible="False" Foreground="#ABA9A6"
-                                       VerticalAlignment="Center" Margin="13,0,0,0">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="Visibility" Value="Collapsed" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Text, ElementName=DocumentSearch}" Value="">
-                                                <Setter Property="Visibility" Value="Visible" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
-                        </Grid>
-                    </DockPanel>
-                    <StackPanel x:Name="RenamePanel" Visibility="Collapsed" Margin="0,20,0,8">
+                <TextBlock x:Name="Title" Text="Ablage" Style="{StaticResource PageTitle}" VerticalAlignment="Center" />
+            </DockPanel>
+            <DockPanel Grid.Row="1" Margin="0,8,0,0">
+                <TextBlock Text="&#xE72E;" Style="{StaticResource Symbol}" Foreground="{StaticResource Secondary}"
+                           FontSize="13" VerticalAlignment="Top" Margin="0,4,8,0" />
+                <TextBlock Text="Nur in deinem Windows-Profil gespeichert" Style="{StaticResource Hint}" />
+            </DockPanel>
+            <Border Grid.Row="2" Background="{StaticResource RuleBrush}" Height="1" Margin="0,24,0,0" />
+
+            <Grid Grid.Row="3" x:Name="Body">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel x:Name="Intro" Grid.ColumnSpan="2" Margin="0,24,0,0">
+                    <Viewbox x:Name="Artwork" Height="128" HorizontalAlignment="Center">
+                        <ContentPresenter x:Name="Illustration" />
+                    </Viewbox>
+                    <TextBlock x:Name="Prompt" Style="{StaticResource SectionTitle}" FontSize="21" TextAlignment="Center"
+                               Margin="0,18,0,8" />
+                    <TextBlock x:Name="Instruction" Style="{StaticResource Hint}" TextAlignment="Center" MaxWidth="440" />
+                </StackPanel>
+                <WrapPanel x:Name="Actions" Grid.Row="1" HorizontalAlignment="Center" Margin="0,20,0,0">
+                    <Button x:Name="ScanPage" Click="Acquire" Margin="0,0,10,0" Style="{StaticResource GoldButton}"
+                            AutomationProperties.Name="Scan starten">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8FE;" Style="{StaticResource Symbol}" Margin="0,0,9,0" />
+                            <TextBlock Text="Scan starten" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="ImportFiles" Click="Import" Style="{StaticResource GoldButton}" AutomationProperties.Name="Importieren">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE710;" Style="{StaticResource Symbol}" Margin="0,0,9,0" />
+                            <TextBlock Text="Importieren" />
+                        </StackPanel>
+                    </Button>
+                </WrapPanel>
+                <TextBlock x:Name="Feedback" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,16,0,0" TextWrapping="Wrap"
+                           Foreground="{StaticResource Gold}" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
+                <Grid Grid.Row="3" x:Name="Search" Margin="0,20,0,0">
+                    <TextBox x:Name="DocumentSearch" Style="{StaticResource Field}" Padding="39,9,12,9"
+                             AutomationProperties.Name="Dateinamen suchen" TextChanged="SearchChanged" />
+                    <TextBlock IsHitTestVisible="False" Text="&#xE721;" Style="{StaticResource Symbol}"
+                               Foreground="{StaticResource Secondary}" Margin="14,0,0,0" />
+                    <TextBlock x:Name="SearchHint" Text="Dateinamen suchen" IsHitTestVisible="False" Foreground="{StaticResource Secondary}"
+                               VerticalAlignment="Center" Margin="40,0,9,0" TextTrimming="CharacterEllipsis" />
+                </Grid>
+                <StackPanel x:Name="Library" Grid.Row="4" Grid.ColumnSpan="2" Margin="0,26,0,0">
+                    <TextBlock x:Name="Count" Style="{StaticResource SectionTitle}" Margin="0,0,0,6" />
+                    <StackPanel x:Name="RenamePanel" Visibility="Collapsed" Margin="0,8,0,8">
                         <TextBlock Text="Neuer Name ohne Dateiendung" Style="{StaticResource Hint}" Margin="0,0,0,6" />
                         <DockPanel>
-                            <Button DockPanel.Dock="Right" Style="{StaticResource IconAction}" Content="&#xE711;"
+                            <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE711;"
                                     Click="CancelRename" ToolTip="Abbrechen" />
-                            <Button DockPanel.Dock="Right" Style="{StaticResource IconAction}" Content="&#xE73E;"
+                            <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE73E;"
                                     Click="ApplyRename" Foreground="{StaticResource Gold}" ToolTip="Namen speichern" />
-                            <TextBox x:Name="NewName" AutomationProperties.Name="Neuer Dateiname" KeyDown="RenameKey" />
+                            <TextBox x:Name="NewName" Style="{StaticResource Field}" AutomationProperties.Name="Neuer Dateiname" KeyDown="RenameKey" />
                         </DockPanel>
                     </StackPanel>
-                    <TextBlock x:Name="Empty" Style="{StaticResource Hint}" Margin="0,24,0,0" />
-                    <ItemsControl x:Name="DocumentList" Margin="0,8,0,0">
+                    <TextBlock x:Name="Empty" Style="{StaticResource Hint}" Margin="0,6,0,0" Text="Versuche einen anderen Dateinamen." />
+                    <ItemsControl x:Name="DocumentList">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border BorderThickness="0,0,0,1" BorderBrush="#2C2D30" Padding="0,7">
+                                <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource RuleBrush}" Padding="0,6">
                                     <DockPanel>
-                                        <Button DockPanel.Dock="Right" Style="{StaticResource IconAction}" Content="&#xE74D;"
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE74D;"
                                                 Click="Delete" ToolTip="Löschen"
                                                 AutomationProperties.Name="{Binding Name, StringFormat='{}{0} löschen'}" />
-                                        <Button DockPanel.Dock="Right" Style="{StaticResource IconAction}" Content="&#xE70F;"
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE70F;"
                                                 Click="BeginRename" ToolTip="Umbenennen"
                                                 AutomationProperties.Name="{Binding Name, StringFormat='{}{0} umbenennen'}" />
-                                        <Button Background="Transparent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
-                                                Padding="5,8" Click="OpenDocument" ToolTip="Öffnen"
+                                        <Button Style="{StaticResource ActionButton}" Background="Transparent" HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Stretch" Padding="4,8" Click="OpenDocument" ToolTip="Öffnen"
                                                 AutomationProperties.Name="{Binding Name, StringFormat='{}{0} öffnen'}">
                                             <DockPanel>
-                                                <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE8A5;"
-                                                           Foreground="{StaticResource Gold}" VerticalAlignment="Center"
-                                                           FontSize="21" Margin="0,0,12,0" />
+                                                <Grid VerticalAlignment="Center" Margin="0,0,15,0" Width="26">
+                                                    <Path x:Name="PageIcon" Visibility="Collapsed"
+                                                          Data="M3,1 H15 L23,9 V31 H3 Z M15,1 V9 H23 M8,16 H18 M8,21 H15"
+                                                          Fill="#29251F" Stroke="{StaticResource Gold}" StrokeLineJoin="Round"
+                                                          StrokeThickness="1.3" />
+                                                    <Path x:Name="ImageIcon" Stroke="{StaticResource Secondary}" StrokeThickness="1.3"
+                                                          StrokeLineJoin="Round" Fill="{StaticResource FieldBrush}"
+                                                          Data="M4,1 H22 Q25,1 25,4 V23 Q25,26 22,26 H4 Q1,26 1,23 V4 Q1,1 4,1 Z M1,20 L8,13 13,18 17,14 25,22 M20,8 A2,2 0 1 1 16,8 A2,2 0 1 1 20,8 Z" />
+                                                </Grid>
                                                 <StackPanel>
-                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
-                                                    <TextBlock Text="{Binding CreationTime, StringFormat='{}{0:dd.MM.yyyy  HH:mm}'}"
-                                                               Foreground="{StaticResource Secondary}" FontSize="13" Margin="0,3,0,0" />
+                                                    <TextBlock Text="{Binding Name}" FontSize="15" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding CreationTime, StringFormat='{}{0:dd.MM.yyyy  ·  HH:mm} Uhr'}"
+                                                               Foreground="{StaticResource Secondary}" FontWeight="Normal" FontSize="13" Margin="0,4,0,0" />
                                                 </StackPanel>
                                             </DockPanel>
                                         </Button>
                                     </DockPanel>
                                 </Border>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Extension}" Value=".pdf">
+                                        <Setter TargetName="PageIcon" Property="Visibility" Value="Visible" />
+                                        <Setter TargetName="ImageIcon" Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Extension}" Value=".PDF">
+                                        <Setter TargetName="PageIcon" Property="Visibility" Value="Visible" />
+                                        <Setter TargetName="ImageIcon" Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </StackPanel>
-            </Border>
-        </StackPanel>
+            </Grid>
+        </Grid>
     </ScrollViewer>
 </UserControl>

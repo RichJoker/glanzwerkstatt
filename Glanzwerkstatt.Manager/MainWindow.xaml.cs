@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Controls;
 using System.Windows.Threading;
 
 namespace Glanzwerkstatt.Manager;
@@ -30,8 +31,28 @@ public partial class MainWindow : Window
         catch (Exception) { enabled = true; }
         LoginHint.Text = enabled
             ? "Verwende deine lokalen Zugangsdaten für diese App."
-            : "Direktzugang · Beide Felder können leer bleiben.";
+            : "Du kannst beide Felder leer lassen.";
         AutomationProperties.SetHelpText(SignIn, LoginHint.Text);
+    }
+
+    private void LayoutLogin(object sender, SizeChangedEventArgs e)
+    {
+        double width = e.NewSize.Width, height = e.NewSize.Height;
+        bool compact = width < 790;
+        Grid.SetRow(Cover, compact ? 0 : 1);
+        Grid.SetColumn(Cover, compact ? 0 : 1);
+        CoverColumn.Width = new GridLength(compact ? 0 : width < 1000 ? 1 : 1.21, GridUnitType.Star);
+        CoverRow.Height = new GridLength(compact ? Math.Clamp(height - 518, 0, Math.Min(width * .53, 300)) : 0);
+        Cover.Margin = compact ? new Thickness(14, 14, 14, 0) : new Thickness(0, 18, 18, 18);
+        Signature.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
+        Signature.Margin = new Thickness(Math.Clamp(width * .04, 24, 58));
+        Motto.FontSize = Math.Clamp(Math.Min(width * .065, height * .11), 44, 90);
+        Motto.LineHeight = Motto.FontSize * .92;
+        double padding = compact ? 25 : Math.Clamp(width * .053, 36, 82);
+        LoginArea.Margin = new Thickness(padding, compact ? 23 : 42, padding, compact ? 12 : 32);
+        LoginBrand.Width = compact ? 182 : 211;
+        Welcome.FontSize = compact ? 29 : 35;
+        LoginHint.Margin = new Thickness(0, 8, 0, compact ? 20 : 32);
     }
 
     private void OpenDashboard(object sender, RoutedEventArgs e)
