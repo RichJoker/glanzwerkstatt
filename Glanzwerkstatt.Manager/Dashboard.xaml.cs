@@ -11,6 +11,11 @@ public partial class Dashboard : UserControl
     public Dashboard()
     {
         InitializeComponent();
+        ResetPage.DraftReplaced += (_, _) =>
+        {
+            Editor.RefreshDraft();
+            UpdateCounts();
+        };
         Home.IsChecked = true;
         Loaded += (_, _) =>
         {
@@ -21,11 +26,25 @@ public partial class Dashboard : UserControl
     private void Navigate(object sender, RoutedEventArgs e)
     {
         var link = (RadioButton)sender;
+        ResetPage.Visibility = Visibility.Collapsed;
         if (link == Home)
         {
             Editor.Visibility = Visibility.Collapsed;
             Overview.Visibility = Visibility.Visible;
             UpdateCounts();
+            return;
+        }
+
+        if (link == Settings)
+        {
+            if (!Editor.LoadDraft())
+            {
+                Home.IsChecked = true;
+                return;
+            }
+            Overview.Visibility = Editor.Visibility = Visibility.Collapsed;
+            ResetPage.Open(Editor.Data!);
+            ResetPage.Visibility = Visibility.Visible;
             return;
         }
 

@@ -104,6 +104,10 @@
                         Content="Abmelden" Tag="&#xF3B1;" Background="Transparent" Foreground="{StaticResource Ink}"
                         Template="{StaticResource NavigationRow}" AutomationProperties.Name="Abmelden"
                         ToolTip="Abmelden" />
+                <StackPanel DockPanel.Dock="Bottom" Margin="14,0">
+                    <Border Height="1" Background="{StaticResource Rule}" Margin="10,8,10,8" />
+                    <RadioButton x:Name="Settings" Content="Einstellungen" Tag="&#xE713;" />
+                </StackPanel>
                 <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Margin="14,0">
                         <Grid x:Name="LogoArea" Height="102" ClipToBounds="True">
@@ -121,14 +125,13 @@
                         <TextBlock x:Name="FileSection" Style="{StaticResource Section}" Text="DOKUMENTE" />
                         <ContentControl Content="Ablage" Tag="&#xE8B7;" />
                         <ContentControl Content="Scannen" Tag="&#xE8FE;" />
-                        <Border Height="1" Background="{StaticResource Rule}" Margin="10,20,10,12" />
-                        <ContentControl Content="Einstellungen" Tag="&#xE713;" />
                     </StackPanel>
                 </ScrollViewer>
             </DockPanel>
         </Border>
 
         <Grid>
+        <local:ResetSettings x:Name="ResetPage" Visibility="Collapsed" />
         <local:ContentEditor x:Name="Editor" Visibility="Collapsed" />
         <ScrollViewer x:Name="Overview" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                       PanningMode="VerticalOnly">

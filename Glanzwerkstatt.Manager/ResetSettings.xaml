@@ -1,0 +1,105 @@
+<UserControl x:Class="Glanzwerkstatt.Manager.ResetSettings"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             IsTabStop="False" FontSize="15" Foreground="{StaticResource Ink}" SizeChanged="ResizePage">
+    <UserControl.Resources>
+        <Style x:Key="Heading" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Display}" />
+            <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="29" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Description" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="LineHeight" Value="23" />
+            <Setter Property="Foreground" Value="{StaticResource Secondary}" />
+            <Setter Property="Margin" Value="0,6,0,0" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="MinHeight" Value="46" />
+            <Setter Property="Foreground" Value="{StaticResource Ink}" />
+            <Setter Property="Background" Value="#25262A" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Frame" CornerRadius="7" Padding="18,9" Background="{TemplateBinding Background}"
+                                BorderThickness="1" BorderBrush="Transparent">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Gold}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Frame" Property="Opacity" Value="0.7" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer x:Name="Scroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
+                  PanningMode="VerticalOnly">
+        <StackPanel x:Name="Page" Margin="40,26,40,36" MaxWidth="940">
+            <TextBlock x:Name="Title" Text="Einstellungen" Style="{StaticResource Heading}" FontSize="45"
+                       AutomationProperties.HeadingLevel="Level1" Margin="0,0,0,22" />
+            <Grid x:Name="Banner" MinHeight="156">
+                <Border CornerRadius="10">
+                    <Border.Background>
+                        <ImageBrush ImageSource="Assets/Finish.jpg" AlignmentX="Right" Stretch="UniformToFill" />
+                    </Border.Background>
+                </Border>
+                <Border x:Name="Shade" CornerRadius="10" Background="#80000000" Visibility="Collapsed" />
+                <Border CornerRadius="10" BorderBrush="#33D7BE95" BorderThickness="1">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#FF101012" Offset="0" />
+                            <GradientStop Color="#D90F0F10" Offset="0.45" />
+                            <GradientStop Color="#23060607" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <StackPanel x:Name="Caption" VerticalAlignment="Center" Margin="28,22">
+                        <TextBlock Text="Website-Stand vom 30.12.2026" FontSize="14" TextWrapping="Wrap" Foreground="{StaticResource Gold}" />
+                        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left">
+                            <TextBlock Text="GlanzWerkstatt Alzey" Style="{StaticResource Heading}" FontSize="35" Margin="0,4,0,0" />
+                        </Viewbox>
+                        <TextBlock Text="glanzwerkstatt-alzey.de" FontSize="14" Foreground="{StaticResource Secondary}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <TextBlock Text="Lokalen Entwurf zurücksetzen" Style="{StaticResource Heading}" Margin="0,26,0,0" />
+            <TextBlock Style="{StaticResource Description}">Der Reset stellt Texte, Pakete, Preise und Galerie wieder her und entfernt alle Banner und Pop-ups.<LineBreak />Die Live-Website bleibt unverändert.</TextBlock>
+            <Button x:Name="FactoryReset" Click="RequestReset" Foreground="#1F1508" Background="{StaticResource Gold}"
+                    HorizontalAlignment="Left" Margin="0,16,0,0" AutomationProperties.Name="Factory Reset">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Text="&#xE72C;" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <TextBlock Text="Factory Reset" />
+                </StackPanel>
+            </Button>
+            <TextBlock x:Name="Feedback" TextWrapping="Wrap" Foreground="{StaticResource Gold}" AutomationProperties.LiveSetting="Polite"
+                       Margin="0,12,0,0" Visibility="Collapsed" />
+            <Border Height="1" Margin="0,26,0,22" Background="#2C2D30" />
+            <TextBlock Text="Lokale Sicherungen" Style="{StaticResource Heading}" />
+            <TextBlock Style="{StaticResource Description}" Text="Vor jedem Reset und jeder Wiederherstellung sichert die App auch offene Änderungen und importierte Bilder." />
+            <TextBlock x:Name="NoBackup" Text="Noch keine Sicherung vorhanden." TextWrapping="Wrap"
+                       Margin="0,16,0,0" FontSize="14" Foreground="#ABA9A6" />
+            <WrapPanel x:Name="RestoreControls" Visibility="Collapsed" Margin="0,16,0,0">
+                <ComboBox x:Name="Backups" AutomationProperties.Name="Sicherung vom" Width="218" MinHeight="46" Margin="0,0,12,8">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding LastWriteTime, StringFormat='{}{0:dd.MM.yyyy  ·  HH:mm:ss}'}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Button x:Name="RestoreBackup" Click="RequestRestore" Content="Wiederherstellen" Height="46" VerticalAlignment="Top" />
+            </WrapPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

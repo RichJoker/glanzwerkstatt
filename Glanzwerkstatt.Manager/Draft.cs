@@ -35,23 +35,31 @@ internal sealed class Draft
         }
         else
         {
-            document = new(Guid.Empty, new()
-            {
-                [Area.Pages] = Seed("Texte"),
-                [Area.Prices] = Seed("Preise"),
-                [Area.Gallery] = Seed("Galerie"),
-                [Area.Banners] = [new() { Title = "Reifenwechsel in Alzey", Body = "Jetzt einen Termin in der Werkstatt sichern.",
-                    Group = "Alle Seiten", Label = "Termin anfragen", Link = "#kontakt", Enabled = false }],
-                [Area.Popups] = [new() { Title = "Glanz bis ins Detail", Body = "Entdecke unsere Pakete für die Innenraumpflege.",
-                    Group = "Startseite", Label = "Pakete ansehen", Link = "#pakete", Enabled = false, Palette = 1 }]
-            });
+            document = Website();
+            // These are editor examples for the first visit only, not website content.
+            this[Area.Banners].Add(new() { Title = "Reifenwechsel in Alzey", Body = "Jetzt einen Termin in der Werkstatt sichern.",
+                Group = "Alle Seiten", Label = "Termin anfragen", Link = "#kontakt", Enabled = false });
+            this[Area.Popups].Add(new() { Title = "Glanz bis ins Detail", Body = "Entdecke unsere Pakete für die Innenraumpflege.",
+                Group = "Startseite", Label = "Pakete ansehen", Link = "#pakete", Enabled = false, Palette = 1 });
         }
 
-        foreach (var item in Entries.Where(i => i.Image != ""))
-            item.Thumbnail = Decode(ReadImage(item.Image, file), 128);
+        LoadImages(document, file);
     }
 
-    private IEnumerable<ContentEntry> Entries => document.Sections.Values.SelectMany(items => items);
+    private static Document Website() => new(Guid.Empty, new()
+    {
+        [Area.Pages] = Seed("Texte"),
+        [Area.Prices] = Seed("Preise"),
+        [Area.Gallery] = Seed("Galerie"),
+        [Area.Banners] = [],
+        [Area.Popups] = []
+    });
+
+    private void LoadImages(Document data, ZipArchive? file)
+    {
+        foreach (var item in data.Sections.Values.SelectMany(items => items).Where(i => i.Image != ""))
+            item.Thumbnail = Decode(ReadImage(item.Image, file), 128);
+    }
 
     private static Document ReadDocument(ZipArchive file)
     {
@@ -134,12 +142,44 @@ internal sealed class Draft
         target.Image = name;
     }
 
-    public void Save()
+    public FileInfo[] Backups()
     {
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        var directory = new DirectoryInfo(Path.GetDirectoryName(path)!);
+        return directory.Exists
+            ? directory.GetFiles("Sicherung-*.zip").OrderByDescending(file => file.LastWriteTimeUtc).ToArray()
+            : [];
+    }
+
+    public void Save() => Commit();
+    public void FactoryReset() => Commit(Website());
+
+    public void Restore(FileInfo backup)
+    {
+        using var source = ZipFile.OpenRead(backup.FullName);
+        Commit(ReadDocument(source), source);
+    }
+
+    private void WriteArchive(string destination, Document data, ZipArchive? source)
+    {
+        using var output = ZipFile.Open(destination, ZipArchiveMode.Create);
+        using (var stream = output.CreateEntry(Manifest).Open())
+            JsonSerializer.Serialize(stream, data, Options);
+        var images = data.Sections.Values.SelectMany(items => items).Select(i => i.Image).Distinct();
+        foreach (string image in images.Where(name => name.StartsWith("Bilder/", StringComparison.Ordinal)))
+        {
+            using var stream = output.CreateEntry(image, CompressionLevel.NoCompression).Open();
+            stream.Write(ReadImage(image, source));
+        }
+    }
+
+    private void Commit(Document? replacement = null, ZipArchive? source = null)
+    {
+        string directory = Path.GetDirectoryName(path)!;
+        Directory.CreateDirectory(directory);
         using var saveLock = File.Open(path + ".lock", FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
-        string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        var next = document with { Revision = Guid.NewGuid() };
+        var next = (replacement ?? document) with { Revision = Guid.NewGuid() };
+        string temp = path + "." + next.Revision.ToString("N") + ".tmp";
+        string backup = Path.Combine(directory, $"Sicherung-{DateTime.Now:yyyyMMdd-HHmmss}-{next.Revision:N}.zip");
         try
         {
             using (var original = File.Exists(path) ? ZipFile.OpenRead(path) : null)
@@ -147,15 +187,14 @@ internal sealed class Draft
                 if ((original == null ? Guid.Empty : ReadDocument(original).Revision) != document.Revision)
                     throw new IOException("Der Entwurf hat sich in einem anderen Fenster geändert. Lade ihn vor dem Bearbeiten neu.");
 
-                using var output = ZipFile.Open(temp, ZipArchiveMode.Create);
-                using (var stream = output.CreateEntry(Manifest).Open())
-                    JsonSerializer.Serialize(stream, next, Options);
-                foreach (string image in Entries.Select(i => i.Image).Distinct()
-                             .Where(name => name.StartsWith("Bilder/", StringComparison.Ordinal)))
+                if (replacement != null)
                 {
-                    using var stream = output.CreateEntry(image, CompressionLevel.NoCompression).Open();
-                    stream.Write(ReadImage(image, original));
+                    // Validate the replacement before backing up all edits, including pending imports.
+                    LoadImages(next, source);
+                    WriteArchive(backup + ".tmp", document, original);
+                    File.Move(backup + ".tmp", backup);
                 }
+                WriteArchive(temp, next, source ?? original);
             }
             File.Move(temp, path, overwrite: true);
             document = next;
@@ -165,6 +204,7 @@ internal sealed class Draft
         finally
         {
             if (File.Exists(temp)) File.Delete(temp);
+            if (File.Exists(backup + ".tmp")) File.Delete(backup + ".tmp");
         }
     }
 }

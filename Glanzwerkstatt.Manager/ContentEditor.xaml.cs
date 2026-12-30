@@ -298,7 +298,13 @@ public partial class ContentEditor : UserControl
             "Entwurf neu laden", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
         try { Data = Data!.Reload(); }
         catch (Exception ex) { Error("Der letzte Stand konnte nicht geladen werden.", ex); return; }
+        RefreshDraft();
+    }
+
+    internal void RefreshDraft()
+    {
         selections.Clear();
+        showList = false;
         Refresh(null, clearSearch: true);
         ShowStatus(false);
     }

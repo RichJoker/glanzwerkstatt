@@ -2,13 +2,20 @@
   {
     "Group": "Startseite",
     "Title": "Glanz ist\nHandwerk.",
-    "Body": "Fahrzeugaufbereitung, Lackpflege, Reifen- und KFZ-Service aus einer Hand.",
+    "Body": "Fahrzeugaufbereitung, Lackpflege, Reifen- und KFZ\u2011Service aus einer Hand.",
     "Label": "Termin anfragen",
     "Link": "#kontakt"
   },
   {
     "Group": "Startseite",
     "Title": "Alzey, Rheinhessen",
+    "Body": "",
+    "Label": "Alzey, Rheinhessen",
+    "Link": "#kontakt"
+  },
+  {
+    "Group": "Startseite",
+    "Title": "Leistungen entdecken",
     "Body": "",
     "Label": "Leistungen entdecken",
     "Link": "#leistungen"
@@ -57,7 +64,7 @@
   },
   {
     "Group": "Leistungen",
-    "Title": "Innenraumpflege",
+    "Title": "Innenraum\u00adpflege",
     "Body": "Wähle die passende Reinigung für dein Fahrzeug. Die Preise richten sich nach Fahrzeuggröße und Zustand.",
     "Label": "",
     "Link": ""
@@ -109,7 +116,7 @@
     "Title": "Termin anfragen",
     "Body": "Schick uns dein Fahrzeugmodell, die gewünschte Leistung und ein paar Bilder. Wir melden uns mit einer ehrlichen Einschätzung und einem passenden Terminvorschlag.\n\nTipp: Für eine genaue Einschätzung helfen Modell, Baujahr, gewünschte Leistung und Fotos vom aktuellen Zustand.",
     "Label": "WhatsApp öffnen",
-    "Link": "https://wa.me/4915128823940"
+    "Link": "https://wa.me/4915128823940?text=Hallo%20GlanzWerkstatt%20Alzey%2C%20ich%20m%C3%B6chte%20einen%20Termin%20f%C3%BCr%20die%20Fahrzeugaufbereitung%20anfragen."
   },
   {
     "Group": "Kontakt",
@@ -158,7 +165,7 @@
     "Title": "WhatsApp",
     "Body": "Hallo GlanzWerkstatt Alzey, ich möchte einen Termin für die Fahrzeugaufbereitung anfragen.",
     "Label": "WhatsApp öffnen",
-    "Link": "https://wa.me/4915128823940"
+    "Link": "https://wa.me/4915128823940?text=Hallo%20GlanzWerkstatt%20Alzey%2C%20ich%20m%C3%B6chte%20einen%20Termin%20f%C3%BCr%20die%20Fahrzeugaufbereitung%20anfragen."
   },
   {
     "Group": "Rechtliches",

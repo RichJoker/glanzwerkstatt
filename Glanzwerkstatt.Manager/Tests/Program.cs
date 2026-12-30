@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -101,6 +102,54 @@ internal static class Program
             throw new InvalidOperationException("Veralteter Entwurf überschreibt aktuellere Daten.");
         }
         catch (IOException) { }
+        try
+        {
+            data.FactoryReset();
+            throw new InvalidOperationException("Veralteter Entwurf darf keinen Reset durchführen.");
+        }
+        catch (IOException) { }
+        Check(saved.Backups().Length == 0 && saved.Reload()[Area.Gallery].Count == 24, "Konflikt beim Reset");
+        CheckFactoryReset(saved, directory);
+    }
+
+    private static void CheckFactoryReset(Draft draft, string directory)
+    {
+        draft[Area.Pages][0].Title = "Ungespeicherte Änderung";
+        var image = Path.Combine(directory, "import.jpg");
+        using (var picture = typeof(Draft).Assembly.GetManifestResourceStream(
+                   "Glanzwerkstatt.Manager.Assets.Galerie." + draft[Area.Gallery][0].Image)!)
+        using (var output = File.Create(image)) picture.CopyTo(output);
+        draft.ImportImage(draft[Area.Popups][0], image);
+        File.Delete(image);
+        var previous = Enum.GetValues<Area>().ToDictionary(area => area, area => JsonSerializer.Serialize(draft[area]));
+        draft.FactoryReset();
+
+        var reset = draft.Reload();
+        foreach (var (area, name) in new[] { (Area.Pages, "Texte"), (Area.Prices, "Preise"), (Area.Gallery, "Galerie") })
+        {
+            using var seed = typeof(Draft).Assembly.GetManifestResourceStream($"Glanzwerkstatt.Manager.Assets.{name}.json")!;
+            var expected = JsonSerializer.Deserialize<ContentEntry[]>(seed);
+            Check(JsonSerializer.Serialize(reset[area]) == JsonSerializer.Serialize(expected), "Website-Stand " + name);
+        }
+        Check(reset[Area.Banners].Count == 0 && reset[Area.Popups].Count == 0, "Keine Beispielaktionen nach Reset");
+        Check(reset[Area.Gallery].All(item => item.Thumbnail != null), "Originalbilder geladen");
+        var backup = reset.Backups().Single();
+        reset.Restore(backup);
+        var restored = reset.Reload();
+        foreach (var area in previous.Keys)
+            Check(JsonSerializer.Serialize(restored[area]) == previous[area], "Wiederherstellung " + area);
+        Check(restored.Preview(restored[Area.Popups][0]) != null, "Ungespeicherten Bildimport wiederherstellen");
+        Check(restored.Backups().Length == 2, "Sicherung vor Wiederherstellung");
+
+        var broken = new FileInfo(Path.Combine(directory, "defekt.zip"));
+        File.WriteAllText(broken.FullName, "ungültige Sicherung");
+        try
+        {
+            restored.Restore(broken);
+            throw new InvalidOperationException("Ungültige Sicherung angenommen.");
+        }
+        catch (InvalidDataException) { }
+        Check(restored.Reload()[Area.Pages][0].Title == "Ungespeicherte Änderung", "Fehlgeschlagene Wiederherstellung");
     }
 
     private static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));

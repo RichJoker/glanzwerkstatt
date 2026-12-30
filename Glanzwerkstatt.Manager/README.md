@@ -13,8 +13,8 @@ Die Vorschau prüft, speichert und überträgt keine Zugangsdaten.
 
 Die Anzahl der sichtbaren Pakete, Fotos und Videos folgt dem lokalen Entwurf.
 Änderungsverlauf und Speicherplatz zeigen den Stand vom 30. Dezember 2026.
-Die Speicherangaben beziehen sich auf das gesamte Hostingpaket. Ablage,
-Scannen und Einstellungen sind noch in Planung.
+Die Speicherangaben beziehen sich auf das gesamte Hostingpaket. Ablage und
+Scannen sind noch in Planung.
 
 ## Website-Inhalte bearbeiten
 
@@ -25,7 +25,7 @@ In schmalen Fenstern öffnet das Listensymbol die Auswahl. Das Plus fügt
 einen Eintrag hinzu. Über die Pfeile verschiebst du ihn bei leerer Suche.
 Das Symbol mit dem diagonalen Pfeil öffnet eine größere Vorschau.
 
-- **Seiten & Inhalte** enthält 30 Textblöcke aus Startseite und Galerie
+- **Seiten & Inhalte** enthält 31 Textblöcke aus Startseite und Galerie
   mit Überschriften, Beschreibungen, Kontaktangaben, Buttontexten und Links.
 - **Pakete & Preise** enthält drei Pakete und 37 Preiszeilen. Die Gruppe
   „Pakete“ bestimmt die Anzahl im Dashboard. Paketpreise und einzelne
@@ -35,7 +35,7 @@ Das Symbol mit dem diagonalen Pfeil öffnet eine größere Vorschau.
   ändern. Neue Fotos lassen sich einzeln oder zusammen hinzufügen.
   JPEG, PNG und WebP werden bis 32 MB pro Bild unterstützt. Die App
   bearbeitet keine Videodateien.
-- **Banner** und **Pop-ups** enthalten jeweils ein deaktiviertes Beispiel.
+- **Banner** und **Pop-ups** enthalten beim ersten Start jeweils ein deaktiviertes Beispiel.
   Du kannst Text, Link, Farben, Zielseiten und Zeitraum festlegen.
   Pop-ups unterstützen zusätzlich ein Bild und die Anzeigehäufigkeit.
   Diese Einstellungen werden mit dem Entwurf gespeichert.
@@ -50,6 +50,23 @@ Bestätigung alle Änderungen seit der letzten Speicherung.
 Die Vorschau zeigt einzelne Inhalte. Die Ausgangsdaten sind in der App
 enthalten. Es gibt keine automatische Synchronisierung, Veröffentlichung
 oder Verbindung zu Plesk. Die HTML-Dateien der Website bleiben unverändert.
+
+## Website-Stand wiederherstellen
+
+Unter **Einstellungen → Factory Reset** setzt du nach Bestätigung alle fünf
+Bereiche auf den mitgelieferten Stand der lokalen Website vom 30.12.2026
+zurück. Die App stellt Texte, Pakete, Preise, Galerie und Reihenfolge wieder
+her. Banner und Pop-ups sind anschließend leer, auch die Beispiele entfallen.
+Die App speichert das Ergebnis sofort. Ein späterer Stand der Live-Website
+wird nicht automatisch abgerufen.
+
+Vor jedem Reset und jeder Wiederherstellung erstellt die App eine eigene
+`Sicherung-….zip` neben `Entwurf.zip`. Darin stecken auch offene Änderungen
+und importierte Bilder. Wähle unter **Einstellungen → Lokale Sicherungen**
+Datum und Uhrzeit aus und klicke auf **Wiederherstellen**, um einen Entwurf
+zurückzuholen. Die Sicherungen bleiben auf diesem PC.
+
+![Factory Reset in den Einstellungen](docs/Einstellungen.png)
 
 ## Unter Windows starten
 
