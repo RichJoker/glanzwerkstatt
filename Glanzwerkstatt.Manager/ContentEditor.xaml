@@ -1,0 +1,313 @@
+<UserControl x:Class="Glanzwerkstatt.Manager.ContentEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Glanzwerkstatt.Manager"
+             IsTabStop="False" SizeChanged="ResizeEditor" Foreground="{StaticResource Ink}" FontSize="15">
+    <UserControl.Resources>
+        <Style x:Key="Glyph" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="17" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#1B1C20" />
+            <Setter Property="Foreground" Value="{StaticResource Ink}" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="MinWidth" Value="44" />
+            <Setter Property="MinHeight" Value="44" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Box" CornerRadius="7" Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}" BorderBrush="Transparent" BorderThickness="1">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#A99B82" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="White" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Box" Property="Opacity" Value="0.7" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Box" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Tool" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
+        </Style>
+        <Style x:Key="Field" TargetType="TextBox">
+            <Setter Property="MinHeight" Value="44" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Background" Value="#141518" />
+            <Setter Property="Foreground" Value="{StaticResource Ink}" />
+            <Setter Property="CaretBrush" Value="{StaticResource Gold}" />
+            <Setter Property="Padding" Value="12,9" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="BorderBrush" Value="#434449" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="6"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Gold}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="{StaticResource Secondary}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="0,14,0,6" />
+        </Style>
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Box" BorderThickness="1" BorderBrush="Transparent" Background="Transparent"
+                                CornerRadius="7" Margin="0,1,6,1" Padding="11,9">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="#1A1B1F" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="#312B21" />
+                                <Setter Property="Foreground" Value="{StaticResource Gold}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Gold}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="Row">
+            <DockPanel>
+                <Border x:Name="Picture" Width="42" Height="48" Margin="0,0,11,0" CornerRadius="4">
+                    <Border.Background>
+                        <ImageBrush ImageSource="{Binding Thumbnail}" Stretch="UniformToFill" />
+                    </Border.Background>
+                    <TextBlock x:Name="Play" Text="&#xE768;" Style="{StaticResource Glyph}" Foreground="White"
+                               HorizontalAlignment="Center" Visibility="Collapsed" />
+                </Border>
+                <TextBlock x:Name="HiddenMark" DockPanel.Dock="Right" Style="{StaticResource Glyph}" Foreground="#AFABA4"
+                           Margin="6,0,0,0" FontSize="14" Text="&#xED1A;" Visibility="Collapsed" ToolTip="Ausgeblendet" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding ListTitle}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Group}" Foreground="{StaticResource Secondary}" Margin="0,3,0,0"
+                               FontSize="13" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </DockPanel>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Thumbnail}" Value="{x:Null}">
+                    <Setter TargetName="Picture" Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsVideo}" Value="True">
+                    <Setter TargetName="Play" Property="Visibility" Value="Visible" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Enabled}" Value="False">
+                    <Setter TargetName="HiddenMark" Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Grid x:Name="CanvasArea" MaxWidth="1320" Margin="32,24,32,22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Margin="0,0,0,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Viewbox x:Name="Headline" HorizontalAlignment="Left" StretchDirection="DownOnly">
+                <TextBlock x:Name="SectionName" FontFamily="{StaticResource Display}" FontWeight="SemiBold"
+                           FontSize="40" TextOptions.TextFormattingMode="Ideal" AutomationProperties.HeadingLevel="Level1" />
+            </Viewbox>
+            <DockPanel x:Name="SaveRow" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button x:Name="SaveButton" DockPanel.Dock="Right" Content="Speichern" FontWeight="SemiBold"
+                        Padding="18,0" Margin="6,0,0,0" Background="{StaticResource Gold}" Foreground="#19130B"
+                        Click="SaveClick" ToolTip="Alle Bereiche lokal speichern (Strg+S)" />
+                <Button x:Name="RevertButton" DockPanel.Dock="Right" Content="&#xE7A7;" Style="{StaticResource Tool}"
+                        Click="Revert" ToolTip="Ungespeicherte Änderungen verwerfen" />
+                <TextBlock x:Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="13" Margin="0,0,8,0"
+                           Foreground="{StaticResource Secondary}" AutomationProperties.LiveSetting="Polite" />
+            </DockPanel>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="ListColumn" Width="258" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="Library" BorderBrush="#2C2D30" BorderThickness="0,0,1,0" Padding="0,0,15,0">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,6,10">
+                        <Grid>
+                            <TextBox x:Name="Search" Style="{StaticResource Field}" Padding="35,9,10,9" MaxLength="120"
+                                     AutomationProperties.Name="Durchsuchen" TextChanged="SearchChanged" />
+                            <StackPanel IsHitTestVisible="False" Orientation="Horizontal" Margin="12,0,0,0"
+                                        TextElement.Foreground="{StaticResource Secondary}">
+                                <TextBlock Text="&#xE721;" Style="{StaticResource Glyph}" FontSize="15" />
+                                <TextBlock x:Name="SearchHint" Margin="9,0,0,0" Text="Suchen" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                        <Button x:Name="AddButton" Background="#30291F" Foreground="{StaticResource Gold}"
+                                HorizontalAlignment="Stretch" Margin="0,10,0,0" Click="AddEntry"
+                                AutomationProperties.Name="{Binding Text, ElementName=AddLabel}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE710;" Style="{StaticResource Glyph}" Margin="0,0,9,0" FontSize="15" />
+                                <TextBlock x:Name="AddLabel" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <TextBlock x:Name="Total" DockPanel.Dock="Bottom" FontSize="13" Margin="5,12,0,0"
+                               Foreground="{StaticResource Secondary}" />
+                    <ListBox x:Name="Entries" Background="Transparent" BorderThickness="0" Padding="0"
+                             ItemTemplate="{StaticResource Row}" Foreground="{StaticResource Ink}"
+                             AutomationProperties.Name="Einträge" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             SelectionChanged="SelectionChanged" PreviewMouseLeftButtonUp="ChooseEntry" KeyDown="ChooseByKey" />
+                </DockPanel>
+            </Border>
+            <Grid x:Name="Workspace" Grid.Column="1" Margin="26,0,0,0" SizeChanged="ResizeForm">
+                <TextBlock x:Name="EmptyMessage" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextAlignment="Center" Foreground="{StaticResource Secondary}" />
+                <DockPanel x:Name="Details">
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                        <Button x:Name="ShowList" Style="{StaticResource Tool}" Content="&#xE8FD;" ToolTip="Alle Einträge"
+                                Click="ShowLibrary" Background="#242529" Margin="0,0,4,0" />
+                        <Button DockPanel.Dock="Right" x:Name="DeleteButton" ToolTip="Eintrag entfernen" Content="&#xE74D;"
+                                Style="{StaticResource Tool}" Click="DeleteEntry" Foreground="#E8B4AB" />
+                        <Button DockPanel.Dock="Right" x:Name="Down" ToolTip="Nach unten" Content="&#xE74B;"
+                                Style="{StaticResource Tool}" Click="MoveEntry" />
+                        <Button DockPanel.Dock="Right" x:Name="Up" ToolTip="Nach oben" Content="&#xE74A;"
+                                Style="{StaticResource Tool}" Click="MoveEntry" />
+                        <Button DockPanel.Dock="Right" x:Name="ExpandButton" ToolTip="Vorschau vergrößern" Content="&#xE740;"
+                                Style="{StaticResource Tool}" Click="ExpandPreview" />
+                        <CheckBox x:Name="VisibleCheck" IsChecked="{Binding Enabled, Mode=TwoWay}"
+                                  Foreground="{StaticResource Ink}" VerticalAlignment="Center" Cursor="Hand"
+                                  ToolTip="{Binding Content, RelativeSource={RelativeSource Self}}" MinHeight="44" MinWidth="0">
+                            <CheckBox.Template>
+                                <ControlTemplate TargetType="CheckBox">
+                                    <Border Background="Transparent" BorderBrush="Transparent" BorderThickness="1" x:Name="Frame" CornerRadius="5">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Border Background="#393A3F" x:Name="Track" Width="36" Height="21" CornerRadius="11">
+                                                <Ellipse x:Name="Knob" Fill="#E3E1DD" Margin="3" Height="15" Width="15" HorizontalAlignment="Left" />
+                                            </Border>
+                                            <TextBlock x:Name="Caption" Text="{TemplateBinding Content}" Margin="9,0,0,0" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="Track" Property="Background" Value="{StaticResource Gold}" />
+                                            <Setter TargetName="Knob" Property="Fill" Value="#17140F" />
+                                            <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                                        </Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                            <Setter TargetName="Frame" Property="BorderBrush" Value="White" />
+                                        </Trigger>
+                                        <Trigger Property="Tag" Value="Small">
+                                            <Setter TargetName="Caption" Property="Visibility" Value="Collapsed" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </CheckBox.Template>
+                        </CheckBox>
+                    </DockPanel>
+                    <ScrollViewer x:Name="FormScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  PanningMode="VerticalOnly">
+                        <StackPanel Margin="0,0,13,12">
+                            <local:EntryPreview x:Name="Preview" />
+                            <WrapPanel x:Name="ImageActions" Margin="0,10,0,0">
+                                <Button x:Name="ReplaceButton" Click="ReplaceImage" Content="Bild ersetzen" Margin="0,0,8,2" />
+                                <Button x:Name="ClearButton" Click="ClearImage" Content="Bild entfernen" />
+                            </WrapPanel>
+                            <Label Target="{Binding ElementName=NameBox}" x:Name="NameLabel" Content="Überschrift" />
+                            <TextBox x:Name="NameBox" Style="{StaticResource Field}" Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}"
+                                     TextWrapping="Wrap" AcceptsReturn="True" MaxHeight="115" />
+                            <StackPanel x:Name="PriceFields">
+                                <Label Target="{Binding ElementName=PriceBox}" Content="Preis" />
+                                <TextBox x:Name="PriceBox" Style="{StaticResource Field}" Text="{Binding Price, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                            <StackPanel x:Name="BodyFields">
+                                <Label Target="{Binding ElementName=BodyBox}" Content="Text" />
+                                <TextBox x:Name="BodyBox" Style="{StaticResource Field}" Text="{Binding Body, UpdateSourceTrigger=PropertyChanged}"
+                                         MinHeight="85" MaxHeight="245" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" />
+                            </StackPanel>
+                            <StackPanel x:Name="AltFields">
+                                <Label Target="{Binding ElementName=AltBox}" Content="Alternativtext" />
+                                <TextBox x:Name="AltBox" Style="{StaticResource Field}" Text="{Binding Alt, UpdateSourceTrigger=PropertyChanged}"
+                                         TextWrapping="Wrap" />
+                            </StackPanel>
+                            <UniformGrid x:Name="Links" Columns="2">
+                                <StackPanel x:Name="ActionText" Margin="0,0,12,0">
+                                    <Label Target="{Binding ElementName=ButtonText}" Content="Buttontext" />
+                                    <TextBox x:Name="ButtonText" Style="{StaticResource Field}" Text="{Binding Label, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <Label Target="{Binding ElementName=ButtonLink}" Content="Linkziel" />
+                                    <TextBox x:Name="ButtonLink" Style="{StaticResource Field}" Text="{Binding Link, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </UniformGrid>
+                            <Label x:Name="GroupLabel" Target="{Binding ElementName=GroupBox}" Content="Bereich" />
+                            <TextBox x:Name="GroupBox" Style="{StaticResource Field}" Text="{Binding Group, UpdateSourceTrigger=PropertyChanged}" />
+                            <StackPanel x:Name="Campaign">
+                                <Label Target="{Binding ElementName=Theme}" Content="Farbkombination" />
+                                <ComboBox x:Name="Theme" MinHeight="44" HorizontalAlignment="Stretch" SelectedIndex="{Binding Palette, Mode=TwoWay}">
+                                    <ComboBoxItem Content="Gold auf Schwarz" />
+                                    <ComboBoxItem Content="Schwarz auf Gold" />
+                                    <ComboBoxItem Content="Elfenbein auf Weinrot" />
+                                    <ComboBoxItem Content="Weiß auf Petrol" />
+                                </ComboBox>
+                                <UniformGrid x:Name="Dates" Columns="2">
+                                    <StackPanel x:Name="FromPanel" Margin="0,0,12,0">
+                                        <Label Target="{Binding ElementName=StartDate}" Content="Start (optional)" />
+                                        <DatePicker x:Name="StartDate" MinHeight="44" SelectedDate="{Binding Start, Mode=TwoWay}" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <Label Target="{Binding ElementName=EndDate}" Content="Ende (optional)" />
+                                        <DatePicker x:Name="EndDate" MinHeight="44" SelectedDate="{Binding End, Mode=TwoWay}" />
+                                    </StackPanel>
+                                </UniformGrid>
+                                <StackPanel x:Name="PopupFields">
+                                    <Label Target="{Binding ElementName=Frequency}" Content="Häufigkeit" />
+                                    <ComboBox x:Name="Frequency" MinHeight="44" HorizontalAlignment="Stretch" SelectedIndex="{Binding Frequency, Mode=TwoWay}">
+                                        <ComboBoxItem Content="Einmal pro Besuch" />
+                                        <ComboBoxItem Content="Einmal pro Tag" />
+                                        <ComboBoxItem Content="Bei jedem Seitenaufruf" />
+                                    </ComboBox>
+                                </StackPanel>
+                                <TextBlock Text="Die Anzeigezeiten gelten als Entwurf. Die Website bleibt unverändert."
+                                           Foreground="{StaticResource Secondary}" TextWrapping="Wrap" FontSize="13" Margin="0,12,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

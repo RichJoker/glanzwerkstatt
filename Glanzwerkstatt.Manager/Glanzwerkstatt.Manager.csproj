@@ -10,6 +10,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Tests\**\*.cs" />
+    <InternalsVisibleTo Include="ManagerChecks" />
+    <EmbeddedResource Include="Assets\*.json;Assets\Galerie\*.jpg" />
     <Resource Include="Assets\Finish.jpg;Assets\Politur.jpg;Assets\Galerie.jpg;Assets\Logo.png;Assets\Glanzwerkstatt.ico;Assets\CormorantGaramond.ttf" />
     <None Update="Assets\CormorantGaramond-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

@@ -1,9 +1,13 @@
 <UserControl x:Class="Glanzwerkstatt.Manager.Dashboard"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Glanzwerkstatt.Manager"
              Background="#090A0C" Foreground="{StaticResource Ink}" FontSize="15"
              IsTabStop="False" SizeChanged="UpdateLayoutForSize"
              RenderOptions.BitmapScalingMode="HighQuality">
+    <UserControl.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Save" Executed="SaveDraft" CanExecute="CanSaveDraft" />
+    </UserControl.CommandBindings>
     <UserControl.Resources>
         <SolidColorBrush x:Key="Rule" Color="#2B2C2F" />
         <Style x:Key="Icon" TargetType="TextBlock">
@@ -50,6 +54,23 @@
             <Setter Property="Foreground" Value="{StaticResource Secondary}" />
             <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
         </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="GroupName" Value="Navigation" />
+            <Setter Property="Template" Value="{StaticResource NavigationRow}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource Ink}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
+            <EventSetter Event="Checked" Handler="Navigate" />
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Foreground" Value="{StaticResource Gold}" />
+                    <Setter Property="Background" Value="#322B21" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
         <Style x:Key="Heading" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource Display}" />
             <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
@@ -90,13 +111,13 @@
                                 <ContentPresenter ContentTemplate="{StaticResource Brand}" />
                             </Viewbox>
                         </Grid>
-                        <ContentControl Content="Dashboard" Tag="&#xECA5;" FontWeight="SemiBold"
-                                        Foreground="{StaticResource Gold}" Background="#322B21" />
+                        <RadioButton x:Name="Home" Content="Dashboard" Tag="&#xECA5;" />
                         <TextBlock x:Name="SiteSection" Style="{StaticResource Section}" Text="WEBSITE" />
-                        <ContentControl Content="Seiten &amp; Inhalte" Tag="&#xE8A5;" />
-                        <ContentControl Content="Pakete &amp; Preise" Tag="&#xE8EC;" />
-                        <ContentControl Content="Galerie" Tag="&#xE91B;" />
-                        <ContentControl Content="Banner &amp; Pop-ups" Tag="&#xE789;" />
+                        <RadioButton x:Name="Pages" Content="Seiten &amp; Inhalte" Tag="&#xE8A5;" />
+                        <RadioButton x:Name="Prices" Content="Pakete &amp; Preise" Tag="&#xE8EC;" />
+                        <RadioButton x:Name="Gallery" Content="Galerie" Tag="&#xE91B;" />
+                        <RadioButton x:Name="Banners" Content="Banner" Tag="&#xE789;" />
+                        <RadioButton x:Name="Popups" Content="Pop-ups" Tag="&#xE8A7;" />
                         <TextBlock x:Name="FileSection" Style="{StaticResource Section}" Text="DOKUMENTE" />
                         <ContentControl Content="Ablage" Tag="&#xE8B7;" />
                         <ContentControl Content="Scannen" Tag="&#xE8FE;" />
@@ -107,6 +128,8 @@
             </DockPanel>
         </Border>
 
+        <Grid>
+        <local:ContentEditor x:Name="Editor" Visibility="Collapsed" />
         <ScrollViewer x:Name="Overview" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                       PanningMode="VerticalOnly">
             <StackPanel x:Name="Page" Margin="40,26,40,36" MaxWidth="1260">
@@ -166,15 +189,15 @@
                                 <TextBlock Text="Seiten" />
                             </StackPanel>
                             <StackPanel>
-                                <TextBlock Text="3" Style="{StaticResource Metric}" />
+                                <TextBlock x:Name="PackageCount" Text="3" Style="{StaticResource Metric}" />
                                 <TextBlock Text="Pakete" />
                             </StackPanel>
                             <StackPanel>
-                                <TextBlock Text="12" Style="{StaticResource Metric}" />
+                                <TextBlock x:Name="PhotoCount" Text="12" Style="{StaticResource Metric}" />
                                 <TextBlock Text="Bilder" />
                             </StackPanel>
                             <StackPanel>
-                                <TextBlock Text="13" Style="{StaticResource Metric}" />
+                                <TextBlock x:Name="VideoCount" Text="13" Style="{StaticResource Metric}" />
                                 <TextBlock Text="Videos" />
                             </StackPanel>
                         </UniformGrid>
@@ -248,5 +271,6 @@
                 </Grid>
             </StackPanel>
         </ScrollViewer>
+        </Grid>
     </DockPanel>
 </UserControl>

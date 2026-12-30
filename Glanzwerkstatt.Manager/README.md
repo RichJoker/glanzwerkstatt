@@ -11,11 +11,45 @@ Die Vorschau prüft, speichert und überträgt keine Zugangsdaten.
 
 ![Dashboard mit Website-Übersicht, letzten Änderungen und Speicherplatz](docs/Dashboard.png)
 
-Die Zahlen und Änderungen zeigen einen festen Stand vom 30. Dezember 2026.
-Die Inhalte stammen aus dem lokalen Website-Projekt, die Speicherangaben
-aus der Plesk-Übersicht des gesamten Hostingpakets. Die App ruft keine
-Live-Daten ab. Die weiteren Menüpunkte zeigen die geplanten Bereiche und
-haben noch keine Funktion.
+Die Anzahl der sichtbaren Pakete, Fotos und Videos folgt dem lokalen Entwurf.
+Änderungsverlauf und Speicherplatz zeigen den Stand vom 30. Dezember 2026.
+Die Speicherangaben beziehen sich auf das gesamte Hostingpaket. Ablage,
+Scannen und Einstellungen sind noch in Planung.
+
+## Website-Inhalte bearbeiten
+
+![Texteditor mit Vorschau, Suche und Eingabefeldern](docs/Editor.png)
+
+Wähle links einen Bereich. Über die Suche findest du bestehende Einträge.
+In schmalen Fenstern öffnet das Listensymbol die Auswahl. Das Plus fügt
+einen Eintrag hinzu. Über die Pfeile verschiebst du ihn bei leerer Suche.
+Das Symbol mit dem diagonalen Pfeil öffnet eine größere Vorschau.
+
+- **Seiten & Inhalte** enthält 30 Textblöcke aus Startseite und Galerie
+  mit Überschriften, Beschreibungen, Kontaktangaben, Buttontexten und Links.
+- **Pakete & Preise** enthält drei Pakete und 37 Preiszeilen. Die Gruppe
+  „Pakete“ bestimmt die Anzahl im Dashboard. Paketpreise und einzelne
+  Preiszeilen lassen sich unabhängig voneinander ändern.
+- **Galerie** zeigt die 12 Fotos und 13 Videovorschaubilder der Website.
+  Du kannst Titel, Kategorien, Alternativtexte, Sichtbarkeit und Reihenfolge
+  ändern. Neue Fotos lassen sich einzeln oder zusammen hinzufügen.
+  JPEG, PNG und WebP werden bis 32 MB pro Bild unterstützt. Die App
+  bearbeitet keine Videodateien.
+- **Banner** und **Pop-ups** enthalten jeweils ein deaktiviertes Beispiel.
+  Du kannst Text, Link, Farben, Zielseiten und Zeitraum festlegen.
+  Pop-ups unterstützen zusätzlich ein Bild und die Anzeigehäufigkeit.
+  Diese Einstellungen werden mit dem Entwurf gespeichert.
+
+**Speichern** oder **Strg+S** sichert alle Bereiche gemeinsam. Die App
+lädt beim nächsten Start den Entwurf aus
+`%LOCALAPPDATA%\Glanzwerkstatt.Manager\Entwurf.zip`. Diese Datei enthält
+die Texte und Kopien der importierten Bilder. Die Originale bleiben
+unverändert. Der gebogene Pfeil neben „Speichern“ verwirft nach
+Bestätigung alle Änderungen seit der letzten Speicherung.
+
+Die Vorschau zeigt einzelne Inhalte. Die Ausgangsdaten sind in der App
+enthalten. Es gibt keine automatische Synchronisierung, Veröffentlichung
+oder Verbindung zu Plesk. Die HTML-Dateien der Website bleiben unverändert.
 
 ## Unter Windows starten
 
@@ -36,3 +70,12 @@ stammen aus den vorhandenen Website-Assets und sind in der App eingebettet.
 Die [Schriftlizenz](Assets/CormorantGaramond-LICENSE.txt) liegt bei.
 Der Manager läuft unabhängig von der Website und gehört nicht in das
 öffentliche Webverzeichnis.
+
+## Editor testen
+
+Im Projektordner startet der folgende Befehl die Prüfungen mit einem
+temporären Entwurf. Er benötigt keine weiteren Pakete.
+
+```powershell
+dotnet run --project Tests/ManagerChecks.csproj
+```

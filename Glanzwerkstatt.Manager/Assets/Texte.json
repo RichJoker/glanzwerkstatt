@@ -1,0 +1,212 @@
+[
+  {
+    "Group": "Startseite",
+    "Title": "Glanz ist\nHandwerk.",
+    "Body": "Fahrzeugaufbereitung, Lackpflege, Reifen- und KFZ-Service aus einer Hand.",
+    "Label": "Termin anfragen",
+    "Link": "#kontakt"
+  },
+  {
+    "Group": "Startseite",
+    "Title": "Alzey, Rheinhessen",
+    "Body": "",
+    "Label": "Leistungen entdecken",
+    "Link": "#leistungen"
+  },
+  {
+    "Group": "Startseite",
+    "Title": "Sauber ist Standard.\nGlanz ist Handwerk.",
+    "Body": "",
+    "Label": "Zur Galerie",
+    "Link": "galerie.html"
+  },
+  {
+    "Group": "Leistungen",
+    "Title": "Unsere Leistungen",
+    "Body": "",
+    "Label": "Galerie öffnen",
+    "Link": "galerie.html"
+  },
+  {
+    "Group": "Leistungen",
+    "Title": "Fahrzeugaufbereitung",
+    "Body": "Innenraum, Außenwäsche und Detailarbeit für einen gepflegten Gesamteindruck.\n\nHandwäsche\nInnenraumreinigung\nFinish bis ins Detail",
+    "Label": "Preise ansehen",
+    "Link": "#preise"
+  },
+  {
+    "Group": "Leistungen",
+    "Title": "Lackpflege",
+    "Body": "Mehr Tiefe, weniger Swirls und sichtbar hochwertiger Glanz.\n\nPolitur nach Zustand\nWachs, Nano oder Keramik\nLackschutz & Werterhalt",
+    "Label": "Preise ansehen",
+    "Link": "#preise"
+  },
+  {
+    "Group": "Leistungen",
+    "Title": "Reifenservice",
+    "Body": "Montage, Wuchten, RDKS und Einlagerung nach Absprache.\n\nKomplettradmontage\nReifenmontage\nRDKS-Service",
+    "Label": "Preise ansehen",
+    "Link": "#preise"
+  },
+  {
+    "Group": "Leistungen",
+    "Title": "KFZ-Service",
+    "Body": "Praktische Serviceleistungen für Alltag, Pflege und Sicherheit.\n\nÖlservice\nFehlerspeicher\nCheck-up",
+    "Label": "Preise ansehen",
+    "Link": "#preise"
+  },
+  {
+    "Group": "Leistungen",
+    "Title": "Innenraumpflege",
+    "Body": "Wähle die passende Reinigung für dein Fahrzeug. Die Preise richten sich nach Fahrzeuggröße und Zustand.",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Leistungen",
+    "Title": "Preisliste",
+    "Body": "Der finale Preis richtet sich nach Größe, Zustand und gewünschtem Ergebnis.\n\nAb der Lack-Aufbereitung wird der Lack je nach Zustand mit geeigneten Schleif- und Poliermethoden aufbereitet.\n\nAlle Preise sind Richtwerte und können je nach Fahrzeuggröße, Zustand und gewünschtem Umfang abweichen.",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Ablauf",
+    "Title": "So läuft’s ab",
+    "Body": "01 Anfrage senden\nFahrzeugmodell, gewünschte Leistung und groben Zustand mitteilen.\n\n02 Beratung erhalten\nDu bekommst eine ehrliche Einschätzung und eine passende Empfehlung.\n\n03 Termin vereinbaren\nLeistung, Umfang und Preis werden transparent abgestimmt.\n\n04 Glänzend abholen\nDein Fahrzeug kommt sauber, gepflegt und sichtbar aufgewertet zurück.",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Galerie",
+    "Title": "Aus der\nWerkstatt.",
+    "Body": "Entdecke die Fahrzeuge aus unserer Werkstatt in Alzey oder schau uns beim Reifenwechsel zu.",
+    "Label": "Fahrzeuge ansehen",
+    "Link": "#bilder"
+  },
+  {
+    "Group": "Galerie",
+    "Title": "Porsche",
+    "Body": "Vom Lackfinish bis zur Einstiegsleiste.",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Galerie",
+    "Title": "BMW",
+    "Body": "Politur, Innenraum und Werkstattarbeit – unterschiedliche Schritte, nach Fahrzeug zusammengefasst.",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Galerie",
+    "Title": "Weitere Arbeiten",
+    "Body": "Vom Ford F-150 bis zum Audi S7.",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Kontakt",
+    "Title": "Termin anfragen",
+    "Body": "Schick uns dein Fahrzeugmodell, die gewünschte Leistung und ein paar Bilder. Wir melden uns mit einer ehrlichen Einschätzung und einem passenden Terminvorschlag.\n\nTipp: Für eine genaue Einschätzung helfen Modell, Baujahr, gewünschte Leistung und Fotos vom aktuellen Zustand.",
+    "Label": "WhatsApp öffnen",
+    "Link": "https://wa.me/4915128823940"
+  },
+  {
+    "Group": "Kontakt",
+    "Title": "Adresse",
+    "Body": "Karl-Heinz-Kipp-Straße 28\n55232 Alzey",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Kontakt",
+    "Title": "Telefon",
+    "Body": "0151 / 288 239 40",
+    "Label": "Anrufen",
+    "Link": "tel:+4915128823940"
+  },
+  {
+    "Group": "Kontakt",
+    "Title": "E-Mail",
+    "Body": "glanzwerkstatt.alzey@gmail.com",
+    "Label": "E-Mail schreiben",
+    "Link": "mailto:glanzwerkstatt.alzey@gmail.com?subject=Termin%20anfragen%20-%20GlanzWerkstatt"
+  },
+  {
+    "Group": "Kontakt",
+    "Title": "Instagram",
+    "Body": "@glanzwerkstatt_alzey",
+    "Label": "Instagram",
+    "Link": "https://www.instagram.com/glanzwerkstatt_alzey"
+  },
+  {
+    "Group": "Kontakt",
+    "Title": "Öffnungszeiten",
+    "Body": "Montag bis Freitag\n10:00 - 20:00 Uhr",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Kontakt",
+    "Title": "Route",
+    "Body": "Google Maps ansehen",
+    "Label": "Route planen",
+    "Link": "https://www.google.com/maps/dir/?api=1&destination=Karl-Heinz-Kipp-Stra%C3%9Fe%2028%2055232%20Alzey"
+  },
+  {
+    "Group": "Kontakt",
+    "Title": "WhatsApp",
+    "Body": "Hallo GlanzWerkstatt Alzey, ich möchte einen Termin für die Fahrzeugaufbereitung anfragen.",
+    "Label": "WhatsApp öffnen",
+    "Link": "https://wa.me/4915128823940"
+  },
+  {
+    "Group": "Rechtliches",
+    "Title": "Rechtliches",
+    "Body": "Impressum, Datenschutz und Geschäftsbedingungen transparent zusammengefasst. Stand: Juni 2026.",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Rechtliches",
+    "Title": "Impressum",
+    "Body": "Angaben gemäß § 5 DDG\nGlanzWerkstatt\nArtur Derr, Einzelunternehmen\nKarl-Heinz-Kipp-Straße 28\n55232 Alzey\nDeutschland\n\nKontakt\nTelefon: 0151 / 288 239 40\nE-Mail: glanzwerkstatt.alzey@gmail.com\n\nUmsatzsteuer und Steuernummer\nUSt-IdNr.: DE410265621\nSteuer-Nr.: 08/029/53435\n\nRegisterangaben\nGlanzWerkstatt wird als Einzelunternehmen geführt. Es besteht kein Handelsregistereintrag.\n\nVerantwortlich für den Inhalt\nArtur Derr\nKarl-Heinz-Kipp-Straße 28\n55232 Alzey\n\nVerbraucherstreitbeilegung\nWir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.\n\nHaftung für Inhalte und Links\nDie Inhalte dieser Website werden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität kann dennoch keine Gewähr übernommen werden. Externe Links führen zu Angeboten Dritter, auf deren Inhalte wir keinen Einfluss haben.",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Rechtliches",
+    "Title": "Datenschutz",
+    "Body": "1. Verantwortlicher\nVerantwortlich für die Datenverarbeitung auf dieser Website ist GlanzWerkstatt, Artur Derr, Karl-Heinz-Kipp-Straße 28, 55232 Alzey. Kontakt: glanzwerkstatt.alzey@gmail.com, Telefon: 0151 / 288 239 40.\n\n2. Allgemeine Hinweise\nWir verarbeiten personenbezogene Daten nur, soweit dies für Darstellung, Kontaktaufnahme, Terminabstimmung, Angebotserstellung, Leistungserbringung oder gesetzliche Pflichten erforderlich ist. Personenbezogene Daten sind alle Informationen, mit denen eine Person direkt oder indirekt identifiziert werden kann.\n\n3. Zugriffsdaten und Hosting\nBeim Aufruf der Website können durch den Hosting-Anbieter technische Zugriffsdaten verarbeitet werden, zum Beispiel IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Datei, Browsertyp, Betriebssystem, Referrer-URL und übertragene Datenmenge. Diese Daten dienen der sicheren und stabilen Bereitstellung der Website, der Fehleranalyse und dem Schutz vor Missbrauch.\nRechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt im sicheren Betrieb dieser Website.\n\n4. Kontakt per WhatsApp, Telefon oder E-Mail\nWenn du uns kontaktierst, verarbeiten wir die von dir übermittelten Daten, zum Beispiel Name, Telefonnummer, E-Mail-Adresse, Fahrzeugdaten, Fotos, Nachrichteninhalte und Termininformationen. Die Verarbeitung erfolgt zur Bearbeitung deiner Anfrage, zur Beratung, zur Angebotserstellung und zur Durchführung vorvertraglicher oder vertraglicher Maßnahmen.\nRechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Kontaktaufnahme auf einen Auftrag oder eine Vertragsanbahnung gerichtet ist. In anderen Fällen erfolgt die Verarbeitung auf Grundlage unseres berechtigten Interesses an der Beantwortung von Anfragen gemäß Art. 6 Abs. 1 lit. f DSGVO.\nBei Nutzung von WhatsApp gelten zusätzlich die Datenschutzbedingungen des jeweiligen Anbieters. Bitte sende über WhatsApp keine sensiblen Daten, die für die Anfrage nicht erforderlich sind.\n\n5. Fotos und Fahrzeugdaten\nFotos, Videos, Kennzeichen, Fahrzeugidentifikationsdaten oder Angaben zum Fahrzeugzustand werden nur verarbeitet, wenn sie für Beratung, Dokumentation, Angebot oder Durchführung der Leistung erforderlich sind. Veröffentlichungen zu Referenz- oder Werbezwecken erfolgen nur, wenn eine entsprechende Einwilligung vorliegt oder erkennbare personenbezogene Bezüge zuvor entfernt wurden.\n\n6. Cookies und lokale Speicherung\nDiese Website nutzt keine Tracking-Cookies und keine Analyse-Tools. Der Cookie-Hinweis speichert lediglich lokal im Browser, ob die Auswahl getroffen wurde. Diese Speicherung ist technisch notwendig, damit der Hinweis nicht bei jedem Seitenaufruf erneut erscheint.\n\n7. Google Fonts und externe Dienste\nZur hochwertigen Darstellung können Schriftarten von Google Fonts eingebunden werden. Dabei kann der Browser Verbindung zu Servern von Google aufnehmen und technische Daten wie die IP-Adresse übermitteln. Außerdem enthält die Website externe Links zu WhatsApp und Google Maps. Diese Dienste werden erst aktiv aufgerufen, wenn du den jeweiligen Link anklickst.\n\n8. Empfänger und Weitergabe\nEine Weitergabe personenbezogener Daten erfolgt nur, wenn sie zur Bearbeitung deiner Anfrage oder zur Durchführung des Auftrags erforderlich ist, wenn eine gesetzliche Pflicht besteht oder wenn du eingewilligt hast. Eine Weitergabe zu Werbezwecken findet nicht statt.\n\n9. Speicherdauer\nWir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck erforderlich ist. Daten aus Anfragen werden gelöscht, sobald sie nicht mehr benötigt werden, sofern keine gesetzlichen Aufbewahrungsfristen, steuerlichen Pflichten oder berechtigten Interessen entgegenstehen.\n\n10. Deine Rechte\nDu hast nach Maßgabe der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen bestimmte Verarbeitungen. Erteilte Einwilligungen kannst du jederzeit mit Wirkung für die Zukunft widerrufen.\nAußerdem hast du das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren, wenn du der Ansicht bist, dass die Verarbeitung deiner personenbezogenen Daten gegen Datenschutzrecht verstößt.\n\n11. Sicherheit\nWir behandeln deine Daten vertraulich und treffen angemessene technische und organisatorische Maßnahmen, um personenbezogene Daten vor Verlust, Missbrauch und unbefugtem Zugriff zu schützen.",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Rechtliches",
+    "Title": "AGB",
+    "Body": "1. Geltungsbereich\nDiese Allgemeinen Geschäftsbedingungen gelten für alle Leistungen von GlanzWerkstatt, Artur Derr, gegenüber Kundinnen und Kunden. Abweichende Vereinbarungen gelten nur, wenn sie ausdrücklich individuell vereinbart wurden.\n\n2. Angebote und Vertragsschluss\nDarstellungen auf der Website, Preislisten und Paketbeschreibungen sind unverbindliche Orientierungshilfen. Ein verbindlicher Auftrag kommt erst zustande, wenn Leistungsumfang, Termin und Preis individuell abgestimmt und durch GlanzWerkstatt bestätigt wurden.\n\n3. Leistungsumfang\nDer konkrete Leistungsumfang richtet sich nach der individuellen Absprache, dem Fahrzeugzustand und dem gewünschten Ergebnis. Sichtbare Preise verstehen sich als Richtwerte. Zusätzlicher Aufwand, starke Verschmutzung, Tierhaare, Gerüche, Lackdefekte, Sondergrößen, Spezialmaterialien oder nicht erkennbare Vorschäden können zu abweichenden Preisen führen.\n\n4. Fahrzeugzustand und Mitwirkungspflichten\nKundinnen und Kunden sind verpflichtet, vor Beginn der Leistung auf bekannte Schäden, empfindliche Materialien, technische Besonderheiten, Undichtigkeiten, lose Bauteile, Nachlackierungen oder sonstige relevante Umstände hinzuweisen. Wertgegenstände sind vor Übergabe aus dem Fahrzeug zu entfernen.\n\n5. Termine und Fahrzeugübergabe\nTermine gelten erst nach Bestätigung als verbindlich. Kann ein Termin nicht eingehalten werden, ist GlanzWerkstatt frühzeitig zu informieren. Bei verspäteter Übergabe, verspäteter Abholung oder kurzfristiger Absage können Mehraufwand und Ausfallzeiten angemessen berücksichtigt werden.\n\n6. Preise und Zahlung\nDer endgültige Preis richtet sich nach dem vereinbarten Leistungsumfang und dem tatsächlichen Fahrzeugzustand. Zahlungen sind spätestens bei Abholung des Fahrzeugs fällig, sofern nichts anderes vereinbart wurde. Akzeptierte Zahlungsarten werden individuell abgestimmt.\n\n7. Ergebnis und Grenzen der Aufbereitung\nGlanzWerkstatt arbeitet sorgfältig und fachgerecht. Ein bestimmtes optisches Ergebnis kann jedoch nicht garantiert werden, wenn der Fahrzeugzustand, Materialalterung, tiefe Kratzer, Lackschäden, eingebrannte Verschmutzungen, Gerüche oder Vorschäden eine vollständige Beseitigung nicht zulassen.\n\n8. Beanstandungen und Nachbesserung\nOffensichtliche Beanstandungen sind möglichst direkt bei Abholung, spätestens jedoch zeitnah nach Übergabe mitzuteilen. Bei berechtigten Beanstandungen erhält GlanzWerkstatt zunächst die Möglichkeit zur Nachbesserung.\n\n9. Haftung\nGlanzWerkstatt haftet nach den gesetzlichen Vorschriften bei Vorsatz, grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Für einfache Fahrlässigkeit wird nur bei Verletzung wesentlicher Vertragspflichten gehaftet, begrenzt auf den vorhersehbaren, vertragstypischen Schaden. Für Schäden, die auf verschwiegene Vorschäden, lose Bauteile, nicht erkennbare Materialmängel oder unsachgemäße Vorbehandlung zurückzuführen sind, wird keine Haftung übernommen, soweit gesetzlich zulässig.\n\n10. Fotos, Videos und Referenzen\nFotos oder Videos von Kundenfahrzeugen werden für Werbung oder Referenzen nur verwendet, wenn eine Einwilligung vorliegt oder personenbezogene Merkmale, insbesondere Kennzeichen und identifizierende Daten, unkenntlich gemacht wurden.\n\n11. Eigentumsvorbehalt und Unterlagen\nAusgehändigte Produkte, Unterlagen oder sonstige Leistungen bleiben bis zur vollständigen Bezahlung Eigentum von GlanzWerkstatt, soweit dies rechtlich möglich ist.\n\n12. Schlussbestimmungen\nEs gilt deutsches Recht. Sollten einzelne Bestimmungen unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Regelungen unberührt. Individuelle Absprachen haben Vorrang vor diesen AGB.",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Rechtliches",
+    "Title": "Cookies & Datenschutz",
+    "Body": "Wir nutzen notwendige Funktionen für Darstellung, Kontakt und Bedienung.",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Seitentitel",
+    "Title": "GlanzWerkstatt Alzey | Fahrzeugaufbereitung & KFZ-Service",
+    "Body": "GlanzWerkstatt Alzey - Fahrzeugaufbereitung, Lackpflege, Reifenservice und KFZ-Service in Alzey.",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Seitentitel",
+    "Title": "Galerie | GlanzWerkstatt Alzey",
+    "Body": "Bilder und Videos aus der GlanzWerkstatt Alzey: Fahrzeugaufbereitung, Lackfinish und Premium-Details.",
+    "Label": "",
+    "Link": ""
+  }
+]

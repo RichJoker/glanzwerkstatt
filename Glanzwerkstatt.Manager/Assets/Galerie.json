@@ -1,0 +1,202 @@
+[
+  {
+    "Group": "Film",
+    "Title": "Werkstattfilm · 59 Sek.",
+    "Alt": "Reifenwechsel am silbernen Fahrzeug auf der Hebebühne",
+    "Image": "showcase-59-sekunden.jpg",
+    "Source": "assets/videos/gallery/2026/showcase-59-sekunden.mp4",
+    "IsVideo": true
+  },
+  {
+    "Group": "Porsche",
+    "Title": "Porsche · Finish",
+    "Alt": "Porsche von hinten in der Werkstatt",
+    "Image": "porsche-showroom-rear.jpg",
+    "Source": "assets/images/gallery/2026/porsche-showroom-rear.jpg",
+    "IsVideo": false
+  },
+  {
+    "Group": "Porsche",
+    "Title": "Porsche · Detail",
+    "Alt": "Porsche Seitenpartie und Felge",
+    "Image": "porsche-side-detail.jpg",
+    "Source": "assets/images/gallery/2026/porsche-side-detail.jpg",
+    "IsVideo": false
+  },
+  {
+    "Group": "Porsche",
+    "Title": "Porsche · Heck",
+    "Alt": "Porsche Heckdetail",
+    "Image": "porsche-rear-detail.jpg",
+    "Source": "assets/images/gallery/2026/porsche-rear-detail.jpg",
+    "IsVideo": false
+  },
+  {
+    "Group": "Porsche",
+    "Title": "Porsche · Lackdetail",
+    "Alt": "Porsche Wappen auf dem Lack",
+    "Image": "porsche-crest-detail.jpg",
+    "Source": "assets/images/gallery/2026/porsche-crest-detail.jpg",
+    "IsVideo": false
+  },
+  {
+    "Group": "Porsche",
+    "Title": "Porsche · Lackfinish",
+    "Alt": "Lichtreflexe auf der blauen Motorhaube eines Porsche",
+    "Image": "whatsapp-09-57.jpg",
+    "Source": "assets/videos/gallery/2026/whatsapp-09-57.mp4",
+    "IsVideo": true
+  },
+  {
+    "Group": "Porsche",
+    "Title": "Porsche · Innenraum",
+    "Alt": "Gepflegter Porsche Innenraum im Fond",
+    "Image": "porsche-interior-rear-seat.jpg",
+    "Source": "assets/images/gallery/2026/porsche-interior-rear-seat.jpg",
+    "IsVideo": false
+  },
+  {
+    "Group": "Porsche",
+    "Title": "Porsche · Innenraum",
+    "Alt": "Porsche Fußraum und Einstiegsleiste",
+    "Image": "porsche-interior-footwell.jpg",
+    "Source": "assets/images/gallery/2026/porsche-interior-footwell.jpg",
+    "IsVideo": false
+  },
+  {
+    "Group": "Porsche",
+    "Title": "Porsche · Glanz",
+    "Alt": "Blauer Porsche mit glänzendem Lack",
+    "Image": "porsche-blue-hood.jpg",
+    "Source": "assets/images/gallery/2026/porsche-blue-hood.jpg",
+    "IsVideo": false
+  },
+  {
+    "Group": "Porsche",
+    "Title": "Porsche · Werkstatt",
+    "Alt": "Blauer Porsche in der Werkstatt",
+    "Image": "porsche-workshop.jpg",
+    "Source": "assets/images/gallery/2026/porsche-workshop.jpg",
+    "IsVideo": false
+  },
+  {
+    "Group": "Porsche",
+    "Title": "Porsche · Video",
+    "Alt": "Silberner Porsche vor dem Werkstatttor",
+    "Image": "porsche-aufbereitung.jpg",
+    "Source": "assets/videos/gallery/2026/porsche-aufbereitung.mp4",
+    "IsVideo": true
+  },
+  {
+    "Group": "Porsche",
+    "Title": "Taycan · Finish",
+    "Alt": "Front und Vorderrad eines weißen Porsche Taycan",
+    "Image": "taycan-finish.jpg",
+    "Source": "assets/videos/gallery/2026/taycan-finish.mp4",
+    "IsVideo": true
+  },
+  {
+    "Group": "BMW",
+    "Title": "BMW · Finish",
+    "Alt": "BMW auf der Hebebühne mit freiliegender Bremsscheibe",
+    "Image": "bmw-final.jpg",
+    "Source": "assets/videos/gallery/2026/bmw-final.mp4",
+    "IsVideo": true
+  },
+  {
+    "Group": "BMW",
+    "Title": "BMW E60 · Politur",
+    "Alt": "Poliermaschine auf der dunklen Motorhaube eines BMW E60",
+    "Image": "bmw-e60-politur.jpg",
+    "Source": "assets/videos/gallery/2026/bmw-e60-politur.mp4",
+    "IsVideo": true
+  },
+  {
+    "Group": "BMW",
+    "Title": "BMW · Werkstatt",
+    "Alt": "Blick unter die geöffnete Motorhaube eines BMW",
+    "Image": "bmw-oelwechsel.jpg",
+    "Source": "assets/videos/gallery/2026/bmw-oelwechsel.mp4",
+    "IsVideo": true
+  },
+  {
+    "Group": "BMW",
+    "Title": "BMW M4 · Politur",
+    "Alt": "Weißer Hund vor dem schwarzen BMW M4 in der Werkstatt",
+    "Image": "m4-politur.jpg",
+    "Source": "assets/videos/gallery/2026/m4-politur.mp4",
+    "IsVideo": true
+  },
+  {
+    "Group": "Weitere Arbeiten",
+    "Title": "Ford F-150 · Aufbereitung",
+    "Alt": "F-150-Schriftzug auf dem rotbraunen Kotflügel",
+    "Image": "f150-aufbereitung.jpg",
+    "Source": "assets/videos/gallery/2026/f150-aufbereitung.mp4",
+    "IsVideo": true
+  },
+  {
+    "Group": "Weitere Arbeiten",
+    "Title": "Ford F-150 · Front",
+    "Alt": "Ford F-150 von vorne",
+    "Image": "ford-f150-front.jpg",
+    "Source": "assets/images/gallery/2026/ford-f150-front.jpg",
+    "IsVideo": false
+  },
+  {
+    "Group": "Weitere Arbeiten",
+    "Title": "Ford F-150 · Detail",
+    "Alt": "Ford F-150 Frontdetail",
+    "Image": "ford-f150-front-detail.jpg",
+    "Source": "assets/images/gallery/2026/ford-f150-front-detail.jpg",
+    "IsVideo": false
+  },
+  {
+    "Group": "Weitere Arbeiten",
+    "Title": "Ford F-150 · Werkstatt",
+    "Alt": "Ford F-150 vor der GlanzWerkstatt",
+    "Image": "ford-f150-workshop.jpg",
+    "Source": "assets/images/gallery/2026/ford-f150-workshop.jpg",
+    "IsVideo": false
+  },
+  {
+    "Group": "Weitere Arbeiten",
+    "Title": "F-Type · Finish",
+    "Alt": "Jaguar-Schriftzug auf dem glänzenden Heck eines F-Type",
+    "Image": "f-type-finish.jpg",
+    "Source": "assets/videos/gallery/2026/f-type-finish.mp4",
+    "IsVideo": true
+  },
+  {
+    "Group": "Weitere Arbeiten",
+    "Title": "Passat · Aufbereitung",
+    "Alt": "Vorderrad und Kotflügel des Passat in der Sonne",
+    "Image": "passat-aufbereitung.jpg",
+    "Source": "assets/videos/gallery/2026/passat-aufbereitung.mp4",
+    "IsVideo": true
+  },
+  {
+    "Group": "Weitere Arbeiten",
+    "Title": "Audi S7 · Finish",
+    "Alt": "Heck eines weißen Audi S7 mit rotem Leuchtenband",
+    "Image": "s7-finish.jpg",
+    "Source": "assets/videos/gallery/2026/s7-finish.mp4",
+    "IsVideo": true
+  },
+  {
+    "Group": "Weitere Arbeiten",
+    "Title": "BMW X1 · Innenraum",
+    "Alt": "Armaturenbrett und Mittelkonsole eines BMW X1",
+    "Image": "x1-innenraum.jpg",
+    "Source": "assets/videos/gallery/2026/x1-innenraum.mp4",
+    "IsVideo": true
+  },
+  {
+    "Group": "Weitere Arbeiten",
+    "Title": "Jaguar · Lackfinish",
+    "Alt": "Hochglanzlack am Jaguar",
+    "Image": "porsche-hood-detail.jpg",
+    "Source": "assets/images/gallery/2026/porsche-hood-detail.jpg",
+    "IsVideo": false
+  }
+]

@@ -1,0 +1,322 @@
+[
+  {
+    "Group": "Pakete",
+    "Title": "Innenraum Basis",
+    "Body": "Leistungen\n• Aussaugen des Innenraums sowie der Teppiche (ohne Kofferraum)\n• Nassreinigung aller Oberflächen sowie Displays, Spiegel und Scheiben",
+    "Price": "ab 59 €",
+    "Label": "Basis anfragen",
+    "Link": "#kontakt"
+  },
+  {
+    "Group": "Pakete",
+    "Title": "Innenraum Gold",
+    "Body": "Leistungen\n• Intensives Aussaugen des Innenraums inklusive Kofferraum\n• Reinigung mit moderner Tornado-Drucklufttechnik\nDie Tornado-Drucklufttechnik löst Staub, Schmutz und Ablagerungen auch aus schwer zugänglichen Bereichen. So wird der Innenraum bis in die kleinsten Zwischenräume gründlich und schonend gereinigt.\n• Desinfektion des kompletten Innenraums\n• Intensive Reinigung aller Displays, Spiegel und Scheiben",
+    "Price": "ab 99 €",
+    "Label": "Gold anfragen",
+    "Link": "#kontakt"
+  },
+  {
+    "Group": "Pakete",
+    "Title": "Innenraum Diamant",
+    "Body": "Dieses Paket enthält alle Leistungen des Innenraum Gold Pakets.\nTiefenreinigung von Stoffsitzen\nDie Stoffsitze werden gründlich shampooniert, sorgfältig ausgebürstet und anschließend mit einem Nasssauger tiefenwirksam gereinigt. Dadurch werden Verschmutzungen und Rückstände effektiv aus dem Sitzpolster gelöst und abgesaugt – für einen sichtbar gepflegten und hygienisch sauberen Innenraum.\nProfessionelle Lederreinigung & Pflege\nDie Ledersitze inklusive Lederlenkrad werden gründlich gereinigt und sorgfältig ausgebürstet, um Schmutz und Ablagerungen schonend zu entfernen. Anschließend wird eine hochwertige Lederpflegemilch aufgetragen. Diese pflegt das Leder, hält es geschmeidig und sorgt für ein gepflegtes, mattes Erscheinungsbild.",
+    "Price": "ab 169 €",
+    "Label": "Diamant anfragen",
+    "Link": "#kontakt"
+  },
+  {
+    "Group": "Aufbereitung · Kleinwagen",
+    "Title": "Handwäsche",
+    "Body": "",
+    "Price": "ab 49 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Aufbereitung · Kleinwagen",
+    "Title": "Innenraum Basis",
+    "Body": "",
+    "Price": "ab 59 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Aufbereitung · Kleinwagen",
+    "Title": "Innenraum Gold",
+    "Body": "",
+    "Price": "ab 99 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Aufbereitung · Kleinwagen",
+    "Title": "Innenraum Diamant",
+    "Body": "",
+    "Price": "ab 169 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Aufbereitung · Mittelklasse / Kombi",
+    "Title": "Handwäsche",
+    "Body": "",
+    "Price": "ab 59 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Aufbereitung · Mittelklasse / Kombi",
+    "Title": "Innenraum Basis",
+    "Body": "",
+    "Price": "ab 69 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Aufbereitung · Mittelklasse / Kombi",
+    "Title": "Innenraum Gold",
+    "Body": "",
+    "Price": "ab 119 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Aufbereitung · Mittelklasse / Kombi",
+    "Title": "Innenraum Diamant",
+    "Body": "",
+    "Price": "ab 189 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Aufbereitung · Oberklasse / SUV",
+    "Title": "Handwäsche",
+    "Body": "",
+    "Price": "ab 69 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Aufbereitung · Oberklasse / SUV",
+    "Title": "Innenraum Basis",
+    "Body": "",
+    "Price": "ab 79 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Aufbereitung · Oberklasse / SUV",
+    "Title": "Innenraum Gold",
+    "Body": "",
+    "Price": "ab 139 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Aufbereitung · Oberklasse / SUV",
+    "Title": "Innenraum Diamant",
+    "Body": "",
+    "Price": "ab 209 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Lackpflege · Basis",
+    "Title": "Kleinwagen",
+    "Body": "",
+    "Price": "ab 79 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Lackpflege · Basis",
+    "Title": "Mittelklasse / Kombi",
+    "Body": "",
+    "Price": "ab 89 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Lackpflege · Basis",
+    "Title": "Oberklasse / SUV",
+    "Body": "",
+    "Price": "ab 109 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Lackpflege · Gold",
+    "Title": "Kleinwagen",
+    "Body": "",
+    "Price": "ab 119 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Lackpflege · Gold",
+    "Title": "Mittelklasse / Kombi",
+    "Body": "",
+    "Price": "ab 129 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Lackpflege · Gold",
+    "Title": "Oberklasse / SUV",
+    "Body": "",
+    "Price": "ab 149 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Lackpflege · Premium Schutz",
+    "Title": "Wachs",
+    "Body": "",
+    "Price": "ab 179 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Lackpflege · Premium Schutz",
+    "Title": "Nano",
+    "Body": "",
+    "Price": "ab 299 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Lackpflege · Premium Schutz",
+    "Title": "Keramik",
+    "Body": "",
+    "Price": "ab 600 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Reifen · Montage",
+    "Title": "Komplettradmontage Satz",
+    "Body": "",
+    "Price": "ab 40 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Reifen · Montage",
+    "Title": "14-19 Zoll pro Rad",
+    "Body": "",
+    "Price": "ab 15 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Reifen · Montage",
+    "Title": "20-24 Zoll pro Rad",
+    "Body": "",
+    "Price": "ab 20 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Reifen · Service",
+    "Title": "Wuchten bis 24 Zoll",
+    "Body": "",
+    "Price": "ab 7,50 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Reifen · Service",
+    "Title": "RDKS anlernen pro Rad",
+    "Body": "",
+    "Price": "ab 10 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Reifen · Service",
+    "Title": "RDKS montieren + anlernen",
+    "Body": "",
+    "Price": "ab 15 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Reifen · Einlagerung",
+    "Title": "Kompletträder pro Monat",
+    "Body": "",
+    "Price": "ab 10 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Reifen · Einlagerung",
+    "Title": "Felgen Instandsetzung",
+    "Body": "",
+    "Price": "auf Anfrage",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "KFZ-Service",
+    "Title": "Ölservice ohne Öl & Filter",
+    "Body": "",
+    "Price": "ab 50 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "KFZ-Service",
+    "Title": "Fehlerspeicherabfrage",
+    "Body": "",
+    "Price": "ab 20 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "KFZ-Service",
+    "Title": "Fahrzeug Check-up",
+    "Body": "",
+    "Price": "ab 30 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "KFZ-Service · Inspektion",
+    "Title": "Nach Herstellervorgabe",
+    "Body": "",
+    "Price": "auf Anfrage",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "KFZ-Service · Inspektion",
+    "Title": "Zündkerzen, Luftfilter etc.",
+    "Body": "",
+    "Price": "auf Anfrage",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Extras",
+    "Title": "Cabriodach Pflege",
+    "Body": "",
+    "Price": "ab 70 €",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Extras",
+    "Title": "Geruchsbeseitigung",
+    "Body": "",
+    "Price": "auf Anfrage",
+    "Label": "",
+    "Link": ""
+  },
+  {
+    "Group": "Extras",
+    "Title": "Sonderwünsche",
+    "Body": "",
+    "Price": "auf Anfrage",
+    "Label": "",
+    "Link": ""
+  }
+]
